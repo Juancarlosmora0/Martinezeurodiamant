@@ -28,11 +28,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap"></noscript>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=sprint01">
 
   <style>
-    /* Compensa el espacio del header fijo */
-    body { padding-top: 70px; }
 
     /* ===== BREADCRUMB ===== */
     .breadcrumb {
@@ -460,6 +458,16 @@
 </head>
 <body>
 
+<!-- ===== BARRA SUPERIOR ===== -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="topbar-item">C/ Marqués de Alonso Martínez, 5 · Alcalá de Henares</span>
+    <span class="topbar-item topbar-horario">L-V 10:00-14:00 y 17:00-20:00 · Sáb 10:00-14:00</span>
+    <a class="topbar-item topbar-link" href="tel:+34918825447">918 82 54 47</a>
+    <a class="topbar-item topbar-link" href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+  </div>
+</div>
+
 <!-- ===== HEADER ===== -->
 <header class="main-header">
   <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
@@ -469,33 +477,24 @@
   </button>
 
   <div class="logo">
-    <a href="index.html" aria-label="A&E Martínez Joyeros - Inicio">
-      <img src="imagenes/branding/logo-ae-martinez-joyeros.svg" alt="A&E Martínez Joyeros" class="logo-img">
+    <a href="/" aria-label="A&amp;E Martínez Joyeros - Inicio">
+      <img src="imagenes/branding/logo-ae-martinez-joyeros.svg" alt="A&amp;E Martínez Joyeros" class="logo-img">
     </a>
   </div>
 
   <nav class="nav-menu" aria-label="Navegación principal">
     <ul>
-      <li><a href="index.html">Inicio</a></li>
-      <li><a href="index.html#lookbook-verano">Tendencias</a></li>
-      <li class="nav-item-dropdown">
-        <a href="colecciones.html" class="nav-dropdown-trigger">
-          Colecciones <span class="dropdown-arrow">▾</span>
-        </a>
-        <div class="nav-dropdown">
-          <div class="nav-dropdown-col">
-            <span class="nav-dropdown-heading">Por Categoría</span>
-            <a href="anillos.html">Anillos</a>
-            <a href="pendientes.html">Pendientes</a>
-            <a href="collares.html">Collares</a>
-            <a href="pulseras.html" class="nav-active">Pulseras</a>
-            <a href="relojes.html">Relojes</a>
-          </div>
-        </div>
-      </li>
-      <li><a href="diseno-y-joyeria.html">Diseño y Joyería</a></li>
-      <li><a href="ideas-de-regalo.html">Ideas de Regalo</a></li>
-      <li><a href="index.html#contacto">Contacto</a></li>
+      <li><a href="/">Inicio</a></li>
+      <!-- DESTINO PROVISIONAL: sección de portada hasta que exista la página de Joyería -->
+      <li><a href="index.html#joyeria">Joyería</a></li>
+      <!-- DESTINO PROVISIONAL: hasta que exista la página de Bodas y diseño a medida -->
+      <li><a href="diseno-y-joyeria.html">Bodas y diseño a medida</a></li>
+      <!-- DESTINO PROVISIONAL: hasta que exista la página de Taller y reparaciones -->
+      <li><a href="diseno-y-joyeria.html#faq-taller-title">Taller y reparaciones</a></li>
+      <!-- DESTINO PROVISIONAL: hasta que exista la página de Nuestra historia -->
+      <li><a href="index.html#nosotros">Nuestra historia</a></li>
+      <!-- DESTINO PROVISIONAL: hasta que exista la página de Visítanos -->
+      <li><a href="index.html#contacto">Visítanos</a></li>
     </ul>
   </nav>
 </header>
@@ -1204,7 +1203,7 @@ histórico.</p>
   </svg>
 </button>
 
-<script src="scripts.js" defer></script>
+<script src="scripts.js?v=sprint01" defer></script>
 
 <!-- ===== JSON-LD ===== -->
 <script type="application/ld+json">

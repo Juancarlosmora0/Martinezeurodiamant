@@ -18,33 +18,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap">
 
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v=sprint01">
 
   <style>
     /* ===== 404 ===== */
     body.nf-page {
-      padding-top: 0;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       background: var(--crema);
-    }
-
-    .nf-header {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 64px;
-      padding: 8px 16px;
-    }
-    .nf-header a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 48px;
-    }
-    .nf-header .logo-img {
-      height: 32px;
-      width: auto;
     }
 
     .nf-main {
@@ -180,13 +162,6 @@
     }
 
     @media (min-width: 769px) {
-      .nf-header {
-        justify-content: flex-start;
-        padding: 8px 40px;
-      }
-      .nf-header .logo-img {
-        height: 40px;
-      }
       .nf-actions {
         flex-direction: row;
       }
@@ -203,10 +178,45 @@
 </head>
 <body class="nf-page">
 
-<header class="nf-header">
-  <a href="/" aria-label="A&amp;E Martínez Joyeros - Inicio">
-    <img src="/imagenes/branding/logo-ae-martinez-joyeros.svg" alt="A&amp;E Martínez Joyeros" class="logo-img">
-  </a>
+<!-- ===== BARRA SUPERIOR ===== -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="topbar-item">C/ Marqués de Alonso Martínez, 5 · Alcalá de Henares</span>
+    <span class="topbar-item topbar-horario">L-V 10:00-14:00 y 17:00-20:00 · Sáb 10:00-14:00</span>
+    <a class="topbar-item topbar-link" href="tel:+34918825447">918 82 54 47</a>
+    <a class="topbar-item topbar-link" href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header class="main-header">
+  <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <div class="logo">
+    <a href="/" aria-label="A&amp;E Martínez Joyeros - Inicio">
+      <img src="/imagenes/branding/logo-ae-martinez-joyeros.svg" alt="A&amp;E Martínez Joyeros" class="logo-img">
+    </a>
+  </div>
+
+  <nav class="nav-menu" aria-label="Navegación principal">
+    <ul>
+      <li><a href="/">Inicio</a></li>
+      <!-- DESTINO PROVISIONAL: sección de portada hasta que exista la página de Joyería -->
+      <li><a href="/index.html#joyeria">Joyería</a></li>
+      <!-- DESTINO PROVISIONAL: hasta que exista la página de Bodas y diseño a medida -->
+      <li><a href="/diseno-y-joyeria.html">Bodas y diseño a medida</a></li>
+      <!-- DESTINO PROVISIONAL: hasta que exista la página de Taller y reparaciones -->
+      <li><a href="/diseno-y-joyeria.html#faq-taller-title">Taller y reparaciones</a></li>
+      <!-- DESTINO PROVISIONAL: hasta que exista la página de Nuestra historia -->
+      <li><a href="/index.html#nosotros">Nuestra historia</a></li>
+      <!-- DESTINO PROVISIONAL: hasta que exista la página de Visítanos -->
+      <li><a href="/index.html#contacto">Visítanos</a></li>
+    </ul>
+  </nav>
 </header>
 
 <main class="nf-main">
@@ -235,5 +245,6 @@
   </div>
 </main>
 
+<script src="/scripts.js?v=sprint01" defer></script>
 </body>
 </html>

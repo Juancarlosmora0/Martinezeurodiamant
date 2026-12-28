@@ -182,18 +182,9 @@ if (btnHistoria && textoHistoria) {
   });
   menu.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
-      if (link.classList.contains('nav-dropdown-trigger') && window.innerWidth <= 768) return;
       menu.classList.remove('active');
       toggle.classList.remove('active');
       toggle.setAttribute('aria-expanded', 'false');
-    });
-  });
-  document.querySelectorAll('.nav-dropdown-trigger').forEach(trigger => {
-    trigger.addEventListener('click', (e) => {
-      if (window.innerWidth <= 768) {
-        e.preventDefault();
-        trigger.closest('.nav-item-dropdown').classList.toggle('active');
-      }
     });
   });
 })();
