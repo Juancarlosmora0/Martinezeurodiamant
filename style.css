@@ -1510,108 +1510,105 @@ button:focus-visible {
 }
 
 /* ============================================================
-   ALTA JOYERÍA
+   DISEÑO Y JOYERÍA (diseno-y-joyeria.html)
    ============================================================ */
 
-.aj-eyebrow {
-  display: block;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.72rem;
+/* HERO: panel de texto y díptico de fotografías.
+   Hasta 599px se ve solo la mitad izquierda de la imagen; de 600 a 1023px,
+   las dos sobre el texto; desde 1024px, texto a la izquierda y media pantalla
+   de alto, para que los servicios asomen debajo. */
+.medida-hero {
+  display: flex;
+  flex-direction: column-reverse;
+  /* Mayor que barra + cabecera: "Volver arriba" llega al inicio de la página */
+  scroll-margin-top: 160px;
+}
+
+.medida-hero-texto {
+  padding: 28px 20px 40px;
+}
+
+.medida-hero h1 {
+  margin-bottom: 14px;
+  font-size: clamp(1.875rem, 3.4vw, 3.25rem);
   font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--dorado);
-  margin-bottom: 12px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
-/* HERO */
-.aj-hero {
+.medida-hero p {
+  max-width: 34em;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--gris);
+  text-wrap: pretty;
+}
+
+.medida-hero-foto {
   position: relative;
-  width: 100%;
-  height: 80vh;
-  min-height: 480px;
   overflow: hidden;
+  height: clamp(200px, 56vw, 320px);
 }
 
-.aj-hero img {
-  width: 100%;
+/* 201%: la mitad izquierda sin que asome la unión entre las dos fotos */
+.medida-hero-foto img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 201%;
+  max-width: none;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  display: block;
+  object-position: 42% center;
 }
 
-.aj-hero__overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0,0,0,0.65) 0%,
-    rgba(0,0,0,0.35) 40%,
-    rgba(0,0,0,0.15) 70%,
-    rgba(0,0,0,0) 100%
-  );
-  display: flex;
-  align-items: flex-end;
-  padding: clamp(2rem, 5vw, 4rem);
+@media (min-width: 600px) {
+  .medida-hero-foto {
+    height: auto;
+    aspect-ratio: 5 / 2;
+  }
+
+  .medida-hero-foto img {
+    width: 100%;
+  }
+
+  .medida-hero-texto {
+    padding: 36px 40px 48px;
+  }
 }
 
-.aj-hero__content {
-  max-width: 700px;
+@media (min-width: 1024px) {
+  .medida-hero {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    height: min(50vh, 40vw);
+    min-height: 340px;
+  }
+
+  .medida-hero-foto {
+    aspect-ratio: auto;
+  }
+
+  .medida-hero-texto {
+    align-self: center;
+    padding: 24px clamp(32px, 4vw, 72px) 24px var(--margen);
+  }
+
+  .medida-hero h1 {
+    margin-bottom: 20px;
+  }
+
+  .medida-hero p {
+    font-size: 1.0625rem;
+  }
 }
 
-.aj-hero__title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  font-weight: 600;
-  color: #fff;
-  line-height: 1.15;
-  margin: 0 0 12px;
-}
-
-.aj-hero__sub {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
-  font-weight: 400;
-  color: rgba(255,255,255,0.85);
-  line-height: 1.6;
-  margin: 0;
-}
-
-/* AUTORIDAD */
-.aj-autoridad {
-  background: var(--crema);
-  padding: clamp(4rem, 8vw, 6rem) clamp(1.5rem, 5vw, 2rem);
-  text-align: center;
-  border-bottom: 1px solid var(--borde);
-}
-
-.aj-autoridad__inner {
-  max-width: 800px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-}
-
-.aj-autoridad__texto {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1rem, 1.5vw, 1.1rem);
-  color: #4a4542;
-  line-height: 1.85;
-  margin: 0;
-}
-
-.aj-autoridad__cta {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  color: var(--negro);
-  text-decoration: none;
-  position: relative;
-  padding-bottom: 3px;
+/* Con más anchura cabe el estuche entero: el encuadre se corre a la izquierda */
+@media (min-width: 1280px) {
+  .medida-hero-foto img {
+    object-position: 30% center;
+  }
 }
 
 /* ===== BOTÓN SECUNDARIO GLOBAL ===== */
@@ -1680,20 +1677,6 @@ button:focus-visible {
   background: var(--negro);
   color: var(--blanco);
 }
-
-.aj-autoridad__cta::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--dorado);
-  transition: width 0.3s ease;
-}
-
-.aj-autoridad__cta:hover { color: var(--dorado); }
-.aj-autoridad__cta:hover::after { width: 100%; }
 
 /* PILARES */
 .aj-pilares {
@@ -1890,32 +1873,6 @@ button:focus-visible {
   .aj-pilar__img-wrap {
     aspect-ratio: 4/3;
   }
-}
-
-@media (max-width: 768px) {
-  .aj-hero {
-    height: 70vh;
-    min-height: 400px;
-  }
-
-  .aj-hero__overlay {
-    padding: clamp(1.5rem, 4vw, 2.5rem);
-  }
-}
-
-.aj-nugget-list {
-  list-style: disc;
-  margin: 1rem 0 1rem 1.2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.aj-nugget-list li {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.85rem;
-  color: var(--gris);
-  line-height: 1.5;
 }
 
 /* ===== BOTÓN FLOTANTE CONTACTO ===== */
