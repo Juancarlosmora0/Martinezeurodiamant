@@ -41,84 +41,120 @@
   <link rel="stylesheet" href="style.css?v=sprint01">
 
   <style>
-    .hero-content-wrapper {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      text-align: center;
-      width: 90%;
-      max-width: 800px;
-      z-index: 10;
+    /* ===== BASE DE PORTADA ===== */
+    .enlace-editorial {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--negro);
+      text-decoration: underline;
+      text-decoration-color: var(--dorado);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 8px;
     }
-    .hero-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.5rem, 5vw, 4rem);
+    .enlace-editorial:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    .sin-corte {
+      white-space: nowrap;
+    }
+
+    /* ===== HERO ===== */
+    /* Ocupa la pantalla útil: descuenta cabecera y barra inferior o superior */
+    .hero {
+      display: grid;
+      place-items: center;
+      aspect-ratio: auto;
+      min-height: min(calc(100vh - 152px), 640px);
+      background: var(--negro);
+    }
+    .hero-overlay {
+      background: var(--negro);
+      opacity: 0.55;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 860px;
+      padding: 32px 24px;
+      text-align: center;
       color: var(--blanco);
-      margin-bottom: 1.25rem;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
     }
     .hero-logo-img {
       width: 100%;
-      max-width: 600px;
+      max-width: 220px;
       height: auto;
-      display: block;
-      margin: 0 auto;
+      margin: 0 auto 24px;
     }
-    @media (max-width: 768px) {
-      .hero-logo-img {
-        max-width: 320px;
-      }
+    .hero-title {
+      font-size: clamp(1.75rem, 4.2vw, 3.25rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+      color: var(--blanco);
+      margin-bottom: 16px;
     }
     .hero-subtitle {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(1rem, 1.5vw, 1.2rem);
-      color: var(--blanco);
+      max-width: 38em;
+      margin: 0 auto 24px;
+      font-size: 1rem;
       line-height: 1.6;
-      margin-bottom: 2.5rem;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+      text-wrap: balance;
     }
-    .btn-hero-premium {
-      display: inline-block;
-      padding: 15px 40px;
-      border: 1px solid var(--blanco);
-      background-color: rgba(0, 0, 0, 0.3);
-      color: var(--blanco);
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 500;
-      font-size: 0.9rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      text-decoration: none;
-      backdrop-filter: blur(5px);
-      transition: all 0.4s ease;
-    }
-    .btn-hero-premium:hover {
-      background-color: var(--blanco);
+    .hero-cta-principal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 14px 16px;
+      background: var(--crema);
       color: var(--negro);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      pointer-events: none;
+    .hero-cta-principal:hover {
+      background: var(--dorado);
     }
-    @media (max-width: 768px) {
+    .hero-valoracion {
+      margin-top: 20px;
+      font-size: 1rem;
+      line-height: 1.5;
+      text-wrap: balance;
+    }
+    @media (min-width: 769px) {
+      .hero {
+        min-height: min(calc(100vh - 113px), 760px);
+      }
+      .hero-logo-img {
+        max-width: 380px;
+        margin-bottom: 40px;
+      }
       .hero-title {
         margin-bottom: 20px;
       }
       .hero-subtitle {
-        line-height: 1.6;
-        margin-bottom: 35px;
-        padding: 0 15px;
+        margin-bottom: 36px;
+        font-size: 1.125rem;
       }
-      .btn-hero-premium {
-        display: block;
-        width: 90%;
-        max-width: 320px;
-        margin: 0 auto;
+      .hero-cta-principal {
+        padding: 14px 28px;
+        letter-spacing: 0.06em;
+      }
+      .hero-valoracion {
+        margin-top: 32px;
       }
     }
+
     .historia-section {
       background-color: var(--crema);
     }
@@ -590,22 +626,20 @@
     <source src="imagenes/hero-video.mp4" type="video/mp4">
   </video>
   <div class="hero-overlay" aria-hidden="true"></div>
-  <div class="hero-content-wrapper">
-    <h1 class="hero-title">
-      <img src="imagenes/branding/logo-ae-martinez-joyeros-blanco.svg" alt="A&E Martínez Joyeros" class="hero-logo-img">
-      <span class="sr-only">Joyería y relojería familiar en Alcalá de Henares</span>
-    </h1>
-    <p class="hero-subtitle">
-      Joyería familiar en Alcalá de Henares con más de 30 años de historia. Encuentra desde regalos de tendencia hasta alianzas y diseño a medida, con el trato cercano de siempre.
-    </p>
-    <a href="colecciones.html" class="btn-hero-premium" aria-label="Descubre la colección de joyería de A&E Martínez Joyeros">
-      DESCUBRE LA COLECCIÓN
-    </a>
+  <div class="hero-content">
+    <img src="imagenes/branding/logo-ae-martinez-joyeros-blanco.svg" alt="A&amp;E Martínez Joyeros" class="hero-logo-img">
+    <h1 class="hero-title">Joyería familiar en Alcalá de Henares desde 1996.</h1>
+    <p class="hero-subtitle">Te ayudamos a encontrar, personalizar y cuidar las joyas que forman parte de tu historia.</p>
+    <a href="#ayuda" class="hero-cta-principal">Descubre cómo podemos ayudarte</a>
+    <p class="hero-valoracion"><span class="sin-corte">5,0 sobre 5 en Google ·</span> <span class="sin-corte">Más de 100 reseñas</span></p>
   </div>
+
+  <!-- RESERVADO: contenedor para el futuro asistente de IA. Sin funcionalidad y oculto (atributo hidden) hasta que se desarrolle. -->
+  <div id="asistente-ia" hidden></div>
 </section>
 
 <!-- ===== SILOS ===== -->
-<div class="silos-grid">
+<div class="silos-grid" id="ayuda">
 
   <section id="tendencias" class="silo reveal">
     <span class="silo-label">TENDENCIAS</span>
