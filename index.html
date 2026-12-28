@@ -595,7 +595,7 @@
     }
     .historia-foto {
       overflow: hidden;
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 4 / 5;
     }
     .historia-foto img {
       width: 100%;
@@ -690,16 +690,20 @@
       }
       .con-js .historia-fijo {
         position: sticky;
-        top: calc(50vh - var(--paso) / 2 + 36px);
+        /* El segundo límite evita que la cabecera la tape en pantallas bajas */
+        --alto-foto: max(min(67vh, 79vh - 100px), 300px);
+        top: calc(50vh - var(--alto-foto) / 2 + 25px);
         display: flex;
         flex-direction: column;
         gap: 20px;
-        height: var(--paso);
+        width: min(100%, var(--alto-foto) * 0.8);
       }
+      /* Vertical 4:5, como las fotos: se ven enteras, sin recorte, y el hueco
+         mide lo mismo en las tres etapas */
       .con-js .historia-fotos {
         position: relative;
-        flex: 1;
         display: block;
+        aspect-ratio: 4 / 5;
         margin: 0;
       }
       .con-js .historia-foto {
@@ -1673,16 +1677,13 @@
     <div class="historia-fijo">
       <div class="historia-fotos">
         <div class="historia-foto es-activa">
-          <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Nuestra historia, comienzos (Manuel Martínez y la joyería en 1996) -->
-          <img src="imagenes/pieza%20foto.jpg" alt="Anillos y pendientes sobre una composición de piedras" width="2360" height="1320" loading="lazy" data-placeholder="true">
+          <img src="imagenes/historia/historia-01-antes.webp" alt="Fachada de A&amp;E Martínez Joyeros con la persiana antigua, antes de la reforma" width="1000" height="1250" loading="lazy" decoding="async">
         </div>
         <div class="historia-foto">
-          <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Nuestra historia, relevo familiar (Ana y Esther) -->
-          <img src="imagenes/foto%20regalo%202.webp" alt="Brazalete dorado con motivos vegetales" width="900" height="650" loading="lazy" data-placeholder="true">
+          <img src="imagenes/historia/historia-02-ana-esther.webp" alt="Ana y Esther atendiendo tras el mostrador de A&amp;E Martínez Joyeros" width="1000" height="1250" loading="lazy" decoding="async">
         </div>
         <div class="historia-foto">
-          <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Nuestra historia, la joyería hoy (interior de la tienda) -->
-          <img src="imagenes/foto%20regalo%206.webp" alt="Pendientes y brazalete dorados de superficie ondulada" width="900" height="1070" loading="lazy" data-placeholder="true">
+          <img src="imagenes/historia/historia-03-hoy.webp" alt="La fachada renovada de A&amp;E Martínez Joyeros, con el rótulo pintado a mano" width="1000" height="1250" loading="lazy" decoding="async">
         </div>
       </div>
       <div class="historia-progreso" aria-hidden="true"><span></span><span></span><span></span></div>
