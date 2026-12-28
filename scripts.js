@@ -94,17 +94,22 @@ if ('IntersectionObserver' in window) {
     if (ev.key === 'Tab') document.body.classList.add('using-keyboard');
   });
 })();
-// --- Scroll suave solo para anclas internas ---
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const id = a.getAttribute('href');
-    if (!id || id.length <= 1) return; // href="#" vacío: no es un ancla real
-    const el = document.querySelector(id);
-    if (!el) return; // Si no hay destino, no hacemos nada
-    e.preventDefault();
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+// --- Scroll a anclas de la misma página, también con "index.html#..." desde "/" ---
+// Sin "behavior": manda el CSS, que lo desactiva con prefers-reduced-motion
+(function () {
+  const ruta = url => url.pathname.replace(/index\.html$/, '');
+  document.querySelectorAll('a[href*="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const url = new URL(a.href);
+      if (url.origin !== location.origin || ruta(url) !== ruta(location)) return;
+      if (url.hash.length <= 1) return; // href="#" vacío: no es un ancla real
+      const el = document.getElementById(url.hash.slice(1));
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ block: 'start' });
+    });
   });
-});
+})();
 // === Sticky header: añade/quita .is-sticky según el scroll ===============
 (() => {
   const hdr = document.querySelector('header');

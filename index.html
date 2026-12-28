@@ -74,79 +74,137 @@
         margin-bottom: -84px;
       }
     }
-    /* Ocupa la pantalla útil: descuenta cabecera y barra inferior o superior */
+    /* Llena la pantalla útil: descuenta la barra superior o la inferior.
+       La cabecera flota encima, así que su hueco va como espacio interior. */
     .hero {
       display: grid;
-      place-items: center;
+      align-items: center;
       aspect-ratio: auto;
-      min-height: min(calc(100vh - 152px), 640px);
+      min-height: min(calc(100vh - 53px), 760px);
+      min-height: min(calc(100svh - 53px), 760px);
+      padding-top: 68px;
       background: var(--negro);
     }
     .hero-overlay {
       background: var(--negro);
-      opacity: 0.55;
+      opacity: 0.6;
     }
     .hero-content {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 860px;
-      padding: 32px 24px;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 20px 20px 24px;
       text-align: center;
       color: var(--blanco);
     }
     .hero-logo-img {
       width: 100%;
-      max-width: 220px;
+      max-width: 200px;
       height: auto;
-      margin: 0 auto 24px;
+      margin: 0 auto 20px;
     }
     .hero-title {
-      font-size: clamp(1.75rem, 4.2vw, 3.25rem);
+      margin-bottom: 14px;
+      font-size: clamp(1.75rem, 4.4vw, 3.5rem);
       font-weight: 500;
       line-height: 1.15;
       letter-spacing: -0.01em;
       text-wrap: balance;
       color: var(--blanco);
-      margin-bottom: 16px;
     }
     .hero-subtitle {
-      max-width: 38em;
-      margin: 0 auto 24px;
+      max-width: 40em;
+      margin: 0 auto 22px;
       font-size: 1rem;
-      line-height: 1.6;
+      line-height: 1.55;
       text-wrap: balance;
     }
     .hero-cta-principal {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 12px;
       min-height: 52px;
-      padding: 14px 16px;
+      padding: 12px 20px;
       background: var(--crema);
       color: var(--negro);
-      font-size: 0.8125rem;
+      font-size: 1rem;
       font-weight: 600;
-      line-height: 1.4;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .hero-cta-principal svg {
+      flex-shrink: 0;
+      transition: transform 0.4s ease;
     }
     .hero-cta-principal:hover {
       background: var(--dorado);
     }
+    .hero-cta-principal:hover svg {
+      transform: translateY(4px);
+    }
+
+    /* ===== VALORACIÓN DE GOOGLE ===== */
+    .google-logo {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+    }
+    .estrellas {
+      display: inline-flex;
+      gap: 3px;
+      color: var(--dorado);
+    }
+    .estrellas svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+    /* Dos filas ordenadas en móvil, una sola desde 600px */
     .hero-valoracion {
-      margin-top: 20px;
+      display: inline-grid;
+      grid-template-columns: auto auto;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 10px;
+      min-height: 48px;
+      margin-top: 18px;
+      color: var(--blanco);
       font-size: 1rem;
-      line-height: 1.5;
-      text-wrap: balance;
+    }
+    .hero-valoracion .google-logo {
+      justify-self: end;
+    }
+    .hero-valoracion .estrellas {
+      justify-self: start;
+    }
+    .hero-valoracion-texto {
+      grid-column: 1 / -1;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 6px;
+      transition: text-decoration-color 0.3s ease;
+    }
+    .hero-valoracion:hover .hero-valoracion-texto {
+      text-decoration-color: var(--dorado);
+    }
+    @media (min-width: 600px) {
+      .hero-valoracion {
+        display: inline-flex;
+      }
     }
     @media (min-width: 769px) {
       .hero {
-        min-height: min(calc(100vh - 113px), 760px);
+        min-height: min(calc(100vh - 49px), 920px);
+        padding-top: 84px;
+      }
+      .hero-content {
+        padding: 40px;
       }
       .hero-logo-img {
-        max-width: 380px;
-        margin-bottom: 40px;
+        max-width: 360px;
+        margin-bottom: 36px;
       }
       .hero-title {
         margin-bottom: 20px;
@@ -154,13 +212,20 @@
       .hero-subtitle {
         margin-bottom: 36px;
         font-size: 1.125rem;
+        line-height: 1.65;
       }
       .hero-cta-principal {
-        padding: 14px 28px;
-        letter-spacing: 0.06em;
+        min-height: 56px;
+        padding: 14px 32px;
       }
       .hero-valoracion {
-        margin-top: 32px;
+        margin-top: 28px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-cta-principal svg,
+      .hero-valoracion-texto {
+        transition: none;
       }
     }
 
@@ -991,6 +1056,12 @@
 </head>
 <body>
 
+<!-- Iconos locales: se dibujan con <use href="#..."> -->
+<svg class="sr-only" width="0" height="0" aria-hidden="true">
+  <symbol id="i-estrella" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5L7 14.3l-5.2-5 7.1-.9z"/></symbol>
+  <symbol id="i-flecha-abajo" viewBox="0 0 16 16"><path d="M8 1.5v13M2.5 9L8 14.5 13.5 9" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+
 <!-- ===== BARRA SUPERIOR ===== -->
 <div class="topbar">
   <div class="topbar-inner">
@@ -1064,10 +1135,19 @@
   <div class="hero-overlay" aria-hidden="true"></div>
   <div class="hero-content">
     <img src="imagenes/branding/logo-ae-martinez-joyeros-blanco.svg" alt="A&amp;E Martínez Joyeros" class="hero-logo-img">
-    <h1 class="hero-title">Joyería familiar en Alcalá de Henares desde 1996.</h1>
-    <p class="hero-subtitle">Te ayudamos a encontrar, personalizar y cuidar las joyas que forman parte de tu historia.</p>
-    <a href="#ayuda" class="hero-cta-principal">Descubre cómo podemos ayudarte</a>
-    <p class="hero-valoracion"><span class="sin-corte">5,0 sobre 5 en Google ·</span> <span class="sin-corte">Más de 100 reseñas</span></p>
+    <h1 class="hero-title">Joyería en Alcalá de Henares desde 1996.</h1>
+    <p class="hero-subtitle">Desde un pequeño detalle hasta las joyas que recordarás toda la vida. Descubre nuestra selección de joyería, bisutería y relojería, con el asesoramiento de siempre.</p>
+    <a href="#ayuda" class="hero-cta-principal">
+      Descubre nuestra joyería
+      <svg width="16" height="16" aria-hidden="true"><use href="#i-flecha-abajo"/></svg>
+    </a>
+    <div>
+      <a class="hero-valoracion" href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer" aria-label="5,0 · Más de 100 reseñas en Google. Abre nuestra ficha de Google en una pestaña nueva">
+        <img class="google-logo" src="imagenes/google-g.svg" alt="" width="22" height="22">
+        <span class="estrellas" aria-hidden="true"><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg></span>
+        <span class="hero-valoracion-texto">5,0 · Más de 100 reseñas en Google</span>
+      </a>
+    </div>
   </div>
 
   <!-- RESERVADO: contenedor para el futuro asistente de IA. Sin funcionalidad y oculto (atributo hidden) hasta que se desarrolle. -->
