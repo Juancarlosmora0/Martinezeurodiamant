@@ -1150,7 +1150,7 @@
     }
     .contacto-foto {
       overflow: hidden;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 16 / 9;
     }
     .contacto-foto img {
       width: 100%;
@@ -1216,7 +1216,38 @@
       height: 100%;
       border: 0;
     }
+    /* Móvil: al llegar desde el menú, el primer botón se ve sin desplazarse */
+    @media (max-width: 599px) {
+      .contacto {
+        scroll-margin-top: 76px;
+      }
+      .contacto-datos {
+        padding-top: 28px;
+      }
+      .contacto-datos h2 {
+        margin-bottom: 12px;
+      }
+      .horario {
+        margin: 20px 0;
+        padding: 16px 0;
+      }
+    }
     @media (min-width: 700px) {
+      .contacto-acciones {
+        display: flex;
+        flex-wrap: wrap;
+        max-width: 26em;
+      }
+      .contacto-acciones .boton {
+        flex: 1 1 auto;
+      }
+      .contacto-mapa {
+        height: clamp(400px, 34vw, 560px);
+      }
+    }
+    /* Dos columnas. Hasta 1199px la foto llena la altura y se centra en la
+       vitrina del logotipo; desde 1200px se ve entera, con las tres vitrinas */
+    @media (min-width: 769px) {
       .contacto-ficha {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -1229,21 +1260,24 @@
       .contacto-foto img {
         position: absolute;
         inset: 0;
+        object-position: 53% center;
       }
       .contacto-datos {
         align-self: center;
         padding: 64px 40px 64px clamp(40px, 7vw, 120px);
       }
-      .contacto-acciones {
-        display: flex;
-        flex-wrap: wrap;
-        max-width: 26em;
+    }
+    @media (min-width: 1200px) {
+      .contacto-ficha {
+        grid-template-columns: 7fr 5fr;
+        align-items: center;
       }
-      .contacto-acciones .boton {
-        flex: 1 1 auto;
+      .contacto-foto {
+        aspect-ratio: 16 / 9;
+        min-height: 0;
       }
-      .contacto-mapa {
-        height: clamp(400px, 34vw, 560px);
+      .contacto-datos {
+        padding-left: clamp(40px, 5vw, 96px);
       }
     }
 
@@ -1892,8 +1926,7 @@
 <section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
   <div class="contacto-ficha">
     <div class="contacto-foto">
-      <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Fachada de la joyería -->
-      <img src="imagenes/tendencia.webp" alt="Mano con un anillo dorado de líneas oscuras" width="720" height="720" loading="lazy" data-placeholder="true">
+      <img src="imagenes/tienda/visitanos-tienda.webp" alt="Interior de A&amp;E Martínez Joyeros: las tres vitrinas del fondo bajo las lámparas de la tienda" width="1448" height="814" loading="lazy" decoding="async">
     </div>
 
     <div class="contacto-datos">
