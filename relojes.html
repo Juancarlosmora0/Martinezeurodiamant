@@ -323,6 +323,45 @@
       opacity: 0.4;
     }
 
+    /* Foto de la vitrina: en móvil, bajo el texto y recortada en torno a los
+       relojes; desde 600px, entera y a la derecha del texto */
+    .ani-hero-foto {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-top: 2rem;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center 66%;
+    }
+    @media (min-width: 600px) {
+      .ani-hero {
+        display: grid;
+        grid-template-columns: 1fr min(40%, 360px);
+        align-items: center;
+        gap: clamp(2.5rem, 6vw, 6rem);
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+        text-align: left;
+      }
+      .ani-hero-inner,
+      .ani-hero-sub,
+      .ani-hero-line {
+        margin-left: 0;
+      }
+      .ani-hero-title {
+        text-wrap: balance;
+      }
+      .ani-hero .ani-hero-gancho {
+        text-align: left;
+      }
+      .ani-hero-foto {
+        margin-top: 0;
+        aspect-ratio: 4 / 5;
+      }
+    }
+
     /* ===== PRECIO DESDE — HERO ===== */
     .ani-hero-desde {
       font-family: 'Montserrat', sans-serif;
@@ -606,6 +645,7 @@
     <p class="ani-hero-desde">Desde 49€</p>
     <div class="ani-hero-line" aria-hidden="true"></div>
   </div>
+  <img class="ani-hero-foto" src="imagenes/tienda/relojes-viceroy.webp" alt="Vitrina de relojes Viceroy de señora en A&amp;E Martínez Joyeros" width="1000" height="1250" loading="eager" decoding="async">
 </section>
 
 <!-- ===== CATÁLOGO ===== -->
