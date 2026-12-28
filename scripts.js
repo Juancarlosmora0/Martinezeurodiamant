@@ -162,6 +162,54 @@ document.querySelectorAll('.producto .media').forEach(box=>{
   const done = () => box.classList.add('loaded');
   if (img.complete) done(); else img.addEventListener('load', done, {once:true});
 });
+// Una joya para cada ocasión: una sola categoría abierta a la vez
+(function () {
+  const contenedor = document.getElementById('ocasiones');
+  if (!contenedor) return;
+
+  const escritorio = window.matchMedia('(min-width: 900px)');
+  const categorias = Array.from(contenedor.querySelectorAll('.categoria'));
+  const boton = categoria => categoria.querySelector('.categoria-boton');
+
+  function abrir(elegida) {
+    categorias.forEach(categoria => {
+      const activa = categoria === elegida;
+      categoria.classList.toggle('es-activa', activa);
+      boton(categoria).setAttribute('aria-expanded', activa);
+    });
+  }
+
+  categorias.forEach(categoria => {
+    boton(categoria).addEventListener('click', () => {
+      const yaAbierta = categoria.classList.contains('es-activa');
+      // En escritorio siempre queda una abierta: el marco necesita una foto
+      if (yaAbierta && escritorio.matches) return;
+      abrir(yaAbierta ? null : categoria);
+    });
+
+    // En móvil, al cerrarse la anterior el título pulsado puede quedar fuera
+    categoria.querySelector('.categoria-panel').addEventListener('transitionend', (e) => {
+      if (e.propertyName !== 'grid-template-rows' || escritorio.matches) return;
+      if (!categoria.classList.contains('es-activa')) return;
+      if (boton(categoria).getBoundingClientRect().top < 76) {
+        categoria.scrollIntoView({ block: 'start' });
+      }
+    });
+  });
+
+  // Si se pasa a escritorio con todas cerradas, se abre la primera
+  escritorio.addEventListener('change', (e) => {
+    if (e.matches && !contenedor.querySelector('.es-activa')) abrir(categorias[0]);
+  });
+
+  // Enlaces heredados que apuntan a una categoría concreta
+  const destino = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  const inicial = destino && contenedor.contains(destino) ? destino.closest('.categoria') : categorias[0];
+
+  contenedor.classList.add('con-js');
+  abrir(inicial);
+})();
+
 // Nuestra historia: tres etapas con navegación manual (sin avance automático)
 (function () {
   const etapas = document.getElementById('historia-etapas');

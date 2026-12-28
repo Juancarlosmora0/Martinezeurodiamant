@@ -383,88 +383,142 @@
       }
     }
 
-    /* ===== LO QUE ENCONTRARÁS EN NUESTRA JOYERÍA ===== */
+    /* ===== UNA JOYA PARA CADA OCASIÓN ===== */
+    /* Sin JavaScript las cuatro categorías se leen abiertas.
+       scripts.js añade .con-js: acordeón en móvil; en escritorio la foto de
+       la categoría activa ocupa el marco de la izquierda. Es la misma imagen
+       en los dos casos, no hay fotografías duplicadas. */
     .joyeria {
-      padding: 72px 24px;
+      padding: 80px 20px;
     }
-    .joyeria-titulo {
-      max-width: 16em;
-      margin-bottom: 32px;
-      text-wrap: balance;
-      font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+    .joyeria .titulo-seccion {
+      margin-bottom: 28px;
+    }
+    .categoria {
+      border-top: 1px solid var(--borde);
+    }
+    .categoria:last-child {
+      border-bottom: 1px solid var(--borde);
+    }
+    .categoria h3 {
+      font-size: inherit;
+    }
+    .categoria-boton {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+      min-height: 68px;
+      padding: 14px 4px 14px 0;
+      background: none;
+      border: none;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.375rem, 2.3vw, 2rem);
       font-weight: 500;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
+      line-height: 1.2;
+      text-align: left;
+      color: var(--negro);
+      cursor: pointer;
     }
-    .joyeria-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px 16px;
+    .signo {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    [aria-expanded="true"] > .signo {
+      transform: rotate(45deg);
+    }
+    .categoria-panel {
+      padding-bottom: 28px;
     }
     .categoria-foto {
       overflow: hidden;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 5 / 4;
+      margin-bottom: 20px;
     }
     .categoria-foto img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
-    .categoria h3 {
-      margin: 16px 0 6px;
-      font-size: 1.25rem;
+    .categoria-frase {
+      margin-bottom: 8px;
+      font-size: 1.125rem;
       font-weight: 500;
-      line-height: 1.2;
+      line-height: 1.45;
     }
-    .categoria p {
-      max-width: 34em;
+    .categoria-descripcion {
+      max-width: 36em;
       font-size: 1rem;
-      text-wrap: pretty;
-      line-height: 1.5;
+      line-height: 1.65;
       color: var(--gris);
+      text-wrap: pretty;
     }
-    .categoria--oro,
-    .categoria--reloj {
-      grid-column: 1 / -1;
+    .con-js .categoria-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      padding-bottom: 0;
+      visibility: hidden;
+      transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s;
     }
-    .categoria--oro .categoria-foto,
-    .categoria--reloj .categoria-foto {
-      aspect-ratio: 4 / 3;
+    .con-js .categoria-recorte {
+      min-height: 0;
+      overflow: hidden;
     }
-    .categoria--reloj img {
-      object-position: center 60%;
+    .con-js .categoria-descripcion {
+      padding-bottom: 28px;
     }
-    /* Composición asimétrica: foto principal ancha, el resto escalonado */
-    @media (min-width: 700px) {
+    .con-js .categoria.es-activa .categoria-panel {
+      grid-template-rows: 1fr;
+      visibility: visible;
+    }
+    @media (min-width: 900px) {
       .joyeria {
         max-width: 1440px;
         margin: 0 auto;
-        padding: 112px 40px;
+        padding: 128px 40px;
       }
-      .joyeria-titulo {
+      .joyeria .titulo-seccion {
         margin-bottom: 56px;
       }
-      .joyeria-grid {
-        grid-template-columns: repeat(12, 1fr);
-        gap: clamp(48px, 5vw, 72px) clamp(20px, 2.4vw, 32px);
+      .categoria-boton {
+        min-height: 84px;
       }
-      .categoria h3 {
-        margin-top: 24px;
-        font-size: 1.625rem;
+      .categoria-frase {
+        font-size: 1.1875rem;
       }
-      .categoria--oro {
-        grid-column: 1 / 8;
+      /* Marco fijo a la izquierda: la altura no cambia al elegir categoría */
+      .ocasiones.con-js {
+        --foto: 54%;
+        position: relative;
+        min-height: clamp(560px, 48vw, 680px);
+        padding-left: calc(var(--foto) + clamp(40px, 6vw, 96px));
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
       }
-      .categoria--plata {
-        grid-column: 9 / 13;
-        align-self: end;
+      .con-js .categoria-foto {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: var(--foto);
+        height: 100%;
+        margin: 0;
+        aspect-ratio: auto;
+        opacity: 0;
+        transition: opacity 0.7s ease;
       }
-      .categoria--tendencia {
-        grid-column: 1 / 6;
+      .con-js .es-activa .categoria-foto {
+        opacity: 1;
       }
-      .categoria--reloj {
-        grid-column: 6 / 13;
-        align-self: end;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .signo,
+      .con-js .categoria-panel,
+      .con-js .categoria-foto {
+        transition: none;
       }
     }
 
@@ -1118,6 +1172,7 @@
 <!-- Iconos locales: se dibujan con <use href="#..."> -->
 <svg class="sr-only" width="0" height="0" aria-hidden="true">
   <symbol id="i-estrella" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5L7 14.3l-5.2-5 7.1-.9z"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 18 18"><path d="M9 1v16M1 9h16" fill="none" stroke="currentColor" stroke-width="1.25"/></symbol>
   <symbol id="i-flecha-abajo" viewBox="0 0 16 16"><path d="M8 1.5v13M2.5 9L8 14.5 13.5 9" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
 </svg>
 
@@ -1260,53 +1315,91 @@
   </div>
 </section>
 
-<!-- ===== LO QUE ENCONTRARÁS EN NUESTRA JOYERÍA ===== -->
+<!-- ===== UNA JOYA PARA CADA OCASIÓN ===== -->
 <section class="joyeria" id="joyeria" aria-labelledby="joyeria-titulo">
-  <!-- Anclajes heredados: vercel.json redirige /tendencias a #lookbook-verano y los pies de otras páginas enlazan #colecciones -->
-  <span id="lookbook-verano"></span>
+  <!-- Anclaje heredado: los pies de otras páginas enlazan #colecciones -->
   <span id="colecciones"></span>
 
-  <h2 class="joyeria-titulo" id="joyeria-titulo">Lo que encontrarás en nuestra joyería</h2>
+  <h2 class="titulo-seccion" id="joyeria-titulo">Una joya para cada ocasión</h2>
 
-  <div class="joyeria-grid">
-
-    <article class="categoria categoria--oro">
-      <div class="categoria-foto">
-        <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Joyería de oro -->
-        <img src="imagenes/foto%20regalo%203.webp" alt="Colgante dorado redondo con una piedra central" width="1350" height="975" loading="lazy" data-placeholder="true">
+  <div class="ocasiones" id="ocasiones">
+    <article class="categoria es-activa">
+      <h3>
+        <button type="button" class="categoria-boton" id="boton-oro" aria-expanded="true" aria-controls="panel-oro">
+          Joyería de oro
+          <svg class="signo" aria-hidden="true"><use href="#i-mas"/></svg>
+        </button>
+      </h3>
+      <div class="categoria-panel" id="panel-oro" role="region" aria-labelledby="boton-oro">
+        <div class="categoria-recorte">
+          <div class="categoria-foto">
+            <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Joyería de oro -->
+            <img src="imagenes/foto%20regalo%203.webp" alt="Colgante dorado redondo con una piedra central" width="1350" height="975" loading="lazy" data-placeholder="true">
+          </div>
+          <p class="categoria-frase">Para celebrar algo que merece durar.</p>
+          <p class="categoria-descripcion">Desde unas alianzas hasta una cadena de oro para alguien especial. Te ayudamos a elegir una pieza que conserve su significado con el paso del tiempo.</p>
+        </div>
       </div>
-      <h3>Joyería de oro</h3>
-      <p>Piezas para regalar, para celebrar y para llevar siempre contigo.</p>
     </article>
 
-    <article class="categoria categoria--plata">
-      <div class="categoria-foto">
-        <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Joyería de plata -->
-        <img src="imagenes/foto%20regalo%205.webp" alt="Mujer con un brazalete plateado de textura irregular" width="900" height="1070" loading="lazy" data-placeholder="true">
+    <article class="categoria">
+      <h3>
+        <button type="button" class="categoria-boton" id="boton-plata" aria-expanded="true" aria-controls="panel-plata">
+          Joyería de plata
+          <svg class="signo" aria-hidden="true"><use href="#i-mas"/></svg>
+        </button>
+      </h3>
+      <div class="categoria-panel" id="panel-plata" role="region" aria-labelledby="boton-plata">
+        <div class="categoria-recorte">
+          <div class="categoria-foto">
+            <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Joyería de plata -->
+            <img src="imagenes/foto%20regalo%205.webp" alt="Mujer con un brazalete plateado de textura irregular" width="900" height="1070" loading="lazy" data-placeholder="true">
+          </div>
+          <p class="categoria-frase">Para acompañarte en tu día a día.</p>
+          <p class="categoria-descripcion">Diseños versátiles que puedes combinar, regalar y llevar en cualquier ocasión.</p>
+        </div>
       </div>
-      <h3>Joyería de plata</h3>
-      <p>Diseños para el día a día, fáciles de combinar.</p>
     </article>
 
-    <!-- id="tendencias": lo enlazan los pies de otras páginas -->
-    <article class="categoria categoria--tendencia" id="tendencias">
-      <div class="categoria-foto">
-        <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Bisutería de tendencia -->
-        <img src="imagenes/pulseras%20portada.webp" alt="Mujer con pulseras de piedras de colores en ambas muñecas" width="3000" height="3000" loading="lazy" data-placeholder="true">
+    <article class="categoria" id="tendencias">
+      <!-- Anclajes heredados: los pies de otras páginas enlazan #tendencias y vercel.json redirige /tendencias a #lookbook-verano -->
+      <span id="lookbook-verano"></span>
+      <h3>
+        <button type="button" class="categoria-boton" id="boton-tendencia" aria-expanded="true" aria-controls="panel-tendencia">
+          Bisutería de tendencia
+          <svg class="signo" aria-hidden="true"><use href="#i-mas"/></svg>
+        </button>
+      </h3>
+      <div class="categoria-panel" id="panel-tendencia" role="region" aria-labelledby="boton-tendencia">
+        <div class="categoria-recorte">
+          <div class="categoria-foto">
+            <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Bisutería de tendencia -->
+            <img src="imagenes/pulseras%20portada.webp" alt="Mujer con pulseras de piedras de colores en ambas muñecas" width="3000" height="3000" loading="lazy" data-placeholder="true">
+          </div>
+          <p class="categoria-frase">Para renovar tu estilo con pequeños detalles.</p>
+          <p class="categoria-descripcion">Descubre nuevas formas de combinar tus accesorios y encontrar un regalo especial para diferentes presupuestos.</p>
+        </div>
       </div>
-      <h3>Bisutería de tendencia</h3>
-      <p>Firmas como Luxenter y Vidal &amp; Vidal, también para regalar.</p>
     </article>
 
-    <article class="categoria categoria--reloj">
-      <div class="categoria-foto">
-        <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Relojería -->
-        <img src="imagenes/relojes%20portada.webp" alt="Reloj de acero con esfera oscura en la muñeca" width="967" height="1200" loading="lazy" data-placeholder="true">
+    <article class="categoria">
+      <h3>
+        <button type="button" class="categoria-boton" id="boton-reloj" aria-expanded="true" aria-controls="panel-reloj">
+          Relojería
+          <svg class="signo" aria-hidden="true"><use href="#i-mas"/></svg>
+        </button>
+      </h3>
+      <div class="categoria-panel" id="panel-reloj" role="region" aria-labelledby="boton-reloj">
+        <div class="categoria-recorte">
+          <div class="categoria-foto">
+            <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Relojería -->
+            <img src="imagenes/relojes%20portada.webp" alt="Reloj de acero con esfera oscura en la muñeca" width="967" height="1200" loading="lazy" data-placeholder="true">
+          </div>
+          <p class="categoria-frase">Para regalar tiempo y compartir momentos.</p>
+          <p class="categoria-descripcion">Te ayudamos a elegir un reloj que encaje con tu estilo y tus necesidades, con la tranquilidad de contar con asesoramiento en tienda.</p>
+        </div>
       </div>
-      <h3>Relojería</h3>
-      <p>Viceroy y Mark Maddox, con la garantía gestionada en tienda.</p>
     </article>
-
   </div>
 </section>
 
