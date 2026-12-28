@@ -523,123 +523,169 @@
     }
 
     /* ===== NUESTRA HISTORIA ===== */
+    /* Base (móvil y sin JavaScript): tríptico de fotos y línea temporal.
+       Escritorio con .con-js: las fotos quedan fijas con position: sticky y
+       cambian mientras avanzan los textos. El scroll nunca se intercepta. */
     .historia {
-      padding: 72px 0;
+      --paso: max(58vh, 360px);
+      padding: 80px 20px;
       background: var(--blanco);
     }
-    .historia-titulo {
-      padding: 0 24px;
-      margin-bottom: 32px;
-      font-size: clamp(1.75rem, 3.4vw, 2.75rem);
-      font-weight: 500;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
+    .historia .titulo-seccion {
+      margin-bottom: 28px;
     }
-    /* Sin JavaScript las tres etapas se leen seguidas */
-    .historia-etapas {
+    .historia-fotos {
       display: grid;
-      gap: 40px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 36px;
     }
-    .etapa-foto {
+    .historia-foto {
       overflow: hidden;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 3 / 4;
     }
-    .etapa-foto img {
+    .historia-foto img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
-    .etapa-texto {
-      padding: 24px 24px 0;
-    }
-    .etapa-texto h3 {
-      margin-bottom: 12px;
-      font-size: clamp(1.5rem, 2.6vw, 2.25rem);
-      font-weight: 500;
-      line-height: 1.2;
-      text-wrap: balance;
-    }
-    .etapa-texto p {
-      max-width: 26em;
-      font-size: 1.0625rem;
-      line-height: 1.65;
-      color: var(--gris);
-    }
-    /* Con JavaScript las etapas se apilan y solo se ve la activa */
-    .historia-etapas.es-interactiva {
-      gap: 0;
-    }
-    .es-interactiva .etapa {
-      grid-area: 1 / 1;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.6s ease, visibility 0.6s;
-    }
-    .es-interactiva .etapa.es-activa {
-      opacity: 1;
-      visibility: visible;
-    }
-    .historia-nav {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 24px 24px 0;
-    }
-    .historia-nav[hidden] {
+    .historia-progreso {
       display: none;
     }
-    .historia-nav button {
-      min-height: 56px;
-      padding: 12px 0;
-      border: none;
-      border-top: 2px solid var(--borde);
-      background: none;
-      font-family: inherit;
-      font-size: 0.75rem;
-      font-weight: 600;
-      line-height: 1.4;
-      letter-spacing: 0.04em;
-      text-align: left;
-      text-transform: uppercase;
+    .etapas {
+      list-style: none;
+    }
+    .etapa {
+      --hito: 14px;
+      position: relative;
+      padding: 0 0 32px 32px;
+    }
+    .etapa:last-child {
+      padding-bottom: 0;
+    }
+    /* Tramo de línea hasta la etapa siguiente: base gris y avance dorado */
+    .etapa:not(:last-child)::before,
+    .etapa:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: var(--hito);
+      left: 4px;
+      width: 1px;
+      height: 100%;
+      background: var(--borde);
+    }
+    .etapa:not(:last-child)::after {
+      left: 3.5px;
+      width: 2px;
+      background: var(--dorado);
+      transform-origin: top;
+      transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .etapa-hito {
+      position: absolute;
+      top: calc(var(--hito) - 4px);
+      left: 0;
+      z-index: 1;
+      width: 9px;
+      height: 9px;
+      border: 1px solid var(--dorado);
+      background: var(--dorado);
+      transform: rotate(45deg);
+      transition: background 0.5s ease;
+    }
+    .etapa h3 {
+      margin-bottom: 8px;
+      font-size: clamp(1.375rem, 2.6vw, 2.25rem);
+      font-weight: 500;
+      line-height: 1.25;
+      font-variant-numeric: lining-nums;
+      text-wrap: balance;
+    }
+    .etapa p {
+      max-width: 26em;
+      font-size: 1.0625rem;
+      line-height: 1.6;
       color: var(--gris);
-      cursor: pointer;
-      transition: border-color 0.4s ease, color 0.4s ease;
     }
-    .historia-nav button[aria-selected="true"] {
-      border-top-color: var(--dorado);
-      color: var(--negro);
+    .con-js .etapa:not(.es-pasada)::after {
+      transform: scaleY(0);
     }
-    @media (min-width: 769px) {
+    .con-js .etapa:not(.es-pasada):not(.es-activa) .etapa-hito {
+      background: var(--blanco);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .con-js .etapa-texto {
+        transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .con-js .etapa:not(.es-vista) .etapa-texto {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+    }
+    @media (min-width: 900px) {
       .historia {
-        padding: 112px 0;
+        padding: 112px var(--margen);
       }
-      .historia-titulo {
-        padding: 0 max(40px, calc((100vw - 1360px) / 2));
-        margin-bottom: 56px;
+      .historia .titulo-seccion {
+        margin-bottom: 40px;
       }
-      .etapa {
+      .historia-relato.con-js {
         display: grid;
-        grid-template-columns: 7fr 5fr;
-        align-items: end;
+        grid-template-columns: 6fr 5fr;
+        column-gap: clamp(48px, 7vw, 112px);
+        align-items: start;
       }
-      .etapa-foto {
+      .con-js .historia-fijo {
+        position: sticky;
+        top: calc(50vh - var(--paso) / 2 + 36px);
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        height: var(--paso);
+      }
+      .con-js .historia-fotos {
+        position: relative;
+        flex: 1;
+        display: block;
+        margin: 0;
+      }
+      .con-js .historia-foto {
+        position: absolute;
+        inset: 0;
         aspect-ratio: auto;
-        height: clamp(380px, 42vw, 640px);
+        opacity: 0;
+        transition: opacity 0.8s ease;
       }
-      .etapa-texto {
-        padding: 0 40px 0 clamp(40px, 5vw, 88px);
+      .con-js .historia-foto.es-activa {
+        opacity: 1;
       }
-      .historia-nav {
-        gap: 24px;
-        margin: 40px max(40px, calc((100vw - 1360px) / 2)) 0;
+      .con-js .historia-progreso {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
       }
-      .historia-nav button {
-        font-size: 0.8125rem;
+      .historia-progreso span {
+        height: 2px;
+        background: var(--borde);
+        transition: background 0.6s ease;
+      }
+      .historia-progreso .es-activa,
+      .historia-progreso .es-pasada {
+        background: var(--dorado);
+      }
+      .con-js .etapa {
+        --hito: 50%;
+        display: flex;
+        align-items: center;
+        min-height: var(--paso);
+        padding: 0 0 0 clamp(40px, 5vw, 72px);
       }
     }
     @media (prefers-reduced-motion: reduce) {
-      .es-interactiva .etapa,
-      .historia-nav button {
+      .etapa:not(:last-child)::after,
+      .etapa-hito,
+      .con-js .historia-foto,
+      .historia-progreso span {
         transition: none;
       }
     }
@@ -1405,48 +1451,50 @@
 
 <!-- ===== NUESTRA HISTORIA ===== -->
 <section class="historia" id="nosotros" aria-labelledby="historia-titulo">
-  <h2 class="historia-titulo" id="historia-titulo">Nuestra historia</h2>
+  <h2 class="titulo-seccion" id="historia-titulo">Nuestra historia</h2>
 
-  <div class="historia-etapas" id="historia-etapas">
-    <article class="etapa es-activa" id="etapa-1">
-      <div class="etapa-foto">
-        <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Nuestra historia, comienzos (Manuel Martínez y la joyería en 1996) -->
-        <img src="imagenes/pieza%20foto.jpg" alt="Anillos y pendientes sobre una composición de piedras" width="2360" height="1320" loading="lazy" data-placeholder="true">
+  <div class="historia-relato" id="historia-relato">
+    <div class="historia-fijo">
+      <div class="historia-fotos">
+        <div class="historia-foto es-activa">
+          <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Nuestra historia, comienzos (Manuel Martínez y la joyería en 1996) -->
+          <img src="imagenes/pieza%20foto.jpg" alt="Anillos y pendientes sobre una composición de piedras" width="2360" height="1320" loading="lazy" data-placeholder="true">
+        </div>
+        <div class="historia-foto">
+          <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Nuestra historia, relevo familiar (Ana y Esther) -->
+          <img src="imagenes/foto%20regalo%202.webp" alt="Brazalete dorado con motivos vegetales" width="900" height="650" loading="lazy" data-placeholder="true">
+        </div>
+        <div class="historia-foto">
+          <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Nuestra historia, la joyería hoy (interior de la tienda) -->
+          <img src="imagenes/foto%20regalo%206.webp" alt="Pendientes y brazalete dorados de superficie ondulada" width="900" height="1070" loading="lazy" data-placeholder="true">
+        </div>
       </div>
-      <div class="etapa-texto">
-        <h3>Nuestros comienzos</h3>
-        <p>La joyería abre en 1996, fundada por Manuel Martínez.</p>
-      </div>
-    </article>
+      <div class="historia-progreso" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
 
-    <article class="etapa" id="etapa-2">
-      <div class="etapa-foto">
-        <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Nuestra historia, relevo familiar (Ana y Esther) -->
-        <img src="imagenes/foto%20regalo%202.webp" alt="Brazalete dorado con motivos vegetales" width="900" height="650" loading="lazy" data-placeholder="true">
-      </div>
-      <div class="etapa-texto">
-        <h3>El relevo familiar</h3>
-        <p>Ana y Esther toman el relevo y continúan el negocio.</p>
-      </div>
-    </article>
-
-    <article class="etapa" id="etapa-3">
-      <div class="etapa-foto">
-        <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Nuestra historia, la joyería hoy (interior de la tienda) -->
-        <img src="imagenes/foto%20regalo%206.webp" alt="Pendientes y brazalete dorados de superficie ondulada" width="900" height="1070" loading="lazy" data-placeholder="true">
-      </div>
-      <div class="etapa-texto">
-        <h3>A&amp;E Martínez Joyeros hoy</h3>
-        <p>El mismo trato cercano, en una joyería abierta a nuevas generaciones.</p>
-      </div>
-    </article>
-  </div>
-
-  <!-- Navegación manual. scripts.js la muestra; sin JavaScript permanece oculta. -->
-  <div class="historia-nav" id="historia-nav" role="tablist" aria-label="Etapas de nuestra historia" hidden>
-    <button type="button" role="tab" id="tab-etapa-1" aria-controls="etapa-1" aria-selected="true">Comienzos</button>
-    <button type="button" role="tab" id="tab-etapa-2" aria-controls="etapa-2" aria-selected="false" tabindex="-1">Relevo</button>
-    <button type="button" role="tab" id="tab-etapa-3" aria-controls="etapa-3" aria-selected="false" tabindex="-1">Hoy</button>
+    <ol class="etapas">
+      <li class="etapa">
+        <span class="etapa-hito" aria-hidden="true"></span>
+        <div class="etapa-texto">
+          <h3>1996. Nuestros comienzos</h3>
+          <p>La joyería abre en 1996, fundada por Manuel Martínez.</p>
+        </div>
+      </li>
+      <li class="etapa">
+        <span class="etapa-hito" aria-hidden="true"></span>
+        <div class="etapa-texto">
+          <h3>El relevo familiar</h3>
+          <p>Ana y Esther toman el relevo y continúan el negocio.</p>
+        </div>
+      </li>
+      <li class="etapa">
+        <span class="etapa-hito" aria-hidden="true"></span>
+        <div class="etapa-texto">
+          <h3>A&amp;E Martínez Joyeros hoy</h3>
+          <p>El mismo trato cercano, en una joyería abierta a nuevas generaciones.</p>
+        </div>
+      </li>
+    </ol>
   </div>
 </section>
 

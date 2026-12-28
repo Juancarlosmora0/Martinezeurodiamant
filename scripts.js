@@ -210,38 +210,44 @@ document.querySelectorAll('.producto .media').forEach(box=>{
   abrir(inicial);
 })();
 
-// Nuestra historia: tres etapas con navegación manual (sin avance automático)
+// Nuestra historia: la etapa que cruza el centro de la pantalla marca la foto,
+// la línea dorada y el progreso. Solo observa; nunca interviene en el scroll.
 (function () {
-  const etapas = document.getElementById('historia-etapas');
-  const nav = document.getElementById('historia-nav');
-  if (!etapas || !nav) return;
+  const relato = document.getElementById('historia-relato');
+  if (!relato || !('IntersectionObserver' in window)) return;
 
-  const tabs = Array.from(nav.querySelectorAll('[role="tab"]'));
-  const paneles = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  const etapas = Array.from(relato.querySelectorAll('.etapa'));
+  const fotos = Array.from(relato.querySelectorAll('.historia-foto'));
+  const tramos = Array.from(relato.querySelectorAll('.historia-progreso span'));
 
-  function activar(indice, enfocar) {
-    tabs.forEach((tab, i) => {
-      const activa = i === indice;
-      tab.setAttribute('aria-selected', activa);
-      tab.tabIndex = activa ? 0 : -1;
-      paneles[i].classList.toggle('es-activa', activa);
-    });
-    if (enfocar) tabs[indice].focus();
+  function activar(indice) {
+    [etapas, fotos, tramos].forEach(grupo => grupo.forEach((el, i) => {
+      el.classList.toggle('es-activa', i === indice);
+      el.classList.toggle('es-pasada', i < indice);
+    }));
   }
 
-  tabs.forEach((tab, i) => {
-    paneles[i].setAttribute('role', 'tabpanel');
-    paneles[i].setAttribute('aria-labelledby', tab.id);
-    tab.addEventListener('click', () => activar(i, false));
-    tab.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') activar((i + 1) % tabs.length, true);
-      if (e.key === 'ArrowLeft') activar((i + tabs.length - 1) % tabs.length, true);
+  const centro = new IntersectionObserver((entradas) => {
+    entradas.forEach(entrada => {
+      if (entrada.isIntersecting) activar(etapas.indexOf(entrada.target));
     });
-  });
+  }, { rootMargin: '-50% 0px -50% 0px' });
 
-  etapas.classList.add('es-interactiva');
-  nav.hidden = false;
-  activar(0, false);
+  const aparicion = new IntersectionObserver((entradas) => {
+    entradas.forEach(entrada => {
+      // También las que ya quedaron por encima al llegar desde un enlace
+      if (!entrada.isIntersecting && entrada.boundingClientRect.top > 0) return;
+      entrada.target.classList.add('es-vista');
+      aparicion.unobserve(entrada.target);
+    });
+  }, { threshold: 0.3 });
+
+  relato.classList.add('con-js');
+  activar(0);
+  etapas.forEach(etapa => {
+    centro.observe(etapa);
+    aparicion.observe(etapa);
+  });
 })();
 
 // Cabecera: menú móvil y desplegable de servicios — común a todas las páginas
