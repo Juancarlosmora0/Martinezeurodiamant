@@ -957,7 +957,7 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * { scroll-behavior: auto; }
+  html { scroll-behavior: auto; }
   .reveal,
   .hero-img,
   .bf-img-wrap .img-hover {

@@ -208,6 +208,11 @@ document.querySelectorAll('.producto .media').forEach(box=>{
 
   contenedor.classList.add('con-js');
   abrir(inicial);
+
+  // Hasta entonces, las fotos de las categorías cerradas no compiten por la red
+  const cargada = () => contenedor.classList.add('pagina-cargada');
+  if (document.readyState === 'complete') cargada();
+  else window.addEventListener('load', cargada, { once: true });
 })();
 
 // Nuestra historia: la etapa que cruza el centro de la pantalla marca la foto,

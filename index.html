@@ -88,7 +88,7 @@
     }
     .hero-overlay {
       background: var(--negro);
-      opacity: 0.6;
+      opacity: 0.65;
     }
     .hero-content {
       position: relative;
@@ -523,6 +523,11 @@
       }
     }
 
+    /* Las fotos de las categorías cerradas esperan a que cargue la página */
+    .ocasiones.con-js:not(.pagina-cargada) .categoria:not(.es-activa) img {
+      display: none;
+    }
+
     /* ===== NUESTRA HISTORIA ===== */
     /* Base (móvil y sin JavaScript): tríptico de fotos y línea temporal.
        Escritorio con .con-js: las fotos quedan fijas con position: sticky y
@@ -954,7 +959,7 @@
       }
     }
     @media (prefers-reduced-motion: reduce) {
-      .testimonio::before,
+      .testimonio + .testimonio::before,
       .carrusel-flecha,
       .carrusel-posicion span {
         transition: none;
