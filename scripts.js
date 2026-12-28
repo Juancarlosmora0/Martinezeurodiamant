@@ -307,6 +307,40 @@ document.querySelectorAll('.producto .media').forEach(box=>{
   escritorio.addEventListener('change', ajustar);
 })();
 
+// Preguntas frecuentes: anima la altura del <details> nativo al abrir y cerrar
+(function () {
+  const menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll('.faq details').forEach(pregunta => {
+    const titulo = pregunta.querySelector('summary');
+    let animacion = null;
+
+    titulo.addEventListener('click', (e) => {
+      if (menosMovimiento.matches || !pregunta.animate) return; // apertura nativa
+      e.preventDefault();
+
+      const desde = pregunta.offsetHeight;
+      const abrir = !pregunta.open || pregunta.classList.contains('se-cierra');
+      if (animacion) animacion.cancel();
+
+      pregunta.classList.toggle('se-cierra', !abrir);
+      if (abrir) pregunta.open = true;
+      const borde = pregunta.offsetHeight - pregunta.clientHeight;
+      const hasta = abrir ? pregunta.offsetHeight : titulo.offsetHeight + borde;
+
+      animacion = pregunta.animate(
+        { height: [desde + 'px', hasta + 'px'] },
+        { duration: 420, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+      );
+      animacion.onfinish = () => {
+        if (!abrir) pregunta.open = false;
+        pregunta.classList.remove('se-cierra');
+        animacion = null;
+      };
+    });
+  });
+})();
+
 // Cabecera: menú móvil y desplegable de servicios — común a todas las páginas
 (function () {
   const cabecera = document.querySelector('.main-header');

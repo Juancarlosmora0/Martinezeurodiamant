@@ -961,62 +961,89 @@
     }
 
     /* ===== PREGUNTAS FRECUENTES ===== */
+    /* <details> nativo: funciona sin JavaScript; el script solo anima la altura */
     .faq {
-      max-width: 940px;
-      padding: 72px 24px;
+      max-width: none;
+      padding: 0 24px 72px;
     }
     .faq h2 {
-      margin-bottom: 32px;
-      font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+      margin-bottom: 28px;
+      font-size: clamp(1.875rem, 5vw, 4rem);
       font-weight: 500;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+    .faq details {
+      overflow: hidden;
     }
     .faq summary {
-      position: relative;
-      min-height: 64px;
-      padding: 20px 48px 20px 0;
-      font-size: 1.0625rem;
-      line-height: 1.45;
-    }
-    /* Signo de abrir y cerrar: dos trazos; el vertical desaparece al abrir */
-    .faq summary::before,
-    .faq summary::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      right: 4px;
-      width: 16px;
-      height: 1px;
-      background: var(--negro);
+      min-height: 72px;
+      padding: 20px 0;
+      gap: 24px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+      font-weight: 500;
+      line-height: 1.4;
+      transition: color 0.4s ease;
     }
     .faq summary::after {
-      transform: rotate(90deg);
-      transition: transform 0.4s ease;
+      content: none;
     }
-    .faq details[open] summary::after {
-      transform: rotate(0deg);
+    .faq summary:hover,
+    .faq details[open]:not(.se-cierra) summary {
+      color: var(--oliva-oscuro);
     }
     .faq summary:focus-visible {
       outline: 2px solid var(--dorado);
-      outline-offset: 2px;
+      outline-offset: -2px;
+    }
+    .faq-icono {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      margin-right: 4px;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .faq summary:hover .faq-icono {
+      transform: rotate(90deg);
+    }
+    .faq details[open]:not(.se-cierra) .faq-icono {
+      transform: rotate(135deg);
     }
     .faq details p {
-      max-width: 44em;
-      padding: 0 48px 28px 0;
+      max-width: 42em;
+      padding: 0 42px 28px 0;
       font-size: 1rem;
       line-height: 1.7;
     }
     @media (min-width: 769px) {
       .faq {
-        padding: 112px 40px;
+        padding: 0 var(--margen) 112px;
       }
       .faq h2 {
-        margin-bottom: 48px;
+        margin-bottom: 40px;
+      }
+    }
+    @media (min-width: 1000px) {
+      .faq {
+        display: grid;
+        grid-template-columns: 4fr 7fr;
+        gap: clamp(48px, 7vw, 112px);
+        align-items: start;
+      }
+      .faq h2 {
+        position: sticky;
+        top: 112px;
+        margin-bottom: 0;
+      }
+      .faq summary {
+        min-height: 84px;
       }
     }
     @media (prefers-reduced-motion: reduce) {
-      .faq summary::after {
+      .faq summary,
+      .faq-icono {
         transition: none;
       }
     }
@@ -1721,56 +1748,63 @@
   aria-labelledby="faq-title">
   <h2 id="faq-title">Preguntas frecuentes</h2>
 
-  <details>
-    <summary>¿Dónde se encuentra A&E Martínez Joyeros
-    en Alcalá de Henares?</summary>
-    <p>Estamos ubicados en la <strong>Calle Marqués
-    de Alonso Martínez, 5</strong>, en pleno centro
-    comercial y casco histórico de Alcalá de Henares,
-    muy cerca de la Vía Complutense y la Plaza de
-    Cervantes.</p>
-  </details>
+  <div class="faq-lista">
+    <details>
+      <summary><span>¿Dónde se encuentra A&E Martínez Joyeros
+      en Alcalá de Henares?</span>
+        <svg class="faq-icono" aria-hidden="true"><use href="#i-mas"/></svg></summary>
+      <p>Estamos ubicados en la <strong>Calle Marqués
+      de Alonso Martínez, 5</strong>, en pleno centro
+      comercial y casco histórico de Alcalá de Henares,
+      muy cerca de la Vía Complutense y la Plaza de
+      Cervantes.</p>
+    </details>
 
-  <details>
-    <summary>¿Qué marcas de joyería y relojería
-    ofrecéis?</summary>
-    <p>Somos distribuidores oficiales en Alcalá de
-    firmas de tendencia como <strong>Luxenter, Vidal &amp;
-    Vidal, Viceroy y Mark Maddox</strong>. También
-    contamos con colecciones exclusivas de Fidda
-    y Sobrani.</p>
-  </details>
+    <details>
+      <summary><span>¿Qué marcas de joyería y relojería
+      ofrecéis?</span>
+        <svg class="faq-icono" aria-hidden="true"><use href="#i-mas"/></svg></summary>
+      <p>Somos distribuidores oficiales en Alcalá de
+      firmas de tendencia como <strong>Luxenter, Vidal &amp;
+      Vidal, Viceroy y Mark Maddox</strong>. También
+      contamos con colecciones exclusivas de Fidda
+      y Sobrani.</p>
+    </details>
 
-  <details>
-    <summary>¿Contáis con taller de reparaciones
-    y ajustes?</summary>
-    <p>Sí, en nuestro <strong>taller en
-    tienda</strong> realizamos limpiezas, pulidos,
-    ajustes de eslabones y cambio de pilas, con la
-    experiencia de nuestros 30 años en Alcalá de
-    Henares. Los encargos y reparaciones que requieren
-    fundición, y las reparaciones internas de relojes,
-    los gestionamos como compostura a través de
-    talleres colaboradores de confianza.</p>
-  </details>
+    <details>
+      <summary><span>¿Contáis con taller de reparaciones
+      y ajustes?</span>
+        <svg class="faq-icono" aria-hidden="true"><use href="#i-mas"/></svg></summary>
+      <p>Sí, en nuestro <strong>taller en
+      tienda</strong> realizamos limpiezas, pulidos,
+      ajustes de eslabones y cambio de pilas, con la
+      experiencia de nuestros 30 años en Alcalá de
+      Henares. Los encargos y reparaciones que requieren
+      fundición, y las reparaciones internas de relojes,
+      los gestionamos como compostura a través de
+      talleres colaboradores de confianza.</p>
+    </details>
 
-  <details>
-    <summary>¿Diseñáis alianzas de boda o piezas
-    personalizadas?</summary>
-    <p>En A&E Martínez Joyeros somos expertos en
-    <strong>anillos de compromiso y alianzas de
-    boda</strong>. Ofrecemos asesoramiento para
-    crear piezas a medida y diseños personalizados
-    que se adapten a tu estilo y presupuesto.</p>
-  </details>
+    <details>
+      <summary><span>¿Diseñáis alianzas de boda o piezas
+      personalizadas?</span>
+        <svg class="faq-icono" aria-hidden="true"><use href="#i-mas"/></svg></summary>
+      <p>En A&E Martínez Joyeros somos expertos en
+      <strong>anillos de compromiso y alianzas de
+      boda</strong>. Ofrecemos asesoramiento para
+      crear piezas a medida y diseños personalizados
+      que se adapten a tu estilo y presupuesto.</p>
+    </details>
 
-  <details>
-    <summary>¿Qué métodos de pago aceptáis?</summary>
-    <p>Para tu comodidad, aceptamos efectivo y todas
-    las tarjetas de crédito/débito, ofreciendo
-    atención personalizada para todas tus compras
-    en tienda.</p>
-  </details>
+    <details>
+      <summary><span>¿Qué métodos de pago aceptáis?</span>
+        <svg class="faq-icono" aria-hidden="true"><use href="#i-mas"/></svg></summary>
+      <p>Para tu comodidad, aceptamos efectivo y todas
+      las tarjetas de crédito/débito, ofreciendo
+      atención personalizada para todas tus compras
+      en tienda.</p>
+    </details>
+  </div>
 </section>
 
 <!-- ===== CONTACTO Y UBICACIÓN ===== -->

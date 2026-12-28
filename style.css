@@ -9,6 +9,8 @@
   --gris: #555555;
   --blanco: #FFFFFF;
   --oliva: #6C7D61;
+  /* Oliva con un 40% de negro: contraste suficiente para texto y pie */
+  --oliva-oscuro: #4D5745;
   --borde: rgba(0,0,0,.08);
   --trans: all 0.4s ease;
   /* Solo para la cabecera flotante (excepción documentada en CLAUDE.md) */
