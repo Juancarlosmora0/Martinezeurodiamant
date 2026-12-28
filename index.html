@@ -155,63 +155,6 @@
       }
     }
 
-    .historia-section {
-      background-color: var(--crema);
-    }
-    .historia-container {
-      max-width: 800px;
-      margin: 0 auto;
-      text-align: center;
-      padding: 4rem 1.5rem;
-    }
-    .historia-titulo {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.8rem, 3vw, 2.5rem);
-      color: var(--negro);
-      margin-bottom: 1.25rem;
-    }
-    .historia-intro {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1.1rem;
-      color: var(--negro);
-      font-weight: 500;
-      margin-bottom: 1.25rem;
-      line-height: 1.7;
-    }
-    .historia-completa {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.5s ease-out, opacity 0.5s ease-out;
-      opacity: 0;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.95rem;
-      color: var(--gris);
-      line-height: 1.8;
-      text-align: left;
-    }
-    .historia-completa.abierto {
-      max-height: 1000px;
-      opacity: 1;
-      margin-bottom: 1.25rem;
-    }
-    .btn-leer-mas {
-      background: none;
-      border: none;
-      border-bottom: 1px solid var(--dorado);
-      color: var(--dorado);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      padding-bottom: 3px;
-      transition: color 0.3s, border-bottom-color 0.3s;
-    }
-    .btn-leer-mas:hover {
-      color: var(--negro);
-      border-bottom-color: var(--negro);
-    }
     /* ===== TRES BLOQUES DE SERVICIO ===== */
     /* Móvil: fila compacta (foto a la izquierda, texto a la derecha).
        Escritorio: tres columnas a sangre con la foto arriba. */
@@ -387,6 +330,128 @@
       .categoria--reloj {
         grid-column: 6 / 13;
         align-self: end;
+      }
+    }
+
+    /* ===== NUESTRA HISTORIA ===== */
+    .historia {
+      padding: 72px 0;
+      background: var(--blanco);
+    }
+    .historia-titulo {
+      padding: 0 24px;
+      margin-bottom: 32px;
+      font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    /* Sin JavaScript las tres etapas se leen seguidas */
+    .historia-etapas {
+      display: grid;
+      gap: 40px;
+    }
+    .etapa-foto {
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+    }
+    .etapa-foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .etapa-texto {
+      padding: 24px 24px 0;
+    }
+    .etapa-texto h3 {
+      margin-bottom: 12px;
+      font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+      font-weight: 500;
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+    .etapa-texto p {
+      max-width: 26em;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--gris);
+    }
+    /* Con JavaScript las etapas se apilan y solo se ve la activa */
+    .historia-etapas.es-interactiva {
+      gap: 0;
+    }
+    .es-interactiva .etapa {
+      grid-area: 1 / 1;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s;
+    }
+    .es-interactiva .etapa.es-activa {
+      opacity: 1;
+      visibility: visible;
+    }
+    .historia-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 24px 24px 0;
+    }
+    .historia-nav[hidden] {
+      display: none;
+    }
+    .historia-nav button {
+      min-height: 56px;
+      padding: 12px 0;
+      border: none;
+      border-top: 2px solid var(--borde);
+      background: none;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.04em;
+      text-align: left;
+      text-transform: uppercase;
+      color: var(--gris);
+      cursor: pointer;
+      transition: border-color 0.4s ease, color 0.4s ease;
+    }
+    .historia-nav button[aria-selected="true"] {
+      border-top-color: var(--dorado);
+      color: var(--negro);
+    }
+    @media (min-width: 769px) {
+      .historia {
+        padding: 112px 0;
+      }
+      .historia-titulo {
+        padding: 0 40px;
+        margin-bottom: 56px;
+      }
+      .etapa {
+        display: grid;
+        grid-template-columns: 7fr 5fr;
+        align-items: end;
+      }
+      .etapa-foto {
+        aspect-ratio: auto;
+        height: clamp(380px, 42vw, 640px);
+      }
+      .etapa-texto {
+        padding: 0 40px 0 clamp(40px, 5vw, 88px);
+      }
+      .historia-nav {
+        gap: 24px;
+        margin: 40px 40px 0;
+      }
+      .historia-nav button {
+        font-size: 0.8125rem;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .es-interactiva .etapa,
+      .historia-nav button {
+        transition: none;
       }
     }
 
@@ -703,27 +768,49 @@
 </section>
 
 <!-- ===== NUESTRA HISTORIA ===== -->
-<section class="historia-section" id="nosotros">
-  <div class="historia-container">
-    <h2 class="historia-titulo">Nuestra Historia</h2>
-    <p class="historia-intro">
-      Más de treinta años en el corazón de Alcalá de Henares. Una joyería familiar donde cada pieza tiene una historia y cada cliente, un nombre.
-    </p>
-    <div class="historia-completa" id="textoHistoria">
-      <p><strong>Más de 30 años</strong> en el corazón de <strong>Alcalá de Henares</strong> transformando la pasión por la alta joyería y la relojería en un arte al alcance de todos.</p>
-      <p>La historia de <strong>A&E Martínez Joyeros</strong> comienza con <strong>Manuel Martínez</strong>, joyero de profesión dedicado toda su vida a su gran pasión: la creación y admiración por las piezas únicas. Su oficio, marcado por el detalle y el amor por la orfebrería, sentó las bases de una tradición familiar que hoy continúan sus hijas, <strong>Ana y Esther Martínez</strong>.</p>
-      <p>Con una visión renovada y el mismo espíritu artesanal de su padre, Ana y Esther mantienen vivo su legado en nuestra <strong>tienda de la Calle Marqués de Alonso Martínez</strong>. Combinamos el diseño contemporáneo en <strong>piezas de alta orfebrería</strong> con una atención personalizada que nos define como referentes para quienes buscan <strong>anillos de boda y alianzas de compromiso en Alcalá</strong>.</p>
-      <p>Nuestra vitrina ofrece un equilibrio perfecto entre la tradición y las últimas tendencias. Trabajamos con orfebres españoles de prestigio y somos distribuidores oficiales de firmas líderes en <strong>bisutería de diseño y relojería moderna</strong> como <strong>Vidal &amp; Vidal, Viceroy, Mark Maddox, Fidda y Sobrani</strong>.</p>
-      <a href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener" class="btn-visit">
-        Visítanos en el Centro de Alcalá (Junto a Vía Complutense)
-      </a>
-    </div>
-    <button id="btnHistoria"
-            class="btn-leer-mas"
-            aria-expanded="false"
-            aria-controls="textoHistoria">
-      Conoce nuestra historia ↓
-    </button>
+<section class="historia" id="nosotros" aria-labelledby="historia-titulo">
+  <h2 class="historia-titulo" id="historia-titulo">Nuestra historia</h2>
+
+  <div class="historia-etapas" id="historia-etapas">
+    <article class="etapa es-activa" id="etapa-1">
+      <div class="etapa-foto">
+        <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Nuestra historia, comienzos (Manuel Martínez y la joyería en 1996) -->
+        <img src="imagenes/pieza%20foto.jpg" alt="Anillos y pendientes sobre una composición de piedras" width="2360" height="1320" loading="lazy" data-placeholder="true">
+      </div>
+      <div class="etapa-texto">
+        <h3>Nuestros comienzos</h3>
+        <p>La joyería abre en 1996, fundada por Manuel Martínez.</p>
+      </div>
+    </article>
+
+    <article class="etapa" id="etapa-2">
+      <div class="etapa-foto">
+        <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Nuestra historia, relevo familiar (Ana y Esther) -->
+        <img src="imagenes/foto%20regalo%202.webp" alt="Brazalete dorado con motivos vegetales" width="900" height="650" loading="lazy" data-placeholder="true">
+      </div>
+      <div class="etapa-texto">
+        <h3>El relevo familiar</h3>
+        <p>Ana y Esther toman el relevo y continúan el negocio.</p>
+      </div>
+    </article>
+
+    <article class="etapa" id="etapa-3">
+      <div class="etapa-foto">
+        <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Nuestra historia, la joyería hoy (interior de la tienda) -->
+        <img src="imagenes/foto%20regalo%206.webp" alt="Pendientes y brazalete dorados de superficie ondulada" width="900" height="1070" loading="lazy" data-placeholder="true">
+      </div>
+      <div class="etapa-texto">
+        <h3>A&amp;E Martínez Joyeros hoy</h3>
+        <p>El mismo trato cercano, en una joyería abierta a nuevas generaciones.</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- Navegación manual. scripts.js la muestra; sin JavaScript permanece oculta. -->
+  <div class="historia-nav" id="historia-nav" role="tablist" aria-label="Etapas de nuestra historia" hidden>
+    <button type="button" role="tab" id="tab-etapa-1" aria-controls="etapa-1" aria-selected="true">Comienzos</button>
+    <button type="button" role="tab" id="tab-etapa-2" aria-controls="etapa-2" aria-selected="false" tabindex="-1">Relevo</button>
+    <button type="button" role="tab" id="tab-etapa-3" aria-controls="etapa-3" aria-selected="false" tabindex="-1">Hoy</button>
   </div>
 </section>
 

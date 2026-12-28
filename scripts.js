@@ -157,18 +157,39 @@ document.querySelectorAll('.producto .media').forEach(box=>{
   const done = () => box.classList.add('loaded');
   if (img.complete) done(); else img.addEventListener('load', done, {once:true});
 });
-// Acordeón Historia
-const btnHistoria = document.getElementById('btnHistoria');
-const textoHistoria = document.getElementById('textoHistoria');
+// Nuestra historia: tres etapas con navegación manual (sin avance automático)
+(function () {
+  const etapas = document.getElementById('historia-etapas');
+  const nav = document.getElementById('historia-nav');
+  if (!etapas || !nav) return;
 
-if (btnHistoria && textoHistoria) {
-  btnHistoria.addEventListener('click', () => {
-    textoHistoria.classList.toggle('abierto');
-    const estaAbierto = textoHistoria.classList.contains('abierto');
-    btnHistoria.setAttribute('aria-expanded', estaAbierto);
-    btnHistoria.innerHTML = estaAbierto ? 'Ocultar historia ↑' : 'Conoce nuestra historia ↓';
+  const tabs = Array.from(nav.querySelectorAll('[role="tab"]'));
+  const paneles = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+
+  function activar(indice, enfocar) {
+    tabs.forEach((tab, i) => {
+      const activa = i === indice;
+      tab.setAttribute('aria-selected', activa);
+      tab.tabIndex = activa ? 0 : -1;
+      paneles[i].classList.toggle('es-activa', activa);
+    });
+    if (enfocar) tabs[indice].focus();
+  }
+
+  tabs.forEach((tab, i) => {
+    paneles[i].setAttribute('role', 'tabpanel');
+    paneles[i].setAttribute('aria-labelledby', tab.id);
+    tab.addEventListener('click', () => activar(i, false));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') activar((i + 1) % tabs.length, true);
+      if (e.key === 'ArrowLeft') activar((i + tabs.length - 1) % tabs.length, true);
+    });
   });
-}
+
+  etapas.classList.add('es-interactiva');
+  nav.hidden = false;
+  activar(0, false);
+})();
 
 // Nav toggle (header .nav-toggle/.nav-menu) — común a todas las páginas
 (function() {
