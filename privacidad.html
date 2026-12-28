@@ -7,7 +7,7 @@
   <title>Política de Privacidad | A&E Martínez Joyeros</title>
   
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=sprint01">
+  <link rel="stylesheet" href="style.css?v=sprint02">
 
   <style>
     .legal-container { max-width: 800px; margin: 120px auto 60px; padding: 0 24px; font-family: 'Montserrat', sans-serif; color: #333; }
@@ -37,33 +37,51 @@
 
 <!-- ===== HEADER ===== -->
 <header class="main-header">
-  <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
+  <div class="cabecera">
+    <div class="logo">
+      <a href="/" aria-label="A&amp;E Martínez Joyeros - Inicio">
+        <img src="imagenes/branding/logo-ae-martinez-joyeros.svg" alt="A&amp;E Martínez Joyeros" class="logo-img">
+      </a>
+    </div>
 
-  <div class="logo">
-    <a href="/" aria-label="A&amp;E Martínez Joyeros - Inicio">
-      <img src="imagenes/branding/logo-ae-martinez-joyeros.svg" alt="A&amp;E Martínez Joyeros" class="logo-img">
-    </a>
+    <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-menu" id="menu-principal" aria-label="Navegación principal">
+      <ul class="nav-lista">
+        <li class="nav-servicios">
+          <button type="button" class="nav-enlace nav-servicios-boton" aria-expanded="false" aria-controls="menu-servicios">
+            Servicios
+            <svg viewBox="0 0 12 8" width="12" height="8" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>
+          </button>
+          <div class="nav-servicios-panel" id="menu-servicios">
+            <ul>
+              <!-- DESTINO PROVISIONAL: sección de portada hasta que exista la página de Joyería y bisutería -->
+              <li><a href="index.html#joyeria">Joyería y bisutería</a></li>
+              <!-- DESTINO PROVISIONAL: hasta que exista la página de Compromiso y bodas -->
+              <li><a href="diseno-y-joyeria.html">Compromiso y bodas</a></li>
+              <!-- DESTINO PROVISIONAL: hasta que exista la página de Joyería personalizada -->
+              <li><a href="diseno-y-joyeria.html">Joyería personalizada</a></li>
+              <!-- DESTINO PROVISIONAL: hasta que exista la página de Taller y reparaciones -->
+              <li><a href="diseno-y-joyeria.html#faq-taller-title">Taller y reparaciones</a></li>
+              <li><a href="relojes.html">Relojería</a></li>
+            </ul>
+          </div>
+        </li>
+        <!-- DESTINO PROVISIONAL: hasta que exista la página de Nuestra historia -->
+        <li><a class="nav-enlace" href="index.html#nosotros">Nuestra historia</a></li>
+        <!-- DESTINO PROVISIONAL: hasta que exista la página de Visítanos -->
+        <li><a class="nav-enlace nav-cta" href="index.html#contacto">Visítanos</a></li>
+      </ul>
+
+      <div class="nav-contacto">
+        <a class="nav-contacto-llamar" href="tel:+34918825447">Llamar al 918 82 54 47</a>
+        <a href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+      </div>
+    </nav>
   </div>
-
-  <nav class="nav-menu" aria-label="Navegación principal">
-    <ul>
-      <li><a href="/">Inicio</a></li>
-      <!-- DESTINO PROVISIONAL: sección de portada hasta que exista la página de Joyería -->
-      <li><a href="index.html#joyeria">Joyería</a></li>
-      <!-- DESTINO PROVISIONAL: hasta que exista la página de Bodas y diseño a medida -->
-      <li><a href="diseno-y-joyeria.html">Bodas y diseño a medida</a></li>
-      <!-- DESTINO PROVISIONAL: hasta que exista la página de Taller y reparaciones -->
-      <li><a href="diseno-y-joyeria.html#faq-taller-title">Taller y reparaciones</a></li>
-      <!-- DESTINO PROVISIONAL: hasta que exista la página de Nuestra historia -->
-      <li><a href="index.html#nosotros">Nuestra historia</a></li>
-      <!-- DESTINO PROVISIONAL: hasta que exista la página de Visítanos -->
-      <li><a href="index.html#contacto">Visítanos</a></li>
-    </ul>
-  </nav>
 </header>
 
   <main class="legal-container">
@@ -110,6 +128,6 @@
   </footer>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-<script src="scripts.js?v=sprint01" defer></script>
+<script src="scripts.js?v=sprint02" defer></script>
 </body>
 </html>

@@ -8,8 +8,13 @@
   --dorado: #C8A462;
   --gris: #555555;
   --blanco: #FFFFFF;
+  --oliva: #6C7D61;
   --borde: rgba(0,0,0,.08);
   --trans: all 0.4s ease;
+  /* Solo para la cabecera flotante (excepción documentada en CLAUDE.md) */
+  --sombra-flotante: 0 8px 28px rgba(31,30,28,.10);
+  /* Margen lateral común: 40px, o centrado a 1360px en pantallas anchas */
+  --margen: max(40px, calc((100vw - 1360px) / 2));
 }
 
 *, *::before, *::after {
@@ -20,7 +25,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 96px;
 }
 
 body {
@@ -73,7 +78,7 @@ ul {
     display: flex;
     align-items: center;
     gap: 32px;
-    padding: 0 40px;
+    padding: 0 var(--margen);
   }
 
   .topbar-item {
@@ -118,61 +123,45 @@ ul {
 }
 
 /* ============================================================
-   HEADER
+   CABECERA FLOTANTE
+   .main-header reserva siempre la misma altura; quien encoge al
+   hacer scroll es .cabecera, así el contenido nunca salta.
    ============================================================ */
 
 .main-header {
   position: sticky;
-  top: 0;
-  width: 100%;
-  height: 64px;
+  top: 8px;
+  height: 60px;
   flex-shrink: 0;
+  margin: 8px 12px;
   z-index: 9999;
-  background: var(--crema);
-  border-bottom: 1px solid var(--borde);
+  pointer-events: none;
+}
+
+.cabecera {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 8px;
+  height: 60px;
+  padding: 0 6px 0 16px;
+  pointer-events: auto;
 }
 
-.nav-toggle {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  width: 48px;
-  height: 48px;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  flex-shrink: 0;
-}
-
-.nav-toggle span {
-  display: block;
-  width: 22px;
-  height: 2px;
-  background: var(--negro);
-  transition: var(--trans);
-}
-
-.nav-toggle.active span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-.nav-toggle.active span:nth-child(2) {
-  opacity: 0;
-}
-.nav-toggle.active span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
-}
-
-.logo {
-  flex: none;
-  order: -1;
-  margin-left: 8px;
+/* El fondo va en un pseudoelemento: backdrop-filter en .cabecera
+   impediría que el menú móvil ocupase toda la pantalla.
+   Al 95% de opacidad el texto se lee igual aunque no haya desenfoque. */
+.cabecera::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 4px;
+  background: var(--crema);
+  background: color-mix(in srgb, var(--crema) 95%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--sombra-flotante);
 }
 
 .logo a {
@@ -187,98 +176,272 @@ ul {
   display: block;
 }
 
-/* Menú desplegado: móvil, tablet y portátil pequeño */
-.nav-menu {
-  display: none;
+.nav-toggle {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-toggle span {
   position: absolute;
-  top: 63px;
-  left: 0;
-  width: 100%;
-  max-height: calc(100vh - 64px);
-  overflow-y: auto;
-  background: var(--crema);
-  padding: 12px 0 24px;
-  border-bottom: 1px solid var(--borde);
+  left: 12px;
+  top: 19px;
+  width: 24px;
+  height: 2px;
+  background: var(--negro);
+  transition: transform 0.35s ease;
 }
 
-.nav-menu.active {
-  display: block;
+.nav-toggle span:last-child {
+  top: 28px;
 }
 
-.nav-menu li + li {
-  border-top: 1px solid var(--borde);
+.nav-toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(4.5px) rotate(45deg);
 }
 
-.nav-menu a {
-  display: flex;
-  align-items: center;
-  min-height: 52px;
-  padding: 0 24px;
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--negro);
+.nav-toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-4.5px) rotate(-45deg);
 }
 
-@media (min-width: 769px) {
-  .main-header {
-    padding: 0 40px;
+/* Bloqueo del fondo con el menú abierto. Solo en html: si se pusiera
+   también en body, la cabecera dejaría de ser sticky. */
+html.menu-abierto {
+  overflow: hidden;
+}
+
+/* --- Móvil y tablet: panel a pantalla completa --- */
+@media (max-width: 768px) {
+  .nav-menu {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 84px 24px calc(24px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--crema);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
   }
 
-  .logo {
-    margin-left: 0;
+  .nav-menu.active,
+  .main-header:not(.con-js):focus-within .nav-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav-servicios-boton {
+    display: none;
+  }
+
+  .nav-menu li a {
+    display: flex;
+    align-items: center;
+    min-height: 60px;
+    border-bottom: 1px solid var(--borde);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--negro);
+  }
+
+  .nav-contacto {
+    display: grid;
+    gap: 12px;
+  }
+
+  .nav-contacto a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    border: 1px solid var(--negro);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .nav-contacto .nav-contacto-llamar {
+    background: var(--negro);
+    color: var(--crema);
+  }
+}
+
+/* --- Ordenador: enlaces en línea y desplegable --- */
+@media (min-width: 769px) {
+  .main-header {
+    top: 12px;
+    height: 72px;
+    margin: 12px calc(var(--margen) - 16px);
+  }
+
+  .cabecera {
+    height: 72px;
+    padding: 0 12px 0 16px;
+    transition: height 0.4s ease;
   }
 
   .logo-img {
     height: 40px;
+    transition: height 0.4s ease;
   }
 
-  .nav-menu a {
-    padding: 0 40px;
-  }
-}
-
-/* Seis entradas largas: el menú en línea solo cabe a partir de 1200px */
-@media (min-width: 1200px) {
-  .nav-toggle {
+  .nav-toggle,
+  .nav-contacto {
     display: none;
   }
 
-  .nav-menu,
-  .nav-menu.active {
-    display: block;
-    position: static;
-    width: auto;
-    max-height: none;
-    overflow: visible;
-    padding: 0;
-    border: none;
-  }
-
-  .nav-menu ul {
+  .nav-lista {
     display: flex;
     align-items: center;
-    gap: clamp(16px, 1.8vw, 32px);
+    gap: clamp(8px, 2vw, 28px);
   }
 
-  .nav-menu li + li {
-    border-top: none;
-  }
-
-  .nav-menu a {
-    justify-content: center;
-    min-width: 48px;
+  .nav-enlace {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     min-height: 48px;
-    padding: 0;
-    font-size: 0.8rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    padding: 0 12px;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--negro);
     white-space: nowrap;
+    cursor: pointer;
   }
 
-  .nav-menu a:hover {
+  .nav-enlace:not(.nav-cta):hover {
     text-decoration: underline;
     text-decoration-color: var(--dorado);
     text-underline-offset: 8px;
+  }
+
+  .nav-cta {
+    padding: 0 28px;
+    background: var(--negro);
+    border-radius: 2px;
+    color: var(--crema);
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .nav-cta:hover {
+    background: var(--dorado);
+    color: var(--negro);
+  }
+
+  .nav-servicios {
+    position: relative;
+  }
+
+  .nav-servicios-boton svg {
+    transition: transform 0.35s ease;
+  }
+
+  .nav-servicios-boton[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+
+  .nav-servicios-panel {
+    position: absolute;
+    top: calc(100% + 16px);
+    right: 0;
+    width: 340px;
+    padding: 12px 28px;
+    background: var(--crema);
+    border: 1px solid var(--borde);
+    border-top: 2px solid var(--dorado);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  }
+
+  .nav-servicios-boton[aria-expanded="true"] + .nav-servicios-panel,
+  .main-header:not(.con-js) .nav-servicios:is(:hover, :focus-within) .nav-servicios-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav-servicios-panel li + li {
+    border-top: 1px solid var(--borde);
+  }
+
+  .nav-servicios-panel a {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    transition: transform 0.3s ease;
+  }
+
+  .nav-servicios-panel a:hover {
+    transform: translateX(6px);
+  }
+}
+
+/* Reducción de altura ligada al scroll; donde no se admite,
+   scripts.js pone .is-sticky y lo resuelve una transición. */
+@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .cabecera {
+      animation: cabecera-compacta linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 200px;
+    }
+
+    .logo-img {
+      animation: logo-compacto linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 200px;
+    }
+  }
+
+  @supports not (animation-timeline: scroll()) {
+    .main-header.is-sticky .cabecera {
+      height: 58px;
+    }
+
+    .main-header.is-sticky .logo-img {
+      height: 34px;
+    }
+  }
+}
+
+@keyframes cabecera-compacta {
+  from { height: 72px; }
+  to { height: 58px; }
+}
+
+@keyframes logo-compacto {
+  from { height: 40px; }
+  to { height: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cabecera,
+  .logo-img,
+  .nav-toggle span,
+  .nav-menu,
+  .nav-servicios-boton svg,
+  .nav-servicios-panel,
+  .nav-servicios-panel a {
+    transition: none;
   }
 }
 

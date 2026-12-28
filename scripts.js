@@ -191,22 +191,69 @@ document.querySelectorAll('.producto .media').forEach(box=>{
   activar(0, false);
 })();
 
-// Nav toggle (header .nav-toggle/.nav-menu) — común a todas las páginas
-(function() {
+// Cabecera: menú móvil y desplegable de servicios — común a todas las páginas
+(function () {
+  const cabecera = document.querySelector('.main-header');
   const toggle = document.querySelector('.nav-toggle');
   const menu = document.querySelector('.nav-menu');
-  if (!toggle || !menu) return;
-  toggle.addEventListener('click', () => {
-    menu.classList.toggle('active');
-    toggle.classList.toggle('active');
-    toggle.setAttribute('aria-expanded', menu.classList.contains('active'));
-  });
-  menu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      menu.classList.remove('active');
-      toggle.classList.remove('active');
-      toggle.setAttribute('aria-expanded', 'false');
+  const botonServicios = document.querySelector('.nav-servicios-boton');
+  if (!cabecera || !toggle || !menu || !botonServicios) return;
+
+  cabecera.classList.add('con-js');
+
+  // Menú móvil: bloquea el fondo y lo saca del recorrido del teclado
+  const fondo = Array.from(document.body.children)
+    .filter(el => el !== cabecera && !['SCRIPT', 'STYLE'].includes(el.tagName));
+
+  function menuMovil(abrir) {
+    menu.classList.toggle('active', abrir);
+    toggle.setAttribute('aria-expanded', abrir);
+    toggle.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú');
+    document.documentElement.classList.toggle('menu-abierto', abrir);
+    fondo.forEach(el => { el.inert = abrir; });
+  }
+
+  // Desplegable de escritorio: Enter y Espacio son nativos del botón
+  function servicios(abrir) {
+    botonServicios.setAttribute('aria-expanded', abrir);
+  }
+
+  const estaAbierto = boton => boton.getAttribute('aria-expanded') === 'true';
+
+  toggle.addEventListener('click', () => menuMovil(!estaAbierto(toggle)));
+  botonServicios.addEventListener('click', () => servicios(!estaAbierto(botonServicios)));
+
+  menu.querySelectorAll('a').forEach(enlace => {
+    enlace.addEventListener('click', () => {
+      menuMovil(false);
+      servicios(false);
     });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (estaAbierto(toggle)) {
+      menuMovil(false);
+      toggle.focus();
+    }
+    if (estaAbierto(botonServicios)) {
+      servicios(false);
+      botonServicios.focus();
+    }
+  });
+
+  // Se cierra al pulsar fuera o al salir con el tabulador
+  const grupo = botonServicios.parentElement;
+  document.addEventListener('click', (e) => {
+    if (!grupo.contains(e.target)) servicios(false);
+  });
+  grupo.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && !grupo.contains(e.relatedTarget)) servicios(false);
+  });
+
+  // Si se pasa a escritorio con el menú móvil abierto, se libera el fondo
+  window.matchMedia('(min-width: 769px)').addEventListener('change', (e) => {
+    if (e.matches) menuMovil(false);
   });
 })();
 
