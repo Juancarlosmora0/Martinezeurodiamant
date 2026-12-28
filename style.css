@@ -1678,97 +1678,91 @@ button:focus-visible {
   color: var(--blanco);
 }
 
-/* PILARES */
-.aj-pilares {
-  background: var(--blanco);
-  padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 4vw, 2rem);
-}
-
-.aj-pilares__grid {
+/* TRES SERVICIOS
+   Móvil: fila compacta con la foto a la izquierda, como en "¿En qué podemos
+   ayudarte?" de la portada. Desde 900px: los tres en una misma fila. */
+.servicio {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 3rem;
-  max-width: 1200px;
-  margin: 0 auto;
+  grid-template-columns: 36% 1fr;
+  border-top: 1px solid var(--borde);
+  scroll-margin-top: var(--desfase-ancla);
 }
 
-.aj-pilar {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.aj-pilar__img-wrap {
+.servicio-foto {
+  position: relative;
   overflow: hidden;
-  aspect-ratio: 3/4;
 }
 
-.aj-pilar__img-wrap img {
+.servicio-foto img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  display: block;
-  transition: transform 0.6s ease;
 }
 
-@media (hover: hover) {
-  .aj-pilar:hover .aj-pilar__img-wrap img {
-    transform: scale(1.04);
+#diseno-a-medida .servicio-foto img {
+  object-position: 42% center;
+}
+
+.servicio-texto {
+  padding: 24px 20px;
+}
+
+.servicio h2 {
+  margin-bottom: 8px;
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.servicio p {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--gris);
+  text-wrap: pretty;
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .servicio {
+    grid-template-columns: 30% 1fr;
+  }
+
+  .servicio-texto {
+    padding: 36px 40px;
+  }
+
+  .servicio h2 {
+    font-size: 1.625rem;
   }
 }
 
-.aj-pilar__contenido {
-  padding: 1.5rem 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  flex: 1;
-}
+@media (min-width: 900px) {
+  .servicios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(24px, 3vw, 48px);
+    padding: 48px var(--margen) 80px;
+  }
 
-.aj-pilar__titulo {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(1.2rem, 2vw, 1.5rem);
-  font-weight: 600;
-  color: var(--negro);
-  margin: 0;
-}
+  .servicio {
+    display: block;
+    border-top: none;
+  }
 
-.aj-pilar__texto {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.9rem;
-  color: var(--gris);
-  line-height: 1.7;
-  margin: 0;
-  flex: 1;
-}
+  .servicio-foto {
+    aspect-ratio: 16 / 10;
+  }
 
-.aj-pilar__cta {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--negro);
-  text-decoration: none;
-  position: relative;
-  padding-bottom: 3px;
-  width: fit-content;
-  margin-top: 8px;
-}
+  .servicio-texto {
+    padding: 20px 0 0;
+  }
 
-.aj-pilar__cta::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--dorado);
-  transition: width 0.3s ease;
+  .servicio h2 {
+    font-size: clamp(1.5rem, 2.1vw, 1.875rem);
+  }
 }
-
-.aj-pilar__cta:hover { color: var(--dorado); }
-.aj-pilar__cta:hover::after { width: 100%; }
 
 /* CTA FINAL */
 .aj-cta-final {
@@ -1860,19 +1854,6 @@ button:focus-visible {
 .aj-btn-secondary:hover {
   border-color: var(--dorado);
   color: var(--dorado);
-}
-
-/* RESPONSIVE PILARES */
-@media (max-width: 900px) {
-  .aj-pilares__grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    max-width: 500px;
-  }
-
-  .aj-pilar__img-wrap {
-    aspect-ratio: 4/3;
-  }
 }
 
 /* ===== BOTÓN FLOTANTE CONTACTO ===== */

@@ -150,7 +150,7 @@
               <!-- DESTINO PROVISIONAL: sección de portada hasta que exista la página de Joyería y bisutería -->
               <li><a href="index.html#joyeria">Joyería y bisutería</a></li>
               <!-- DESTINO PROVISIONAL: hasta que exista la página de Compromiso y bodas -->
-              <li><a href="diseno-y-joyeria.html">Compromiso y bodas</a></li>
+              <li><a href="diseno-y-joyeria.html#compromiso-y-bodas">Compromiso y bodas</a></li>
               <!-- DESTINO PROVISIONAL: hasta que exista la página de Joyería personalizada -->
               <li><a href="diseno-y-joyeria.html#diseno-a-medida">Joyería personalizada</a></li>
               <!-- DESTINO PROVISIONAL: hasta que exista la página de Taller y reparaciones -->
@@ -189,82 +189,46 @@
   </div>
 </section>
 
-<!-- ===== PILARES ===== -->
-<section class="aj-pilares">
-  <div class="aj-pilares__grid">
+<!-- ===== SERVICIOS ===== -->
+<!-- Los id son destinos del menú, de la portada y de otras páginas: no cambiarlos
+     sin actualizar todos los enlaces. "Taller y reparaciones" del menú y de la
+     portada apunta a la pregunta #faq-taller, más abajo. -->
+<section class="servicios" aria-label="Servicios">
+  <article class="servicio" id="compromiso-y-bodas">
+    <div class="servicio-foto">
+      <!-- PLACEHOLDER: sustituir por foto real de tienda, categoria Compromiso y bodas -->
+      <img src="imagenes/pieza%20foto.jpg" alt="Anillos y pendientes sobre una composición de piedras" width="2360" height="1320" loading="lazy" data-placeholder="true">
+    </div>
+    <div class="servicio-texto">
+      <h2>Compromiso y bodas</h2>
+      <p>Alianzas y anillos de compromiso que se adaptan a vuestra historia, estilo y presupuesto.</p>
+    </div>
+  </article>
 
-    <!-- Pilar 1: Compromiso -->
-    <article class="aj-pilar reveal">
-      <div class="aj-pilar__img-wrap">
-        <img
-          src="imagenes/pieza%20foto.jpg"
-          alt="Anillos de compromiso y alianzas de boda en Alcalá de Henares — A&E Martínez Joyeros"
-          loading="lazy">
-      </div>
-      <div class="aj-pilar__contenido">
-        <h2 class="aj-pilar__titulo">Compromiso y Bodas</h2>
-        <p class="aj-pilar__texto">Te ayudamos a elegir o diseñar la alianza perfecta. Trabajamos con metales nobles y gemas de calidad, adaptando cada pieza a tu historia.</p>
-        <a
-          href="index.html#contacto"
-          class="aj-pilar__cta"
-          aria-label="Reservar cita privada para anillos de compromiso y alianzas"
-          data-modal-trigger="true"
-          data-asunto="Compromiso y Bodas"
-          rel="noopener">
-          Cuéntanos tu idea →
-        </a>
-      </div>
-    </article>
+  <article class="servicio" id="diseno-a-medida">
+    <div class="servicio-foto">
+      <!-- PLACEHOLDER: sustituir por foto real de tienda, categoria Joyería personalizada -->
+      <img src="imagenes/taller%20foto.jpg" alt="Detalle del trabajo sobre una pieza de joyería" width="2360" height="1326" loading="lazy" data-placeholder="true">
+    </div>
+    <div class="servicio-texto">
+      <h2>Joyería personalizada</h2>
+      <p>Grabados, encargos a medida y nuevas posibilidades para esas joyas que ya tienes.</p>
+    </div>
+  </article>
 
-    <!-- Pilar 2: Diseño a Medida. Destino de "Joyería personalizada" en el menú y la portada -->
-    <article class="aj-pilar reveal" id="diseno-a-medida">
-      <div class="aj-pilar__img-wrap">
-        <img
-          src="imagenes/taller%20foto.jpg"
-          alt="Diseño de joyas a medida con maestros joyeros — A&E Martínez Joyeros Alcalá"
-          loading="lazy">
-      </div>
-      <div class="aj-pilar__contenido">
-        <h2 class="aj-pilar__titulo">Diseño a Medida</h2>
-        <p class="aj-pilar__texto">Cuéntanos tu idea y la hacemos realidad junto a maestros joyeros de confianza, dándole una segunda vida a piezas heredadas o creando algo completamente nuevo.</p>
-        <a
-          href="index.html#contacto"
-          class="aj-pilar__cta"
-          aria-label="Reservar cita privada para diseño de joya a medida"
-          data-modal-trigger="true"
-          data-asunto="Diseño a Medida"
-          rel="noopener">
-          Cuéntanos tu idea →
-        </a>
-      </div>
-    </article>
-
-    <!-- Pilar 3: Taller -->
-    <article class="aj-pilar reveal">
-      <div class="aj-pilar__img-wrap">
-        <img
-          src="imagenes/taller%202%20foto.jpg"
-          alt="Taller de reparación y restauración de joyas en Alcalá de Henares — A&E Martínez Joyeros"
-          loading="lazy">
-      </div>
-      <div class="aj-pilar__contenido">
-        <h2 class="aj-pilar__titulo">Taller y Restauración</h2>
-        <p class="aj-pilar__texto">Gestionamos reparaciones, ajustes y mantenimiento a través de talleres colaboradores de total confianza. Trae tu pieza y te damos presupuesto sin compromiso.</p>
-        <a
-          href="index.html#contacto"
-          class="aj-pilar__cta"
-          aria-label="Consultar sobre reparación o restauración de joyas"
-          data-modal-trigger="true"
-          data-asunto="Taller y Restauración"
-          rel="noopener">
-          Cuéntanos tu idea →
-        </a>
-      </div>
-    </article>
-
-  </div>
+  <article class="servicio" id="taller-y-reparaciones">
+    <div class="servicio-foto">
+      <!-- PLACEHOLDER: sustituir por foto real de tienda, categoria Taller y reparaciones -->
+      <img src="imagenes/taller%202%20foto.jpg" alt="Joyero trabajando en una pieza bajo una lámpara con lupa" width="2344" height="1310" loading="lazy" data-placeholder="true">
+    </div>
+    <div class="servicio-texto">
+      <h2>Taller y reparaciones</h2>
+      <p>Limpieza, pulido, ajustes y reparaciones de joyas y relojes, en tienda o mediante nuestros talleres colaboradores.</p>
+    </div>
+  </article>
 </section>
 
+<!-- ===== FAQ ===== -->
 <section class="faq-taller" aria-labelledby="faq-taller-title">
   <div class="faq-taller-inner">
     <h2 id="faq-taller-title">Preguntas frecuentes sobre
