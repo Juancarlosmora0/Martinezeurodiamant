@@ -308,6 +308,52 @@
       transform-origin: left;
       transition: transform 0.5s ease;
     }
+    /* Móvil: las filas respetan el margen del titular y las tres fotos tienen
+       la misma proporción, sin estirarse con la altura del texto */
+    @media (max-width: 599px) {
+      .ayuda .titulo-seccion {
+        margin-bottom: 24px;
+      }
+      .bloque {
+        --foto: min(28vw, 128px);
+        grid-template-columns: var(--foto) 1fr;
+        column-gap: 16px;
+        margin: 0 20px;
+        padding: 24px 0;
+      }
+      .bloque:last-child {
+        padding-bottom: 0;
+      }
+      .bloque-foto {
+        align-self: start;
+        aspect-ratio: 4 / 5;
+      }
+      .bloque-texto {
+        padding: 0;
+      }
+      .bloque-texto h3 {
+        margin-top: -3px;
+        font-size: clamp(1.1875rem, 5.6vw, 1.375rem);
+      }
+      .bloque-texto p {
+        margin-bottom: 14px;
+      }
+      /* Con esto "Conocer nuestros servicios" cabe en una línea desde 375px */
+      .bloque-cta {
+        letter-spacing: -0.02em;
+      }
+    }
+    @media (max-width: 374px) {
+      /* En dos líneas, el subrayado mide lo que el texto y no toda la columna */
+      .bloque-cta {
+        max-width: 9.6em;
+      }
+    }
+    @media (min-width: 500px) and (max-width: 599px) {
+      .bloque-foto {
+        aspect-ratio: 1;
+      }
+    }
     @media (min-width: 600px) and (max-width: 899px) {
       .bloque {
         grid-template-columns: 30% 1fr;
