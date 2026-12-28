@@ -48,7 +48,7 @@
       min-height: 48px;
       font-size: 0.8125rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
       color: var(--negro);
       text-decoration: underline;
@@ -212,144 +212,6 @@
       color: var(--negro);
       border-bottom-color: var(--negro);
     }
-    /* ===== LOOKBOOK VERANO ===== */
-    .lookbook-verano {
-      background: var(--crema);
-      padding: 56px 0 48px;
-    }
-    .lookbook-inner {
-      max-width: 100%;
-      padding: 0 12px;
-    }
-    .lookbook-titulo {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.5rem, 4vw, 2.2rem);
-      color: var(--negro);
-      text-align: center;
-      margin-bottom: 32px;
-      padding: 0 8px;
-    }
-
-    /* Wrapper con flechas */
-    .lookbook-slider-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 0;
-    }
-
-    /* Slider */
-    .lookbook-slider {
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      scroll-behavior: smooth;
-      flex: 1;
-    }
-    .lookbook-slider::-webkit-scrollbar { display: none; }
-
-    /* Cada slide es un enlace */
-    .lookbook-slide {
-      flex: 0 0 92vw;
-      scroll-snap-align: start;
-      display: block;
-      text-decoration: none;
-      overflow: hidden;
-      aspect-ratio: 1 / 1;
-    }
-    .lookbook-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.4s ease;
-    }
-    .lookbook-slide:hover img {
-      transform: scale(1.03);
-    }
-
-    /* Flechas — ocultas por defecto, visibles en hover del wrap */
-    .lookbook-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 10;
-      width: 44px;
-      height: 44px;
-      background: var(--blanco);
-      border: 1.5px solid var(--negro);
-      border-radius: 50%;
-      color: var(--negro);
-      cursor: pointer;
-      display: none; /* oculto en móvil */
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.3s ease, background 0.2s ease,
-                  color 0.2s ease;
-      padding: 0;
-    }
-    .lookbook-arrow svg {
-      width: 20px;
-      height: 20px;
-    }
-    .lookbook-arrow--prev { left: 8px; }
-    .lookbook-arrow--next { right: 8px; }
-
-    .lookbook-arrow:hover {
-      background: var(--negro);
-      color: var(--blanco);
-    }
-
-    /* Flechas visibles solo en desktop al hacer hover */
-    @media (min-width: 768px) {
-      .lookbook-arrow { display: flex; }
-      .lookbook-slider-wrap:hover .lookbook-arrow {
-        opacity: 1;
-      }
-      .lookbook-slide {
-        flex: 0 0 calc(33.333% - 3px);
-      }
-    }
-    @media (min-width: 1100px) {
-      .lookbook-slide {
-        flex: 0 0 calc(25% - 3px);
-      }
-    }
-
-    /* Editorial SEO */
-    .lookbook-editorial {
-      margin-top: 48px;
-      padding-top: 40px;
-      border-top: 1px solid rgba(0,0,0,0.08);
-      padding-left: 8px;
-      padding-right: 8px;
-    }
-    .lookbook-editorial-titulo {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-      color: var(--negro);
-      margin-bottom: 16px;
-      font-weight: 500;
-    }
-    .lookbook-editorial-texto {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(0.88rem, 1.5vw, 0.95rem);
-      color: var(--gris);
-      line-height: 1.85;
-      margin: 0;
-    }
-    @media (min-width: 768px) {
-      .lookbook-inner { padding: 0 20px; }
-      .lookbook-editorial-texto {
-        column-count: 2;
-        column-gap: 40px;
-      }
-    }
-
     /* ===== TRES BLOQUES DE SERVICIO ===== */
     /* Móvil: fila compacta (foto a la izquierda, texto a la derecha).
        Escritorio: tres columnas a sangre con la foto arriba. */
@@ -366,7 +228,7 @@
     }
     .bloque {
       display: grid;
-      grid-template-columns: 36% 1fr;
+      grid-template-columns: 34% 1fr;
       border-top: 1px solid var(--borde);
     }
     .bloque-foto {
@@ -384,7 +246,7 @@
       object-position: 15% center;
     }
     .bloque-texto {
-      padding: 20px 20px 12px;
+      padding: 20px 16px 12px;
     }
     .bloque-texto h3 {
       margin-bottom: 8px;
@@ -443,63 +305,89 @@
       }
     }
 
-    /* ===== LOOKBOOK — indicador desliza (solo móvil) ===== */
-    .lookbook-swipe-hint {
-      display: block;
-      text-align: center;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.72rem;
-      font-style: italic;
-      color: var(--gris);
-      opacity: 1;
-      margin-top: 10px;
-      letter-spacing: 0.05em;
+    /* ===== LO QUE ENCONTRARÁS EN NUESTRA JOYERÍA ===== */
+    .joyeria {
+      padding: 72px 24px;
     }
-
-    @media (min-width: 768px) {
-      .lookbook-swipe-hint { display: none; }
-    }
-
-    .lookbook-editorial-texto--second {
-      margin-top: 15px;
-    }
-
-    /* ===== EDITORIAL ACORDEÓN ===== */
-
-    /* Mobile: segundo párrafo oculto por defecto */
-    #editorial-segundo-parrafo {
-      display: none;
-    }
-    #editorial-segundo-parrafo.editorial-abierto {
-      display: block;
-    }
-
-    /* Botón Ver más */
-    .editorial-toggle {
-      display: inline-flex;
-      align-items: center;
-      background: transparent;
-      border: none;
-      padding: 6px 0;
-      margin-top: 8px;
-      cursor: pointer;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.8rem;
+    .joyeria-titulo {
+      max-width: 16em;
+      margin-bottom: 32px;
+      text-wrap: balance;
+      font-size: clamp(1.75rem, 3.4vw, 2.75rem);
       font-weight: 500;
-      color: var(--negro);
-      letter-spacing: 0.05em;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      transition: opacity 0.2s ease;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
     }
-    .editorial-toggle:hover { opacity: 0.7; }
-
-    /* Desktop: mostrar todo, ocultar botón */
-    @media (min-width: 768px) {
-      #editorial-segundo-parrafo {
-        display: block !important;
+    .joyeria-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px 16px;
+    }
+    .categoria-foto {
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+    }
+    .categoria-foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .categoria h3 {
+      margin: 16px 0 6px;
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+    .categoria p {
+      max-width: 34em;
+      font-size: 1rem;
+      text-wrap: pretty;
+      line-height: 1.5;
+      color: var(--gris);
+    }
+    .categoria--oro,
+    .categoria--reloj {
+      grid-column: 1 / -1;
+    }
+    .categoria--oro .categoria-foto,
+    .categoria--reloj .categoria-foto {
+      aspect-ratio: 4 / 3;
+    }
+    .categoria--reloj img {
+      object-position: center 60%;
+    }
+    /* Composición asimétrica: foto principal ancha, el resto escalonado */
+    @media (min-width: 700px) {
+      .joyeria {
+        max-width: 1360px;
+        margin: 0 auto;
+        padding: 112px 40px;
       }
-      .editorial-toggle { display: none; }
+      .joyeria-titulo {
+        margin-bottom: 56px;
+      }
+      .joyeria-grid {
+        grid-template-columns: repeat(12, 1fr);
+        gap: clamp(48px, 5vw, 72px) clamp(20px, 2.4vw, 32px);
+      }
+      .categoria h3 {
+        margin-top: 24px;
+        font-size: 1.625rem;
+      }
+      .categoria--oro {
+        grid-column: 1 / 8;
+      }
+      .categoria--plata {
+        grid-column: 9 / 13;
+        align-self: end;
+      }
+      .categoria--tendencia {
+        grid-column: 1 / 6;
+      }
+      .categoria--reloj {
+        grid-column: 6 / 13;
+        align-self: end;
+      }
     }
 
     /* ===== BANNER COOKIES ===== */
@@ -764,153 +652,54 @@
   </div>
 </section>
 
-<!-- ===== LOOKBOOK VERANO ===== -->
-<section class="lookbook-verano" id="lookbook-verano"
-  aria-labelledby="lookbook-titulo">
-  <div class="lookbook-inner">
+<!-- ===== LO QUE ENCONTRARÁS EN NUESTRA JOYERÍA ===== -->
+<section class="joyeria" id="joyeria" aria-labelledby="joyeria-titulo">
+  <!-- Anclajes heredados: vercel.json redirige /tendencias a #lookbook-verano y los pies de otras páginas enlazan #colecciones -->
+  <span id="lookbook-verano"></span>
+  <span id="colecciones"></span>
 
-    <h2 id="lookbook-titulo" class="lookbook-titulo">
-      Tendencias de Temporada en Alcalá de Henares
-    </h2>
+  <h2 class="joyeria-titulo" id="joyeria-titulo">Lo que encontrarás en nuestra joyería</h2>
 
-    <div class="lookbook-slider-wrap">
+  <div class="joyeria-grid">
 
-      <button class="lookbook-arrow lookbook-arrow--prev"
-              aria-label="Anterior">
-        <svg viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="1.5"
-             aria-hidden="true">
-          <circle cx="12" cy="12" r="11"/>
-          <polyline points="13.5,8 9.5,12 13.5,16"/>
-        </svg>
-      </button>
-
-      <div class="lookbook-slider" role="list"
-           aria-label="Lookbook de tendencias de temporada">
-
-        <a href="collares.html" class="lookbook-slide"
-           aria-label="Ver colección de collares">
-          <img src="imagenes/trase vidal collar cascada.webp"
-               alt="Colgante cascada geométrico Vidal &amp; Vidal"
-               loading="lazy">
-        </a>
-
-        <a href="collares.html" class="lookbook-slide"
-           aria-label="Ver colección de collares">
-          <img src="imagenes/traser vidal luna imbertida.webp"
-               alt="Collar doble luna invertida Vidal &amp; Vidal"
-               loading="lazy">
-        </a>
-
-        <a href="collares.html" class="lookbook-slide"
-           aria-label="Ver colección de collares">
-          <img src="imagenes/tras lux collar lacado negro.webp"
-               alt="Gargantilla lacado negro Luxenter"
-               loading="lazy">
-        </a>
-
-        <a href="pulseras.html" class="lookbook-slide"
-           aria-label="Ver colección de pulseras">
-          <img src="imagenes/tras lux ojo.webp"
-               alt="Pulsera ojo de tigre Luxenter"
-               loading="lazy">
-        </a>
-
-        <a href="pulseras.html" class="lookbook-slide"
-           aria-label="Ver colección de pulseras">
-          <img src="imagenes/traseralux rojo.webp"
-               alt="Pulsera jade rojo Luxenter"
-               loading="lazy">
-        </a>
-
-        <a href="pulseras.html" class="lookbook-slide"
-           aria-label="Ver colección de pulseras">
-          <img src="imagenes/traser puls lux Simder.webp"
-               alt="Pulsera Simder azul Luxenter"
-               loading="lazy">
-        </a>
-
-        <a href="pulseras.html" class="lookbook-slide"
-           aria-label="Ver colección de pulseras">
-          <img src="imagenes/traser vidal Reflexes.webp"
-               alt="Pulsera Reflexes Silver Vidal &amp; Vidal"
-               loading="lazy">
-        </a>
-
-        <a href="pendientes.html" class="lookbook-slide"
-           aria-label="Ver colección de pendientes">
-          <img src="imagenes/traser aros entrelazados.webp"
-               alt="Collar aros entrelazados Vidal &amp; Vidal"
-               loading="lazy">
-        </a>
-
-        <a href="pendientes.html" class="lookbook-slide"
-           aria-label="Ver colección de pendientes">
-          <img src="imagenes/traser vidal pend Reflexes.webp"
-               alt="Pendientes Reflexes Silver Vidal &amp; Vidal"
-               loading="lazy">
-        </a>
-
-        <a href="anillos.html" class="lookbook-slide"
-           aria-label="Ver colección de anillos">
-          <img src="imagenes/trase anillo ancho drop.webp"
-               alt="Anillo Ancho Drop Vidal &amp; Vidal"
-               loading="lazy">
-        </a>
-
+    <article class="categoria categoria--oro">
+      <div class="categoria-foto">
+        <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Joyería de oro -->
+        <img src="imagenes/foto%20regalo%203.webp" alt="Colgante dorado redondo con una piedra central" width="1350" height="975" loading="lazy" data-placeholder="true">
       </div>
+      <h3>Joyería de oro</h3>
+      <p>Piezas para regalar, para celebrar y para llevar siempre contigo.</p>
+    </article>
 
-      <button class="lookbook-arrow lookbook-arrow--next"
-              aria-label="Siguiente">
-        <svg viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="1.5"
-             aria-hidden="true">
-          <circle cx="12" cy="12" r="11"/>
-          <polyline points="10.5,8 14.5,12 10.5,16"/>
-        </svg>
-      </button>
+    <article class="categoria categoria--plata">
+      <div class="categoria-foto">
+        <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Joyería de plata -->
+        <img src="imagenes/foto%20regalo%205.webp" alt="Mujer con un brazalete plateado de textura irregular" width="900" height="1070" loading="lazy" data-placeholder="true">
+      </div>
+      <h3>Joyería de plata</h3>
+      <p>Diseños para el día a día, fáciles de combinar.</p>
+    </article>
 
-    </div><!-- fin slider-wrap -->
+    <!-- id="tendencias": lo enlazan los pies de otras páginas -->
+    <article class="categoria categoria--tendencia" id="tendencias">
+      <div class="categoria-foto">
+        <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Bisutería de tendencia -->
+        <img src="imagenes/pulseras%20portada.webp" alt="Mujer con pulseras de piedras de colores en ambas muñecas" width="3000" height="3000" loading="lazy" data-placeholder="true">
+      </div>
+      <h3>Bisutería de tendencia</h3>
+      <p>Firmas como Luxenter y Vidal &amp; Vidal, también para regalar.</p>
+    </article>
 
-    <p class="lookbook-swipe-hint" aria-hidden="true">
-      desliza
-    </p>
+    <article class="categoria categoria--reloj">
+      <div class="categoria-foto">
+        <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Relojería -->
+        <img src="imagenes/relojes%20portada.webp" alt="Reloj de acero con esfera oscura en la muñeca" width="967" height="1200" loading="lazy" data-placeholder="true">
+      </div>
+      <h3>Relojería</h3>
+      <p>Viceroy y Mark Maddox, con la garantía gestionada en tienda.</p>
+    </article>
 
-    <!-- Bloque editorial SEO -->
-    <div class="lookbook-editorial">
-      <h3 class="lookbook-editorial-titulo">
-        Tendencias y Colecciones en Alcalá de Henares
-      </h3>
-      <p class="lookbook-editorial-texto">
-        En <strong>A&E Martínez Joyeros</strong> sabemos que
-        tu estilo es tu mejor carta de presentación. Desde
-        nuestra boutique en el corazón de
-        <strong>Alcalá de Henares</strong>, seleccionamos
-        cuidadosamente las tendencias de cada temporada,
-        protagonizadas por las colecciones oficiales de
-        firmas como <strong>Luxenter</strong> y
-        <strong>Vidal&nbsp;&amp;&nbsp;Vidal</strong>.
-      </p>
-      <button class="editorial-toggle"
-              aria-expanded="false"
-              aria-controls="editorial-segundo-parrafo">
-        <span class="editorial-toggle-label">+ Ver más</span>
-      </button>
-      <p class="lookbook-editorial-texto
-                lookbook-editorial-texto--second"
-         id="editorial-segundo-parrafo">
-        Nuestra apuesta es clara: diseños de precisión,
-        ligeros y totalmente respetuosos con tu piel.
-        Descubre collares de doble altura, pulseras de
-        eslabones perfectas para combinar entre sí y aros
-        de gran volumen. Piezas con acabados impecables en
-        <strong>tonos dorados y plateados
-        inalterables</strong>, pensadas para elevar tu look
-        y acompañarte con comodidad en tu día a día.
-      </p>
-    </div>
-
-  </div><!-- fin lookbook-inner -->
+  </div>
 </section>
 
 <!-- ===== NUESTRA HISTORIA ===== -->
