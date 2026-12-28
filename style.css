@@ -1764,96 +1764,54 @@ button:focus-visible {
   }
 }
 
-/* CTA FINAL */
-.aj-cta-final {
-  background: var(--negro);
-  padding: clamp(4rem, 8vw, 6rem) clamp(1.5rem, 5vw, 2rem);
-  text-align: center;
-  border-top: 2px solid var(--dorado);
+/* CTA FINAL: fondo blanco y botones comunes, como "Visítanos" en la portada */
+.medida-cta {
+  display: grid;
+  gap: 28px;
+  padding: 56px 24px;
+  background: var(--blanco);
 }
 
-.aj-cta-final__inner {
-  max-width: 640px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
+.medida-cta h2 {
+  margin-bottom: 12px;
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
-.aj-cta-final__titulo {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
-  font-weight: 600;
-  color: var(--crema);
-  line-height: 1.2;
-  margin: 0;
+.medida-cta p {
+  max-width: 34em;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--gris);
+  text-wrap: pretty;
 }
 
-.aj-cta-final__sub {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.9rem;
-  color: rgba(255,255,255,0.6);
-  line-height: 1.7;
-  margin: 0;
-}
-
-.aj-cta-final__btns {
-  display: flex;
-  flex-direction: column;
+.medida-cta-acciones {
+  display: grid;
   gap: 12px;
-  margin-top: 8px;
-  width: 100%;
-  max-width: 360px;
 }
 
-@media (min-width: 480px) {
-  .aj-cta-final__btns {
-    flex-direction: row;
-    justify-content: center;
-    max-width: unset;
+@media (min-width: 600px) {
+  .medida-cta-acciones {
+    grid-template-columns: repeat(2, 180px);
   }
 }
 
-.aj-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 14px 28px;
-  background: var(--dorado);
-  color: var(--blanco);
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: background 0.3s ease;
+@media (min-width: 769px) {
+  .medida-cta {
+    padding: 72px var(--margen);
+  }
 }
 
-.aj-btn-primary:hover { background: #b8923d; }
-
-.aj-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 14px 28px;
-  border: 1px solid rgba(255,255,255,0.3);
-  color: rgba(255,255,255,0.8);
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: border-color 0.3s ease, color 0.3s ease;
-}
-
-.aj-btn-secondary:hover {
-  border-color: var(--dorado);
-  color: var(--dorado);
+@media (min-width: 1024px) {
+  .medida-cta {
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+    align-items: center;
+  }
 }
 
 /* ===== BOTÓN FLOTANTE CONTACTO ===== */
