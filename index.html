@@ -572,6 +572,67 @@
       }
     }
 
+    /* ===== PREGUNTAS FRECUENTES ===== */
+    .faq {
+      max-width: 940px;
+      padding: 72px 24px;
+    }
+    .faq h2 {
+      margin-bottom: 32px;
+      font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .faq summary {
+      position: relative;
+      min-height: 64px;
+      padding: 20px 48px 20px 0;
+      font-size: 1.0625rem;
+      line-height: 1.45;
+    }
+    /* Signo de abrir y cerrar: dos trazos; el vertical desaparece al abrir */
+    .faq summary::before,
+    .faq summary::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: 4px;
+      width: 16px;
+      height: 1px;
+      background: var(--negro);
+    }
+    .faq summary::after {
+      transform: rotate(90deg);
+      transition: transform 0.4s ease;
+    }
+    .faq details[open] summary::after {
+      transform: rotate(0deg);
+    }
+    .faq summary:focus-visible {
+      outline: 2px solid var(--dorado);
+      outline-offset: 2px;
+    }
+    .faq details p {
+      max-width: 44em;
+      padding: 0 48px 28px 0;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+    @media (min-width: 769px) {
+      .faq {
+        padding: 112px 40px;
+      }
+      .faq h2 {
+        margin-bottom: 48px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .faq summary::after {
+        transition: none;
+      }
+    }
+
     /* ===== BANNER COOKIES ===== */
     .cookie-banner {
       position: fixed;
