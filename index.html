@@ -1072,26 +1072,13 @@
       letter-spacing: -0.01em;
     }
     .contacto-datos address {
-      font-size: 1.125rem;
+      font-size: 1.1875rem;
       font-style: normal;
       line-height: 1.6;
     }
-    .contacto-telefono {
-      display: inline-flex;
-      align-items: center;
-      min-height: 56px;
-      font-size: 1.375rem;
-      font-weight: 500;
-      white-space: nowrap;
-    }
-    .contacto-telefono:hover {
-      text-decoration: underline;
-      text-decoration-color: var(--dorado);
-      text-underline-offset: 6px;
-    }
     .horario {
       max-width: 26em;
-      margin: 8px 0 32px;
+      margin: 28px 0;
       padding: 20px 0;
       border-top: 1px solid var(--borde);
       border-bottom: 1px solid var(--borde);
@@ -1120,13 +1107,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 0.3em;
       min-height: 56px;
-      padding: 12px 40px;
+      padding: 12px 28px;
       border: 1px solid var(--negro);
-      font-size: 0.875rem;
+      font-size: 1rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
     }
     .boton--principal {
       background: var(--negro);
@@ -1142,10 +1128,16 @@
       flex-direction: column;
       align-items: flex-start;
     }
+    /* El fondo crema evita el destello blanco mientras carga el mapa */
+    .contacto-mapa {
+      overflow: hidden;
+      height: clamp(320px, 88vw, 400px);
+      background: var(--crema);
+    }
     .contacto-mapa iframe {
       display: block;
       width: 100%;
-      height: 340px;
+      height: 100%;
       border: 0;
     }
     @media (min-width: 700px) {
@@ -1169,9 +1161,13 @@
       .contacto-acciones {
         display: flex;
         flex-wrap: wrap;
+        max-width: 26em;
       }
-      .contacto-mapa iframe {
-        height: 440px;
+      .contacto-acciones .boton {
+        flex: 1 1 auto;
+      }
+      .contacto-mapa {
+        height: clamp(400px, 34vw, 560px);
       }
     }
 
@@ -1818,10 +1814,9 @@
     <div class="contacto-datos">
       <h2 id="contacto-titulo">Visítanos</h2>
       <address>
-        Calle Marqués de Alonso Martínez, 5<br>
+        Calle Marqués de Alonso <span class="sin-corte">Martínez, 5</span><br>
         28805 Alcalá de Henares (Madrid)
       </address>
-      <a class="contacto-telefono" href="tel:+34918825447">918 82 54 47</a>
 
       <div class="horario">
         <h3>Horario</h3>
@@ -1837,7 +1832,7 @@
 
       <div class="contacto-acciones">
         <a class="boton boton--principal" href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
-        <a class="boton" href="tel:+34918825447">Llamar</a>
+        <a class="boton" href="tel:+34918825447">Llamar al <span class="sin-corte">918 82 54 47</span></a>
       </div>
 
       <div class="contacto-secundario">
