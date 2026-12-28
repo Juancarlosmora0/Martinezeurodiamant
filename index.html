@@ -74,15 +74,16 @@
         margin-bottom: -84px;
       }
     }
-    /* Llena la pantalla útil: descuenta la barra superior o la inferior.
-       La cabecera flota encima, así que su hueco va como espacio interior. */
+    /* Llena la pantalla. La cabecera y la barra inferior flotan encima, así
+       que sus huecos van como espacio interior. */
     .hero {
       display: grid;
       align-items: center;
       aspect-ratio: auto;
-      min-height: min(calc(100vh - 53px), 760px);
-      min-height: min(calc(100svh - 53px), 760px);
-      padding-top: 68px;
+      min-height: min(100vh, 880px);
+      min-height: min(100svh, 880px);
+      padding: 68px 0 82px;
+      padding-bottom: var(--hueco-barra);
       background: var(--negro);
     }
     .hero-overlay {
@@ -197,7 +198,7 @@
     @media (min-width: 769px) {
       .hero {
         min-height: min(calc(100vh - 49px), 920px);
-        padding-top: 84px;
+        padding: 84px 0 0;
       }
       .hero-content {
         padding: 40px;

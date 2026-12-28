@@ -17,6 +17,8 @@
   --sombra-flotante: 0 8px 28px rgba(31,30,28,.10);
   /* Margen lateral común: 40px, o centrado a 1360px en pantallas anchas */
   --margen: max(40px, calc((100vw - 1360px) / 2));
+  /* Alto que ocupa la barra inferior de móvil, con su separación */
+  --hueco-barra: calc(82px + env(safe-area-inset-bottom));
 }
 
 *, *::before, *::after {
@@ -1634,6 +1636,7 @@ button:focus-visible {
 @media (max-width: 768px) {
   .contact-float-btn {
     right: 12px;
+    bottom: var(--hueco-barra);
     width: 48px;
     height: 48px;
   }
@@ -1788,16 +1791,20 @@ button:focus-visible {
 .contact-modal-feedback.error { color: #c0392b; }
 
 /* ===== BARRA CTA MÓVIL ===== */
+/* Flota como la cabecera: mismo margen de 12px, 58px de alto y botón negro.
+   Sin sombra (es exclusiva de la cabecera): la separa un borde fino. */
 .mobile-cta-bar {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  background: var(--negro);
-  border-top: 1px solid var(--dorado);
-  padding-bottom: env(safe-area-inset-bottom);
+  right: max(12px, env(safe-area-inset-right));
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: max(12px, env(safe-area-inset-left));
   z-index: 9990;
+  display: flex;
+  height: 58px;
+  padding: 4px;
+  border: 1px solid var(--dorado);
+  border-radius: 2px;
+  background: var(--crema);
 }
 
 .mobile-cta-bar__item {
@@ -1805,26 +1812,22 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 52px;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  border-radius: 2px;
+  font-size: 1rem;
+  font-weight: 600;
   white-space: nowrap;
-  text-transform: uppercase;
-  color: var(--blanco);
-  text-decoration: none;
-  border-right: 1px solid var(--dorado);
-  transition: color 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  color: var(--negro);
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
-.mobile-cta-bar__item:last-child {
-  border-right: none;
+.mobile-cta-bar__item:first-child {
+  background: var(--negro);
+  color: var(--crema);
 }
 
-.mobile-cta-bar__item:hover,
-.mobile-cta-bar__item:focus-visible {
-  color: var(--dorado);
+.mobile-cta-bar__item:first-child:active {
+  background: var(--dorado);
+  color: var(--negro);
 }
 
 .mobile-cta-bar__item:focus-visible {
@@ -1832,23 +1835,16 @@ button:focus-visible {
   outline-offset: -4px;
 }
 
-body:has(.mobile-cta-bar) {
-  padding-bottom: calc(53px + env(safe-area-inset-bottom));
-}
-
 @media (max-width: 768px) {
-  #contact-float-trigger {
-    /* 53px de barra + 12px de separación: nunca se pisan */
-    bottom: calc(53px + env(safe-area-inset-bottom) + 12px);
+  /* El pie reserva el hueco: la barra nunca tapa sus enlaces */
+  body:has(.mobile-cta-bar) :is(.site-footer, .pie) {
+    padding-bottom: calc(24px + var(--hueco-barra));
   }
 }
 
 @media (min-width: 769px) {
   .mobile-cta-bar {
     display: none;
-  }
-  body:has(.mobile-cta-bar) {
-    padding-bottom: 0;
   }
 }
 
@@ -1857,6 +1853,31 @@ body:has(.mobile-cta-bar) {
     transition: none;
   }
 }
+
+/* Nada puede ensanchar la página en móvil: la barra inferior se cortaría.
+   "clip" no crea zona de scroll, así que position: sticky sigue funcionando. */
+main {
+  overflow-x: clip;
+}
+.producto-card {
+  min-width: 0;
+}
+@media (max-width: 480px) {
+  .producto-card .btn-outline-whatsapp {
+    padding-right: 2px;
+    padding-left: 2px;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 360px) {
+  .producto-card .ani-card-info {
+    padding-right: 0;
+    padding-left: 0;
+  }
+}
+
+/* CHATBOT ANTIGUO, OCULTO. Para recuperarlo, borrar solo la línea siguiente. */
+#contact-float-trigger { display: none; }
 
 .footer-col li:not(:has(a)) {
   font-family: 'Montserrat', sans-serif;
