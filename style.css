@@ -22,6 +22,11 @@
   /* Barra superior informativa: 40px hasta 768px y 49px desde 769px.
      49px es lo que descuenta el hero de la portada: no cambiarlo por separado */
   --alto-barra: clamp(40px, calc((100vw - 768px) * 49), 49px);
+  /* Hasta dónde llega la cabecera reducida, con su separación: 8 + 60px hasta
+     768px y 12 + 58px desde 769px */
+  --alto-cabecera: clamp(68px, calc((100vw - 768px) * 70), 70px);
+  /* Hueco sobre cualquier destino de un enlace: barra + cabecera + 16px */
+  --desfase-ancla: calc(var(--alto-barra) + var(--alto-cabecera) + 16px);
 }
 
 *, *::before, *::after {
@@ -32,7 +37,16 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+}
+
+/* Destinos de ancla y elementos que reciben el foco: nunca bajo la cabecera */
+:where([id], a, button, summary, input, textarea) {
+  scroll-margin-top: var(--desfase-ancla);
+}
+
+/* Se recolocan solas al cambiar de categoría: conservan su propio margen */
+.categoria {
+  scroll-margin-top: 96px;
 }
 
 body {
@@ -1232,6 +1246,19 @@ details p {
 .reveal.in {
   opacity: 1;
   transform: none;
+}
+
+/* El destino de un enlace se ve siempre, y sin JavaScript se ve todo */
+.reveal:target {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 a:focus-visible,

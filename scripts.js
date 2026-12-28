@@ -122,6 +122,14 @@ if ('IntersectionObserver' in window) {
 // Sin "behavior": manda el CSS, que lo desactiva con prefers-reduced-motion
 (function () {
   const ruta = url => url.pathname.replace(/index\.html$/, '');
+
+  // Si el destino es una pregunta plegada (<details>), se abre al llegar:
+  // con la página recién cargada, con atrás/adelante y al pulsar el enlace
+  const abrirSiEsPregunta = el => { if (el && el.tagName === 'DETAILS') el.open = true; };
+  const abrirPorHash = () => abrirSiEsPregunta(document.getElementById(location.hash.slice(1)));
+  abrirPorHash();
+  window.addEventListener('hashchange', abrirPorHash);
+
   document.querySelectorAll('a[href*="#"]').forEach(a => {
     a.addEventListener('click', e => {
       const url = new URL(a.href);
@@ -130,7 +138,9 @@ if ('IntersectionObserver' in window) {
       const el = document.getElementById(url.hash.slice(1));
       if (!el) return;
       e.preventDefault();
-      el.scrollIntoView({ block: 'start' });
+      abrirSiEsPregunta(el);
+      // En el siguiente fotograma: el menú móvil ya se ha cerrado
+      requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
     });
   });
 })();

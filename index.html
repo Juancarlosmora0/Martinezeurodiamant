@@ -1594,9 +1594,9 @@
               <!-- DESTINO PROVISIONAL: hasta que exista la página de Compromiso y bodas -->
               <li><a href="diseno-y-joyeria.html">Compromiso y bodas</a></li>
               <!-- DESTINO PROVISIONAL: hasta que exista la página de Joyería personalizada -->
-              <li><a href="diseno-y-joyeria.html">Joyería personalizada</a></li>
+              <li><a href="diseno-y-joyeria.html#diseno-a-medida">Joyería personalizada</a></li>
               <!-- DESTINO PROVISIONAL: hasta que exista la página de Taller y reparaciones -->
-              <li><a href="diseno-y-joyeria.html#faq-taller-title">Taller y reparaciones</a></li>
+              <li><a href="diseno-y-joyeria.html#faq-taller">Taller y reparaciones</a></li>
               <li><a href="relojes.html">Relojería</a></li>
             </ul>
           </div>
@@ -1667,8 +1667,12 @@
       </div>
     </a>
 
-    <!-- Con JavaScript abre el formulario; sin él, lleva a la página de diseño -->
-    <a class="bloque" href="diseno-y-joyeria.html" data-modal-trigger="true" data-asunto="Joyería personalizada">
+    <!-- FUTURO ASISTENTE: este bloque ya no abre el formulario antiguo, es un enlace normal.
+         Para engancharlo al asistente nuevo basta con escuchar su data-accion en scripts.js:
+           document.querySelector('[data-accion="asistente-joyeria-personalizada"]')
+             .addEventListener('click', (e) => { e.preventDefault(); abrirAsistente(); });
+         El href se mantiene: es el destino si el asistente o el JavaScript fallan. -->
+    <a class="bloque" href="diseno-y-joyeria.html#diseno-a-medida" data-accion="asistente-joyeria-personalizada">
       <div class="bloque-foto">
         <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Joyería personalizada -->
         <img src="imagenes/charms1.webp" alt="Tres colgantes dorados con forma de caracola, concha y estrella" width="1080" height="1080" loading="lazy" data-placeholder="true">
@@ -1680,7 +1684,7 @@
       </div>
     </a>
 
-    <a class="bloque" href="diseno-y-joyeria.html#faq-taller-title">
+    <a class="bloque" href="diseno-y-joyeria.html#faq-taller">
       <div class="bloque-foto">
         <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Taller y reparaciones -->
         <img src="imagenes/taller%20foto.jpg" alt="Detalle del trabajo sobre una pieza de joyería" width="2360" height="1326" loading="lazy" data-placeholder="true">
