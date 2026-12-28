@@ -1513,10 +1513,10 @@ button:focus-visible {
    DISEÑO Y JOYERÍA (diseno-y-joyeria.html)
    ============================================================ */
 
-/* HERO: panel de texto y díptico de fotografías.
-   Hasta 599px se ve solo la mitad izquierda de la imagen; de 600 a 1023px,
-   las dos sobre el texto; desde 1024px, texto a la izquierda y media pantalla
-   de alto, para que los servicios asomen debajo. */
+/* HERO: panel de texto y fotografía vertical 4:5.
+   Hasta 599px la foto va sobre el texto, recortada en torno al pendiente; de
+   600 a 1023px, entera y al lado del texto; desde 1024px, media pantalla de
+   alto, para que los servicios asomen debajo. */
 .medida-hero {
   display: flex;
   flex-direction: column-reverse;
@@ -1548,32 +1548,31 @@ button:focus-visible {
 .medida-hero-foto {
   position: relative;
   overflow: hidden;
-  height: clamp(200px, 56vw, 320px);
+  aspect-ratio: 4 / 3;
 }
 
-/* 201%: la mitad izquierda sin que asome la unión entre las dos fotos */
 .medida-hero-foto img {
   position: absolute;
   top: 0;
   left: 0;
-  width: 201%;
-  max-width: none;
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 42% center;
+  object-position: center 68%;
 }
 
 @media (min-width: 600px) {
-  .medida-hero-foto {
-    height: auto;
-    aspect-ratio: 5 / 2;
+  .medida-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 
-  .medida-hero-foto img {
-    width: 100%;
+  .medida-hero-foto {
+    aspect-ratio: 4 / 5;
   }
 
   .medida-hero-texto {
+    align-self: center;
     padding: 36px 24px 48px;
   }
 }
@@ -1586,8 +1585,7 @@ button:focus-visible {
 
 @media (min-width: 1024px) {
   .medida-hero {
-    display: grid;
-    grid-template-columns: 5fr 7fr;
+    grid-template-columns: 7fr 5fr;
     height: min(50vh, 40vw);
     min-height: 340px;
   }
@@ -1597,7 +1595,6 @@ button:focus-visible {
   }
 
   .medida-hero-texto {
-    align-self: center;
     padding: 24px clamp(32px, 4vw, 72px) 24px var(--margen);
   }
 
@@ -1607,13 +1604,6 @@ button:focus-visible {
 
   .medida-hero p {
     font-size: 1.0625rem;
-  }
-}
-
-/* Con más anchura cabe el estuche entero: el encuadre se corre a la izquierda */
-@media (min-width: 1280px) {
-  .medida-hero-foto img {
-    object-position: 30% center;
   }
 }
 
