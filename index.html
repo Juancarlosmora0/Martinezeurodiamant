@@ -230,23 +230,29 @@
     }
 
     /* ===== TRES BLOQUES DE SERVICIO ===== */
-    /* Móvil: fila compacta (foto a la izquierda, texto a la derecha).
-       Escritorio: tres columnas a sangre con la foto arriba. */
+    /* Cada bloque es un único enlace.
+       Móvil: fila compacta con la foto a la izquierda.
+       Escritorio: tres fotografías grandes a sangre, con el texto en una
+       cartela crema que muerde la esquina inferior de la imagen. */
     .ayuda {
-      padding-top: 56px;
+      padding-top: 64px;
     }
-    .ayuda-titulo {
-      padding: 0 24px;
-      margin-bottom: 32px;
-      font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+    .titulo-seccion {
+      font-size: clamp(1.875rem, 3.6vw, 3rem);
       font-weight: 500;
       line-height: 1.15;
       letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+    .ayuda .titulo-seccion {
+      padding: 0 20px;
+      margin-bottom: 32px;
     }
     .bloque {
       display: grid;
-      grid-template-columns: 34% 1fr;
+      grid-template-columns: 36% 1fr;
       border-top: 1px solid var(--borde);
+      color: var(--negro);
     }
     .bloque-foto {
       position: relative;
@@ -258,69 +264,122 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
     }
     #alta-joyeria .bloque-foto img {
-      object-position: 15% center;
+      object-position: 14% center;
     }
     .bloque-texto {
-      padding: 20px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 24px 20px;
     }
     .bloque-texto h3 {
       margin-bottom: 8px;
-      font-size: 1.25rem;
+      font-size: 1.375rem;
       font-weight: 500;
       line-height: 1.2;
+      text-wrap: balance;
     }
     .bloque-texto p {
-      margin-bottom: 4px;
+      margin-bottom: 16px;
       font-size: 1rem;
-      line-height: 1.5;
+      line-height: 1.55;
       color: var(--gris);
     }
-    @media (min-width: 600px) {
+    .bloque-cta {
+      margin-top: auto;
+      padding-bottom: 5px;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      position: relative;
+    }
+    .bloque-cta::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--dorado);
+      transform-origin: left;
+      transition: transform 0.5s ease;
+    }
+    @media (min-width: 600px) and (max-width: 899px) {
+      .bloque {
+        grid-template-columns: 30% 1fr;
+      }
       .bloque-texto {
-        padding: 32px 40px 24px;
+        padding: 36px 40px;
       }
       .bloque-texto h3 {
         font-size: 1.625rem;
       }
     }
-    @media (min-width: 1000px) {
+    @media (min-width: 900px) {
       .ayuda {
-        padding-top: 96px;
+        padding-top: 112px;
       }
-      .ayuda-titulo {
-        padding: 0 max(40px, calc((100vw - 1360px) / 2));
-        margin-bottom: 48px;
+      .ayuda .titulo-seccion {
+        padding: 0 var(--margen);
+        margin-bottom: 56px;
       }
       .ayuda-bloques {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        max-width: 1440px;
-        margin: 0 auto;
-        border-bottom: 1px solid var(--borde);
       }
       .bloque {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto 1fr;
-      }
-      .bloque + .bloque {
-        border-left: 1px solid var(--borde);
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        min-height: clamp(560px, 50vw, 820px);
+        border-top: none;
       }
       .bloque-foto {
-        aspect-ratio: 1 / 1;
+        position: absolute;
+        inset: 0;
       }
       .bloque-texto {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 32px 40px 40px;
+        position: relative;
+        width: calc(100% - clamp(24px, 4vw, 72px));
+        min-height: 292px;
+        padding: 32px clamp(20px, 2.8vw, 40px) 36px 40px;
+        background: var(--crema);
+      }
+      .bloque-texto h3 {
+        margin-bottom: 12px;
+        font-size: clamp(1.5rem, 2.1vw, 2rem);
       }
       .bloque-texto p {
-        flex: 1;
-        max-width: 26em;
-        margin-bottom: 16px;
-        line-height: 1.6;
+        max-width: 25em;
+      }
+      .bloque-cta::after {
+        transform: scaleX(0.4);
+      }
+      .bloque:focus-visible {
+        outline-offset: -6px;
+      }
+      .bloque:focus-visible .bloque-cta::after {
+        transform: none;
+      }
+    }
+    @media (hover: hover) {
+      .bloque:hover .bloque-foto img {
+        transform: scale(1.03);
+      }
+      .bloque:hover .bloque-cta::after {
+        transform: none;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bloque-foto img,
+      .bloque-cta::after {
+        transition: none;
+      }
+      .bloque:hover .bloque-foto img {
+        transform: none;
       }
     }
 
@@ -1156,24 +1215,25 @@
 
 <!-- ===== EN QUÉ PODEMOS AYUDARTE ===== -->
 <section class="ayuda" id="ayuda" aria-labelledby="ayuda-titulo">
-  <h2 class="ayuda-titulo" id="ayuda-titulo">¿En qué podemos ayudarte?</h2>
+  <h2 class="titulo-seccion" id="ayuda-titulo">¿En qué podemos ayudarte?</h2>
 
   <div class="ayuda-bloques">
 
     <!-- id="alta-joyeria": lo enlazan los pies de otras páginas -->
-    <article class="bloque" id="alta-joyeria">
+    <a class="bloque" id="alta-joyeria" href="diseno-y-joyeria.html">
       <div class="bloque-foto">
         <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Compromiso y bodas -->
-        <img src="imagenes/foto%20regalo%204.webp" alt="Dos alianzas, una de ellas con piedras engastadas" width="800" height="531" loading="lazy" data-placeholder="true">
+        <img src="imagenes/banner%20eventos.webp" alt="Anillos de compromiso en un estuche forrado de tela" width="1725" height="750" loading="lazy" data-placeholder="true">
       </div>
       <div class="bloque-texto">
         <h3>Compromiso y bodas</h3>
         <p>Alianzas y anillos de compromiso, con asesoramiento personalizado.</p>
-        <a href="diseno-y-joyeria.html" class="enlace-editorial" aria-label="Descubrir más sobre compromiso y bodas">Descubrir más</a>
+        <span class="bloque-cta">Descubrir más</span>
       </div>
-    </article>
+    </a>
 
-    <article class="bloque">
+    <!-- Con JavaScript abre el formulario; sin él, lleva a la página de diseño -->
+    <a class="bloque" href="diseno-y-joyeria.html" data-modal-trigger="true" data-asunto="Joyería personalizada">
       <div class="bloque-foto">
         <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Joyería personalizada -->
         <img src="imagenes/charms1.webp" alt="Tres colgantes dorados con forma de caracola, concha y estrella" width="1080" height="1080" loading="lazy" data-placeholder="true">
@@ -1181,11 +1241,11 @@
       <div class="bloque-texto">
         <h3>Joyería personalizada</h3>
         <p>Encargos, grabados y transformación de piezas que ya tienes.</p>
-        <a href="#" class="enlace-editorial" data-modal-trigger="true" data-asunto="Joyería personalizada">Cuéntanos tu idea</a>
+        <span class="bloque-cta">Cuéntanos tu idea</span>
       </div>
-    </article>
+    </a>
 
-    <article class="bloque">
+    <a class="bloque" href="diseno-y-joyeria.html#faq-taller-title">
       <div class="bloque-foto">
         <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Taller y reparaciones -->
         <img src="imagenes/taller%20foto.jpg" alt="Detalle del trabajo sobre una pieza de joyería" width="2360" height="1326" loading="lazy" data-placeholder="true">
@@ -1193,9 +1253,9 @@
       <div class="bloque-texto">
         <h3>Taller y reparaciones</h3>
         <p>Limpieza, pulido, pilas y correas en nuestro taller en tienda. Las reparaciones complejas de joyas y relojes, con talleres colaboradores.</p>
-        <a href="diseno-y-joyeria.html#faq-taller-title" class="enlace-editorial">Conocer nuestros servicios</a>
+        <span class="bloque-cta">Conocer nuestros servicios</span>
       </div>
-    </article>
+    </a>
 
   </div>
 </section>
