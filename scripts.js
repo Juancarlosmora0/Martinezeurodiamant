@@ -307,11 +307,11 @@ document.querySelectorAll('.producto .media').forEach(box=>{
   escritorio.addEventListener('change', ajustar);
 })();
 
-// Preguntas frecuentes: anima la altura del <details> nativo al abrir y cerrar
+// Preguntas frecuentes y grupos del pie: anima la altura del <details> nativo
 (function () {
   const menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  document.querySelectorAll('.faq details').forEach(pregunta => {
+  document.querySelectorAll('.faq details, details.pie-grupo').forEach(pregunta => {
     const titulo = pregunta.querySelector('summary');
     let animacion = null;
 
@@ -339,6 +339,23 @@ document.querySelectorAll('.producto .media').forEach(box=>{
       };
     });
   });
+})();
+
+// Pie: en móvil los grupos secundarios empiezan plegados; desde tablet, abiertos
+(function () {
+  const grupos = document.querySelectorAll('details.pie-grupo');
+  if (!grupos.length) return;
+
+  const ancho = window.matchMedia('(min-width: 769px)');
+  function ajustar() {
+    grupos.forEach(grupo => {
+      grupo.open = ancho.matches;
+      grupo.querySelector('summary').tabIndex = ancho.matches ? -1 : 0;
+    });
+  }
+
+  ajustar();
+  ancho.addEventListener('change', ajustar);
 })();
 
 // Cabecera: menú móvil y desplegable de servicios — común a todas las páginas

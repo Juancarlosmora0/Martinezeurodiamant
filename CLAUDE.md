@@ -53,5 +53,5 @@ Silos: #tendencias (Luxenter) · #colecciones (Vidal & Vidal) · #alta-joyeria (
 - No atribuir a talleres colaboradores lo que se hace en tienda, ni al revés. Ante la duda sobre quién hace un trabajo, no editar el texto y preguntar.
 
 ## Reglas: excepciones autorizadas (sprint 02)
-- Paleta: se añade --oliva #6C7D61, verde oficial del logotipo, definido en :root. Cero hex fuera de :root, salvo el SVG local del logotipo de Google.
+- Paleta: se añade --oliva #6C7D61, verde oficial del logotipo, definido en :root. Su versión oscurecida --oliva-oscuro #4D5745 (40% de negro) se usa para texto y fondo de pie, porque el oliva puro con crema no llega al contraste 4,5:1. Cero hex fuera de :root, salvo el SVG local del logotipo de Google.
 - Cabecera flotante: es el único elemento que admite border-radius de hasta 4px y una sombra suave, siempre con la variable --sombra-flotante. Prohibido usarlas en cualquier otro elemento: el resto del sitio mantiene border-radius 0-2px y cero sombras.
