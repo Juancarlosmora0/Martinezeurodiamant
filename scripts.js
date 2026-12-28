@@ -363,6 +363,12 @@ document.querySelectorAll('.producto .media').forEach(box=>{
   ancho.addEventListener('change', ajustar);
 })();
 
+// Barra superior: al pasar a escritorio los datos van en línea, se cierra el panel
+window.matchMedia('(min-width: 1024px)').addEventListener('change', () => {
+  const datos = document.getElementById('topbar-datos');
+  if (datos && datos.hidePopover && datos.matches(':popover-open')) datos.hidePopover();
+});
+
 // Cabecera: menú móvil y desplegable de servicios — común a todas las páginas
 (function () {
   const cabecera = document.querySelector('.main-header');

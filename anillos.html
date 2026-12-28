@@ -30,7 +30,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap"></noscript>
-  <link rel="stylesheet" href="style.css?v=sprint02">
+  <link rel="stylesheet" href="style.css?v=sprint03">
 
   <style>
 
@@ -387,12 +387,21 @@
 
 <!-- ===== BARRA SUPERIOR ===== -->
 <div class="topbar">
-  <div class="topbar-inner">
-    <span class="topbar-item">C/ Marqués de Alonso Martínez, 5 · Alcalá de Henares</span>
-    <span class="topbar-item topbar-horario">L-V 10:00-14:00 y 17:00-20:00 · Sáb 10:00-14:00</span>
-    <a class="topbar-item topbar-link" href="tel:+34918825447">918 82 54 47</a>
-    <a class="topbar-item topbar-link" href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
-  </div>
+  <button type="button" class="topbar-control" popovertarget="topbar-datos">
+    <span>Horario y contacto</span>
+  </button>
+  <a class="topbar-llamar" href="tel:+34918825447"><span>918 82 54 47</span></a>
+  <noscript><p class="topbar-sinjs"><span class="topbar-tramo">L-V 10:00-14:00 y 17:00-20:00</span> <span class="topbar-tramo">Sáb 10:00-14:00</span></p></noscript>
+  <ul class="topbar-datos" id="topbar-datos" popover>
+    <li class="topbar-dato topbar-dato--lugar">
+      <div><span>C/ Marqués de Alonso Martínez, 5</span><span>Alcalá de Henares</span></div>
+    </li>
+    <li class="topbar-dato topbar-dato--horario">
+      <div><span class="topbar-tramo">L-V 10:00-14:00 y 17:00-20:00</span> <span class="topbar-tramo">Sáb 10:00-14:00</span></div>
+    </li>
+    <li class="topbar-dato topbar-dato--telefono"><a href="tel:+34918825447"><span>918 82 54 47</span></a></li>
+    <li class="topbar-dato topbar-dato--llegar"><a href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer"><span>Cómo llegar</span></a></li>
+  </ul>
 </div>
 
 <!-- ===== HEADER ===== -->
@@ -763,7 +772,7 @@ que no exponemos en la web.</p>
   </svg>
 </button>
 
-<script src="scripts.js?v=sprint02" defer></script>
+<script src="scripts.js?v=sprint03" defer></script>
 
 <!-- ===== JSON-LD ===== -->
 <script type="application/ld+json">

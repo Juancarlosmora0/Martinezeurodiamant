@@ -19,6 +19,9 @@
   --margen: max(40px, calc((100vw - 1360px) / 2));
   /* Alto que ocupa la barra inferior de móvil, con su separación */
   --hueco-barra: calc(82px + env(safe-area-inset-bottom));
+  /* Barra superior informativa: 40px hasta 768px y 49px desde 769px.
+     49px es lo que descuenta el hero de la portada: no cambiarlo por separado */
+  --alto-barra: clamp(40px, calc((100vw - 768px) * 49), 49px);
 }
 
 *, *::before, *::after {
@@ -62,67 +65,308 @@ ul {
 }
 
 /* ============================================================
-   BARRA SUPERIOR (solo escritorio y tablet)
-   En móvil se oculta: la barra inferior ya ofrece llamar y cómo llegar.
+   BARRA SUPERIOR INFORMATIVA
+   Hasta 1023px: una línea con el estado y un botón que despliega el resto
+   (popover nativo, funciona sin JavaScript). Desde 1024px: todo en línea.
+   Los iconos son máscaras SVG: toman el color del texto.
    ============================================================ */
 
+.topbar,
+.topbar-datos {
+  background: var(--oliva-oscuro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='.04'/%3E%3C/svg%3E");
+  color: var(--crema);
+}
+
 .topbar {
+  --icono-lugar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 21.5s7-6.2 7-11.7a7 7 0 0 0-14 0c0 5.5 7 11.7 7 11.7z'/%3E%3Ccircle cx='12' cy='9.8' r='2.5'/%3E%3C/svg%3E");
+  --icono-reloj: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.7'/%3E%3Cpath d='M12 7v5.2l3.4 2'/%3E%3C/svg%3E");
+  --icono-telefono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M6.6 3.5h2.9l1.6 4.1L9 9.1a12.5 12.5 0 0 0 5.9 5.9l1.5-2.1 4.1 1.6v2.9a2.1 2.1 0 0 1-2.2 2.1A16 16 0 0 1 4.5 5.7a2.1 2.1 0 0 1 2.1-2.2z'/%3E%3C/svg%3E");
+  --icono-llegar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M20.5 3.5L3.5 10.6l7 2.9 2.9 7z'/%3E%3C/svg%3E");
+  --icono-flecha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 5.5l5 5 5-5'/%3E%3C/svg%3E");
+  --linea: color-mix(in srgb, var(--crema) 24%, transparent);
+  position: relative;
+  z-index: 10;
+  display: flow-root;
+  flex-shrink: 0;
+  min-height: var(--alto-barra);
+}
+
+.topbar-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  /* 48px de zona táctil: los 8px de más caen en el hueco de la cabecera */
+  height: 48px;
+  margin-bottom: calc(var(--alto-barra) - 48px);
+  padding: 0 20px calc(48px - var(--alto-barra));
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.topbar-control::after,
+.topbar-dato::before {
+  content: '';
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: var(--icono) center / contain no-repeat;
+  mask: var(--icono) center / contain no-repeat;
+}
+
+.topbar-control::after {
+  --icono: var(--icono-flecha);
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.topbar:has(:popover-open) .topbar-control::after {
+  transform: rotate(180deg);
+}
+
+.topbar-llamar {
   display: none;
 }
 
-@media (min-width: 769px) {
-  .topbar {
-    display: block;
-    flex-shrink: 0;
-    background: var(--crema);
-    border-bottom: 1px solid var(--borde);
+.topbar a:focus-visible,
+.topbar-control:focus-visible {
+  outline: 2px solid var(--crema);
+  outline-offset: -4px;
+}
+
+.topbar-dato--lugar { --icono: var(--icono-lugar); }
+.topbar-dato--horario { --icono: var(--icono-reloj); }
+.topbar-dato--telefono { --icono: var(--icono-telefono); }
+.topbar-dato--llegar { --icono: var(--icono-llegar); }
+
+.topbar-dato {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar-dato span {
+  display: block;
+}
+
+.topbar-tramo {
+  white-space: nowrap;
+}
+
+.topbar-dato::before {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Subrayado que se dibuja al señalar, igual que en el pie */
+.topbar a span {
+  position: relative;
+}
+
+.topbar a span::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 1px;
+  background: var(--dorado);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.topbar-sinjs {
+  padding: 4px 20px 12px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+@media (hover: hover) {
+  .topbar a:hover span::after {
+    transform: scaleX(1);
+    transform-origin: left;
   }
 
-  .topbar-inner {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-    padding: 0 var(--margen);
-  }
-
-  .topbar-item {
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    color: var(--gris);
-  }
-
-  .topbar-horario {
-    display: none;
-  }
-
-  .topbar-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 48px;
-    color: var(--negro);
-  }
-
-  .topbar-item + .topbar-link {
-    margin-left: auto;
-  }
-
-  .topbar-link + .topbar-link {
-    margin-left: 0;
-  }
-
-  .topbar-link:hover {
-    text-decoration: underline;
-    text-decoration-color: var(--dorado);
-    text-underline-offset: 6px;
+  .topbar-dato--llegar:hover::before {
+    transform: translate(2px, -2px);
   }
 }
 
-@media (min-width: 1200px) {
-  .topbar-horario {
-    display: block;
+@media (max-width: 1023px) {
+  /* Se abre por encima de la página: no empuja el hero */
+  .topbar-datos {
+    position: absolute;
+    inset: var(--alto-barra) 0 auto;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0 20px 8px;
+    border: 0;
+    border-bottom: 1px solid var(--dorado);
+    font-size: 1rem;
+    line-height: 1.45;
+    transition: opacity 0.35s ease;
+  }
+
+  @starting-style {
+    .topbar-datos:popover-open {
+      opacity: 0;
+    }
+  }
+
+  .topbar-dato {
+    min-height: 60px;
+    padding: 8px 0;
+    border-top: 1px solid var(--linea);
+  }
+
+  .topbar-dato a {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-height: 60px;
+    margin: -8px 0;
+  }
+
+  /* Navegadores antiguos sin popover: solo el horario, siempre visible */
+  @supports not selector(:popover-open) {
+    .topbar-control,
+    .topbar-dato:not(.topbar-dato--horario) {
+      display: none;
+    }
+    .topbar-datos {
+      position: static;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  /* El menú ocupa la pantalla con la cabecera arriba del todo */
+  .menu-abierto .topbar,
+  body:has(.main-header:not(.con-js):focus-within) .topbar {
+    display: none;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1023px) {
+  .topbar {
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+  }
+
+  .topbar-control {
+    width: auto;
+    height: 49px;
+    margin: 0;
+    padding: 0 16px;
+  }
+
+  .topbar-llamar {
+    display: flex;
+    align-items: center;
+    height: 49px;
+    margin-left: auto;
+    padding: 0 16px;
+    font-weight: 500;
+  }
+
+  .topbar-datos {
+    padding: 0 40px 8px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .topbar {
+    height: var(--alto-barra);
+    padding: 0 var(--margen);
+  }
+
+  .topbar-control,
+  .topbar-sinjs {
+    display: none;
+  }
+
+  .topbar-datos {
+    position: static;
+    display: flex;
+    align-items: center;
+    width: auto;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: none;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  .topbar-dato {
+    position: relative;
+    gap: 10px;
+    padding: 0 clamp(16px, 2vw, 32px);
+  }
+
+  .topbar-dato--horario .topbar-tramo {
+    display: inline;
+  }
+
+  .topbar-tramo + .topbar-tramo::before {
+    content: '· ';
+  }
+
+  .topbar-dato:first-child {
+    padding-left: 0;
+  }
+
+  .topbar-dato:last-child {
+    padding-right: 0;
+  }
+
+  .topbar-dato--telefono {
+    margin-left: auto;
+  }
+
+  /* Separador vertical */
+  .topbar-dato--horario::after,
+  .topbar-dato--llegar::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 1px;
+    height: 24px;
+    margin-top: -12px;
+    background: var(--linea);
+  }
+
+  .topbar-dato a {
+    display: flex;
+    align-items: center;
+    min-width: 48px;
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar-control::after,
+  .topbar-dato::before,
+  .topbar a span::after,
+  .topbar-datos {
+    transition: none;
   }
 }
 
