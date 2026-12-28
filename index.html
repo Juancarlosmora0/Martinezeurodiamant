@@ -231,8 +231,12 @@
        Móvil: fila compacta con la foto a la izquierda.
        Escritorio: tres fotografías grandes a sangre, con el texto en una
        cartela crema que muerde la esquina inferior de la imagen. */
+    /* Destino del botón del hero: la sección ya trae su propio aire arriba, así
+       que descuenta menos que el resto de anclas. El titular queda 26-42px por
+       debajo de la cabecera reducida (68-70px) y el hero sale de la pantalla. */
     .ayuda {
       padding-top: 64px;
+      scroll-margin-top: 32px;
     }
     .titulo-seccion {
       font-size: clamp(1.875rem, 3.6vw, 3rem);
@@ -318,6 +322,7 @@
     @media (min-width: 900px) {
       .ayuda {
         padding-top: 112px;
+        scroll-margin-top: 0;
       }
       .ayuda .titulo-seccion {
         padding: 0 var(--margen);
