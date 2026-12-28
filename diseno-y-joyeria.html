@@ -28,71 +28,6 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap"></noscript>
   <link rel="preload" as="image" href="imagenes/banner%20eventos.webp" type="image/webp">
   <link rel="stylesheet" href="style.css?v=sprint04">
-  <style>
-    /* ===== FAQ TALLER ===== */
-    .faq-taller {
-      padding: 48px 20px 64px;
-      background: var(--crema);
-      border-top: 1px solid rgba(0,0,0,0.05);
-    }
-    .faq-taller-inner {
-      max-width: 800px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .faq-taller-inner h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.3rem, 3vw, 1.8rem);
-      color: var(--negro);
-      text-align: center;
-      margin-bottom: 8px;
-    }
-    .faq-taller-inner details {
-      background: var(--blanco);
-      border-radius: 8px;
-      padding: 0 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-      border: 1px solid rgba(0,0,0,0.05);
-    }
-    .faq-taller-inner details summary {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--negro);
-      padding: 20px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      list-style: none;
-      line-height: 1.4;
-    }
-    .faq-taller-inner details summary::-webkit-details-marker {
-      display: none;
-    }
-    .faq-taller-inner details summary::after {
-      content: '+';
-      color: var(--dorado);
-      font-size: 1.3rem;
-      line-height: 1;
-      flex-shrink: 0;
-      margin-left: 12px;
-      transition: transform 0.2s ease;
-    }
-    .faq-taller-inner details[open] summary::after {
-      transform: rotate(45deg);
-    }
-    .faq-taller-inner details p {
-      padding-bottom: 20px;
-      color: var(--gris);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.92rem;
-      line-height: 1.7;
-      margin-top: 0;
-    }
-  </style>
 </head>
 <body>
 
@@ -229,13 +164,14 @@
 </section>
 
 <!-- ===== FAQ ===== -->
-<section class="faq-taller" aria-labelledby="faq-taller-title">
-  <div class="faq-taller-inner">
-    <h2 id="faq-taller-title">Preguntas frecuentes sobre
+<section class="faq faq--interior" aria-labelledby="faq-taller-title">
+  <h2 id="faq-taller-title">Preguntas frecuentes sobre
     diseño a medida y reparaciones</h2>
 
+  <div class="faq-lista">
     <details>
-      <summary>¿Quién fabrica las piezas de diseño a medida?</summary>
+      <summary><span>¿Quién fabrica las piezas de diseño a medida?</span>
+        <svg class="faq-icono" aria-hidden="true"><use href="#i-mas"/></svg></summary>
       <p>En A&E Martínez Joyeros nos encargamos de todo el proceso. Recogemos
       tu pieza, escuchamos tus ideas y trabajamos en estrecha colaboración
       con maestros joyeros y talleres externos especializados para dar vida
@@ -243,8 +179,9 @@
     </details>
 
     <details>
-      <summary>¿Realizáis diseño a medida en Alcalá de
-      Henares?</summary>
+      <summary><span>¿Realizáis diseño a medida en Alcalá de
+      Henares?</span>
+        <svg class="faq-icono" aria-hidden="true"><use href="#i-mas"/></svg></summary>
       <p>Cada pieza es única y el tiempo de trabajo depende de la complejidad
       del arreglo o del nuevo diseño. Tráenos tu joya a la tienda y, tras
       consultarlo con el taller, te facilitaremos una estimación precisa
@@ -253,7 +190,8 @@
 
     <!-- Destino de "Taller y reparaciones": scripts.js lo abre al llegar por enlace -->
     <details id="faq-taller">
-      <summary>¿Reparáis relojes en Alcalá de Henares?</summary>
+      <summary><span>¿Reparáis relojes en Alcalá de Henares?</span>
+        <svg class="faq-icono" aria-hidden="true"><use href="#i-mas"/></svg></summary>
       <p>Sí, en nuestro taller en tienda realizamos el cambio de
       pilas, el ajuste de eslabones, el pulido y la limpieza de piezas
       y relojes. Las reparaciones internas de relojería las gestionamos
