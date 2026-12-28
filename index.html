@@ -633,6 +633,133 @@
       }
     }
 
+    /* ===== CONTACTO Y UBICACIÓN ===== */
+    .contacto {
+      background: var(--blanco);
+    }
+    .contacto-foto {
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+    }
+    .contacto-foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .contacto-datos {
+      padding: 40px 24px 56px;
+    }
+    .contacto-datos h2 {
+      margin-bottom: 16px;
+      font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .contacto-datos address {
+      font-size: 1.125rem;
+      font-style: normal;
+      line-height: 1.6;
+    }
+    .contacto-telefono {
+      display: inline-flex;
+      align-items: center;
+      min-height: 56px;
+      font-size: 1.375rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .contacto-telefono:hover {
+      text-decoration: underline;
+      text-decoration-color: var(--dorado);
+      text-underline-offset: 6px;
+    }
+    .horario {
+      max-width: 26em;
+      margin: 8px 0 32px;
+      padding: 20px 0;
+      border-top: 1px solid var(--borde);
+      border-bottom: 1px solid var(--borde);
+    }
+    .horario h3 {
+      margin-bottom: 8px;
+      font-size: 1.25rem;
+      font-weight: 500;
+    }
+    .horario dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 24px;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .horario dd {
+      color: var(--gris);
+    }
+    .contacto-acciones {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .boton {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      padding: 12px 40px;
+      border: 1px solid var(--negro);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .boton--principal {
+      background: var(--negro);
+      color: var(--crema);
+    }
+    .boton:hover {
+      background: var(--dorado);
+      border-color: var(--dorado);
+      color: var(--negro);
+    }
+    .contacto-secundario {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .contacto-mapa iframe {
+      display: block;
+      width: 100%;
+      height: 340px;
+      border: 0;
+    }
+    @media (min-width: 700px) {
+      .contacto-ficha {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .contacto-foto {
+        position: relative;
+        aspect-ratio: auto;
+        min-height: 640px;
+      }
+      .contacto-foto img {
+        position: absolute;
+        inset: 0;
+      }
+      .contacto-datos {
+        align-self: center;
+        padding: 80px 40px 80px clamp(40px, 7vw, 120px);
+      }
+      .contacto-acciones {
+        display: flex;
+        flex-wrap: wrap;
+      }
+      .contacto-mapa iframe {
+        height: 440px;
+      }
+    }
+
     /* ===== BANNER COOKIES ===== */
     .cookie-banner {
       position: fixed;
@@ -1095,57 +1222,54 @@
   </details>
 </section>
 
-<!-- ===== CONTACTO ===== -->
-<section id="contacto" class="contacto reveal" aria-labelledby="contacto-title">
-  <div class="contacto-wrap">
-    <div class="contacto-texto">
-      <h2 id="contacto-title">Contacto</h2>
-      <p class="lead">Ven a conocernos en el corazón de Alcalá de Henares. Te asesoraremos para encontrar la pieza perfecta.</p>
-      <ul class="contacto-datos">
-        <li><strong>A&E Martínez Joyeros</strong></li>
-        <li>Calle Marqués de Alonso Martínez, 5 · 28805 Alcalá de Henares (Madrid)</li>
-        <li><a href="tel:+34918825447">+34 918 82 54 47</a></li>
-        <li><a href="mailto:martinezeurodiamant@gmail.com">martinezeurodiamant@gmail.com</a></li>
-      </ul>
+<!-- ===== CONTACTO Y UBICACIÓN ===== -->
+<section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
+  <div class="contacto-ficha">
+    <div class="contacto-foto">
+      <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Fachada de la joyería -->
+      <img src="imagenes/tendencia.webp" alt="Mano con un anillo dorado de líneas oscuras" width="720" height="720" loading="lazy" data-placeholder="true">
+    </div>
+
+    <div class="contacto-datos">
+      <h2 id="contacto-titulo">Visítanos</h2>
+      <address>
+        Calle Marqués de Alonso Martínez, 5<br>
+        28805 Alcalá de Henares (Madrid)
+      </address>
+      <a class="contacto-telefono" href="tel:+34918825447">918 82 54 47</a>
+
       <div class="horario">
         <h3>Horario</h3>
-        <p>L-V 10:00-14:00 y 17:00-20:00 · Sáb 10:00-14:00 · Domingo cerrado</p>
+        <dl>
+          <dt>Lunes a viernes</dt>
+          <dd>10:00-14:00 y <span class="sin-corte">17:00-20:00</span></dd>
+          <dt>Sábado</dt>
+          <dd>10:00-14:00</dd>
+          <dt>Domingo</dt>
+          <dd>Cerrado</dd>
+        </dl>
       </div>
-      <div class="cta-maps">
-        <a class="btn-visit"
-           href="https://share.google/E8g7L2JX94vg79BGQ"
-           target="_blank" rel="noopener">
-          ¿Cómo llegar? Abrir en Google Maps
-        </a>
-        <a class="btn-contacto-modal"
-           href="#"
-           data-modal-trigger="true"
-           data-asunto="Contacto general"
-           rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.5"
-               aria-hidden="true">
-            <path stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M3 8l7.89 5.26a2 2 0 002.22
-                  0L21 8M5 19h14a2 2 0 002-2V7a2
-                  2 0 00-2-2H5a2 2 0 00-2 2v10a2
-                  2 0 002 2z"/>
-          </svg>
-          ENVIAR MENSAJE
-        </a>
+
+      <div class="contacto-acciones">
+        <a class="boton boton--principal" href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+        <a class="boton" href="tel:+34918825447">Llamar</a>
+      </div>
+
+      <div class="contacto-secundario">
+        <a class="enlace-discreto" href="#" data-modal-trigger="true" data-asunto="Contacto general">Escríbenos un mensaje</a>
+        <a class="enlace-discreto" href="mailto:martinezeurodiamant@gmail.com">martinezeurodiamant<wbr>@gmail.com</a>
       </div>
     </div>
-    <div class="contacto-mapa" aria-hidden="true">
-      <iframe
-        title="Mapa de ubicación — A&E Martínez Joyeros en Alcalá de Henares"
-        src="https://www.google.com/maps?q=Calle%20Marqu%C3%A9s%20de%20Alonso%20Mart%C3%ADnez%205%2C%2028805%20Alcal%C3%A1%20de%20Henares&z=16&output=embed"
-        width="100%"
-        height="400"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade">
-      </iframe>
-    </div>
+  </div>
+
+  <!-- AVISO COOKIES: este mapa incrustado carga cookies de Google sin consentimiento previo.
+       Pendiente de decidir: cargarlo tras aceptar o sustituirlo por una imagen con enlace. -->
+  <div class="contacto-mapa">
+    <iframe
+      title="Mapa de ubicación de A&amp;E Martínez Joyeros en Alcalá de Henares"
+      src="https://www.google.com/maps?q=Calle%20Marqu%C3%A9s%20de%20Alonso%20Mart%C3%ADnez%205%2C%2028805%20Alcal%C3%A1%20de%20Henares&z=16&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
 </section>
 
