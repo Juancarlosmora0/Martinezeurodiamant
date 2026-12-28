@@ -691,8 +691,8 @@
     }
 
     /* ===== OPINIONES ===== */
-    /* Escritorio: valoración fija a la izquierda y testimonios en columna.
-       El tamaño del texto baja de la primera reseña a la última. */
+    /* Móvil: valoración, carrusel nativo (scroll-snap) y enlaces.
+       Escritorio: valoración fija a la izquierda y reseñas en columna. */
     .opiniones {
       display: flex;
       flex-direction: column;
@@ -708,14 +708,12 @@
       line-height: 1.3;
     }
     .valoracion {
-      padding-bottom: 32px;
+      padding-bottom: 28px;
       border-bottom: 1px solid var(--dorado);
-      font-size: 1.0625rem;
-      line-height: 1.6;
     }
     .valoracion-cifra {
       display: block;
-      margin-bottom: 0.2em;
+      margin-bottom: 0.22em;
       font-family: 'Playfair Display', serif;
       font-size: clamp(6rem, 13vw, 11rem);
       font-weight: 500;
@@ -723,13 +721,39 @@
       line-height: 0.9;
       letter-spacing: -0.03em;
     }
+    .valoracion .estrellas {
+      margin-bottom: 12px;
+    }
+    .valoracion .estrellas svg {
+      width: 22px;
+      height: 22px;
+    }
+    .valoracion-texto {
+      display: block;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
     .opiniones-enlaces {
       order: 3;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
       gap: 4px;
-      margin-top: 32px;
+      margin-top: 24px;
+    }
+    .enlace-resenas {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 56px;
+      padding: 12px 24px;
+      border: 1px solid var(--negro);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .enlace-resenas:hover {
+      border-color: var(--dorado);
+      background: var(--blanco);
     }
     .enlace-discreto {
       display: inline-flex;
@@ -743,14 +767,12 @@
       text-decoration: underline;
       text-underline-offset: 6px;
     }
-    .testimonio {
-      padding: 28px 0;
-    }
-    .testimonio + .testimonio {
-      border-top: 1px solid var(--borde);
+    .opiniones-enlaces .enlace-discreto {
+      align-self: center;
     }
     .testimonio blockquote {
       font-size: 1rem;
+      font-variant-numeric: lining-nums;
       line-height: 1.65;
       text-wrap: pretty;
     }
@@ -765,18 +787,105 @@
       font-size: 1rem;
       font-weight: 600;
     }
-    .testimonio--principal blockquote,
-    .testimonio--segundo blockquote {
-      font-family: 'Playfair Display', serif;
-      font-weight: 500;
+    .carrusel-controles {
+      display: none;
     }
-    .testimonio--principal blockquote {
-      font-size: clamp(1.5rem, 2.6vw, 2.25rem);
-      line-height: 1.35;
+    @media (max-width: 899px) {
+      /* Todas las reseñas miden lo que la más larga: nada salta al pasar */
+      .testimonios {
+        display: flex;
+        gap: 24px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+      }
+      .testimonios:focus-visible {
+        outline: 2px solid var(--dorado);
+        outline-offset: 4px;
+      }
+      .testimonio {
+        flex: 0 0 100%;
+        display: flex;
+        flex-direction: column;
+        padding: 32px 0 20px;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+      /* Cuanto más breve es la reseña, mayor es la letra */
+      .testimonio blockquote {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(1.1875rem, 3.2vw, 1.5rem);
+        font-weight: 500;
+        line-height: 1.5;
+      }
+      .testimonio--media blockquote {
+        font-size: clamp(1.4375rem, 4.2vw, 2rem);
+        line-height: 1.4;
+      }
+      .testimonio--breve blockquote {
+        font-size: clamp(1.625rem, 5vw, 2.375rem);
+        line-height: 1.35;
+      }
+      .testimonio figcaption {
+        margin-top: auto;
+        padding-top: 20px;
+      }
+      .con-js .testimonios {
+        scrollbar-width: none;
+      }
+      .con-js .testimonios::-webkit-scrollbar {
+        display: none;
+      }
+      .con-js .carrusel-controles {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .carrusel-flecha {
+        flex: 0 0 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 48px;
+        border: 1px solid var(--borde);
+        border-radius: 0;
+        background: none;
+        color: var(--negro);
+        cursor: pointer;
+        transition: border-color 0.3s ease, opacity 0.3s ease;
+      }
+      .carrusel-flecha:hover {
+        border-color: var(--dorado);
+      }
+      .carrusel-flecha[aria-disabled="true"] {
+        opacity: 0.3;
+        cursor: default;
+      }
+      .carrusel-flecha svg {
+        transform: rotate(-90deg);
+      }
+      .carrusel-flecha--anterior svg {
+        transform: rotate(90deg);
+      }
+      .carrusel-posicion {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+      }
+      .carrusel-posicion span {
+        height: 2px;
+        background: var(--borde);
+        transition: background 0.4s ease;
+      }
+      .carrusel-posicion .es-activa {
+        background: var(--dorado);
+      }
     }
-    .testimonio--segundo blockquote {
-      font-size: clamp(1.1875rem, 1.7vw, 1.5rem);
-      line-height: 1.5;
+    @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+      .testimonios {
+        scroll-behavior: smooth;
+      }
     }
     @media (min-width: 900px) {
       .opiniones {
@@ -784,16 +893,21 @@
         grid-template-columns: 4fr 7fr;
         gap: clamp(48px, 7vw, 112px);
         align-items: start;
-        max-width: 1440px;
-        margin: 0 auto;
-        padding: 112px 40px;
+        padding: 112px var(--margen);
       }
       .opiniones-lado {
         display: block;
         position: sticky;
-        top: 104px;
+        top: 112px;
+      }
+      .enlace-resenas {
+        align-self: flex-start;
+      }
+      .opiniones-enlaces .enlace-discreto {
+        align-self: flex-start;
       }
       .testimonio {
+        position: relative;
         padding: 40px 0;
       }
       .testimonio:first-child {
@@ -802,8 +916,47 @@
       .testimonio:last-child {
         padding-bottom: 0;
       }
+      .testimonio + .testimonio {
+        border-top: 1px solid var(--borde);
+      }
+      /* La línea que separa cada reseña se dibuja en dorado al señalarla */
+      .testimonio + .testimonio::before {
+        content: '';
+        position: absolute;
+        top: -1px;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: var(--dorado);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .testimonio:hover::before {
+        transform: scaleX(1);
+      }
       .testimonio blockquote {
         max-width: 42em;
+      }
+      .testimonio--principal blockquote,
+      .testimonio--segundo blockquote {
+        font-family: 'Playfair Display', serif;
+        font-weight: 500;
+      }
+      .testimonio--principal blockquote {
+        font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+        line-height: 1.35;
+      }
+      .testimonio--segundo blockquote {
+        font-size: clamp(1.1875rem, 1.7vw, 1.5rem);
+        line-height: 1.5;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .testimonio::before,
+      .carrusel-flecha,
+      .carrusel-posicion span {
+        transition: none;
       }
     }
 
@@ -1504,39 +1657,58 @@
   <div class="opiniones-lado">
     <div class="valoracion">
       <h2 class="opiniones-titulo" id="opiniones-titulo">Lo que dicen nuestros clientes</h2>
-      <p><span class="valoracion-cifra">5,0</span> de 5 en Google · Más de 100 reseñas de clientes</p>
+      <p>
+        <span class="valoracion-cifra">5,0</span>
+        <span class="estrellas" aria-hidden="true"><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg></span>
+        <span class="valoracion-texto">de 5 en Google · Más de 100 reseñas de clientes</span>
+      </p>
     </div>
     <div class="opiniones-enlaces">
-      <a class="enlace-editorial" href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer">Ver todas nuestras reseñas en Google</a>
+      <a class="enlace-resenas" href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer">
+        <img class="google-logo" src="imagenes/google-g.svg" alt="" width="22" height="22" loading="lazy">
+        Ver reseñas en Google
+      </a>
       <a class="enlace-discreto" href="https://search.google.com/local/writereview?placeid=ChIJO0UhOkBJQg0RXNhDQ0A3apM" target="_blank" rel="noopener noreferrer">Deja tu reseña en Google</a>
     </div>
   </div>
 
-  <div class="testimonios">
-    <figure class="testimonio testimonio--principal">
-      <blockquote>La mejor joyería de Alcalá de Henares!! Hemos comprado las alianzas de boda y da gusto lo majas que son y lo cómoda que te sientes en sus manos. Gracias por todo!!</blockquote>
-      <figcaption>Rocío Pérez</figcaption>
-    </figure>
+  <div class="resenas" id="resenas">
+    <div class="testimonios" tabindex="0" role="group" aria-label="Reseñas de clientes en Google">
+      <figure class="testimonio testimonio--principal testimonio--media">
+        <blockquote>La mejor joyería de Alcalá de Henares!! Hemos comprado las alianzas de boda y da gusto lo majas que son y lo cómoda que te sientes en sus manos. Gracias por todo!!</blockquote>
+        <figcaption>Rocío Pérez</figcaption>
+      </figure>
 
-    <figure class="testimonio testimonio--segundo">
-      <blockquote>Solemos venir a esta joyería desde hace bastante tiempo porque tanto la atención como las joyas que tienen son maravillosas. Hace poco me han arreglado un anillo que le faltaba una circonita y lo han dejado perfecto y super limpito! Siempre te atienden con una sonrisa y son super amables.</blockquote>
-      <figcaption>Alexandra</figcaption>
-    </figure>
+      <figure class="testimonio testimonio--segundo">
+        <blockquote>Solemos venir a esta joyería desde hace bastante tiempo porque tanto la atención como las joyas que tienen son maravillosas. Hace poco me han arreglado un anillo que le faltaba una circonita y lo han dejado perfecto y super limpito! Siempre te atienden con una sonrisa y son super amables.</blockquote>
+        <figcaption>Alexandra</figcaption>
+      </figure>
 
-    <figure class="testimonio">
-      <blockquote>Da gusto comprar en comercios locales con esta atención. Las dos chicas que llevan la tienda son súper amables, detallistas y profesionales. Me asesoraron super bien y salí encantado con la compra. Destacaría el trato humano y la relación calidad-precio.</blockquote>
-      <figcaption>Edu Albert Andrés</figcaption>
-    </figure>
+      <figure class="testimonio">
+        <blockquote>Da gusto comprar en comercios locales con esta atención. Las dos chicas que llevan la tienda son súper amables, detallistas y profesionales. Me asesoraron super bien y salí encantado con la compra. Destacaría el trato humano y la relación calidad-precio.</blockquote>
+        <figcaption>Edu Albert Andrés</figcaption>
+      </figure>
 
-    <figure class="testimonio">
-      <blockquote>Compramos una cruz y una cadena de oro muy bonita. Muy buena relación calidad precio. Esther nos atendió muy bien y nos ayudó a decidirnos. Sin duda volveremos</blockquote>
-      <figcaption>Bea J</figcaption>
-    </figure>
+      <figure class="testimonio testimonio--media">
+        <blockquote>Compramos una cruz y una cadena de oro muy bonita. Muy buena relación calidad precio. Esther nos atendió muy bien y nos ayudó a decidirnos. Sin duda volveremos</blockquote>
+        <figcaption>Bea J</figcaption>
+      </figure>
 
-    <figure class="testimonio">
-      <blockquote>recomendable 100% establecimiento de toda la vida, Ana y Esther son encantadoras y te asesoran en todo.</blockquote>
-      <figcaption>Marta Cecilia Martínez</figcaption>
-    </figure>
+      <figure class="testimonio testimonio--breve">
+        <blockquote>recomendable 100% establecimiento de toda la vida, Ana y Esther son encantadoras y te asesoran en todo.</blockquote>
+        <figcaption>Marta Cecilia Martínez</figcaption>
+      </figure>
+    </div>
+
+    <div class="carrusel-controles">
+      <button type="button" class="carrusel-flecha carrusel-flecha--anterior" aria-label="Reseña anterior">
+        <svg width="16" height="16" aria-hidden="true"><use href="#i-flecha-abajo"/></svg>
+      </button>
+      <div class="carrusel-posicion" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <button type="button" class="carrusel-flecha" aria-label="Reseña siguiente">
+        <svg width="16" height="16" aria-hidden="true"><use href="#i-flecha-abajo"/></svg>
+      </button>
+    </div>
   </div>
 
   <!-- PLACEHOLDER: hueco para las fotos reales de piezas de clientes (pendientes de recibir y con su permiso).

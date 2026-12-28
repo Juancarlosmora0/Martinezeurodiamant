@@ -250,6 +250,63 @@ document.querySelectorAll('.producto .media').forEach(box=>{
   });
 })();
 
+// Opiniones: en móvil, el carrusel es scroll nativo; aquí solo flechas e indicador
+(function () {
+  const resenas = document.getElementById('resenas');
+  if (!resenas || !('IntersectionObserver' in window)) return;
+
+  const pista = resenas.querySelector('.testimonios');
+  const lista = Array.from(pista.children);
+  const marcas = Array.from(resenas.querySelectorAll('.carrusel-posicion span'));
+  const [anterior, siguiente] = resenas.querySelectorAll('.carrusel-flecha');
+  let actual = 0;
+
+  function marcar(indice) {
+    actual = indice;
+    marcas.forEach((marca, i) => marca.classList.toggle('es-activa', i === indice));
+    anterior.setAttribute('aria-disabled', indice === 0);
+    siguiente.setAttribute('aria-disabled', indice === lista.length - 1);
+  }
+
+  // Sin "behavior": el CSS decide si es suave, según prefers-reduced-motion
+  function ir(indice) {
+    if (!lista[indice]) return;
+    pista.scrollTo({ left: lista[indice].offsetLeft - lista[0].offsetLeft });
+  }
+
+  const visible = new IntersectionObserver((entradas) => {
+    entradas.forEach(entrada => {
+      if (entrada.isIntersecting) marcar(lista.indexOf(entrada.target));
+    });
+  }, { root: pista, threshold: 0.6 });
+
+  anterior.addEventListener('click', () => ir(actual - 1));
+  siguiente.addEventListener('click', () => ir(actual + 1));
+  pista.addEventListener('keydown', (e) => {
+    const paso = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!paso || escritorio.matches) return;
+    e.preventDefault();
+    ir(actual + paso);
+  });
+
+  // En escritorio las reseñas se ven todas: no hay nada que desplazar
+  const escritorio = window.matchMedia('(min-width: 900px)');
+  function ajustar() {
+    visible.disconnect();
+    if (escritorio.matches) {
+      pista.removeAttribute('tabindex');
+    } else {
+      pista.tabIndex = 0;
+      lista.forEach(resena => visible.observe(resena));
+    }
+  }
+
+  resenas.classList.add('con-js');
+  marcar(0);
+  ajustar();
+  escritorio.addEventListener('change', ajustar);
+})();
+
 // Cabecera: menú móvil y desplegable de servicios — común a todas las páginas
 (function () {
   const cabecera = document.querySelector('.main-header');
