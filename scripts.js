@@ -1,3 +1,27 @@
+// ===== HORARIO, FESTIVOS Y VACACIONES =====
+// Tramos de apertura por día de la semana (0 = domingo ... 6 = sábado)
+const HORARIO = {
+  0: [],
+  1: [['10:00', '14:00'], ['17:00', '20:00']],
+  2: [['10:00', '14:00'], ['17:00', '20:00']],
+  3: [['10:00', '14:00'], ['17:00', '20:00']],
+  4: [['10:00', '14:00'], ['17:00', '20:00']],
+  5: [['10:00', '14:00'], ['17:00', '20:00']],
+  6: [['10:00', '14:00']]
+};
+
+// ATENCIÓN: MIENTRAS NO SE CARGUEN AQUÍ LOS FESTIVOS Y LAS VACACIONES, EL
+// INDICADOR DE LA BARRA SUPERIOR PUEDE DECIR "ABIERTO" UN DÍA DE CIERRE.
+//
+// Días sueltos de cierre. Formato 'AAAA-MM-DD', entre comillas y separados por
+// comas: ['AAAA-MM-DD', 'AAAA-MM-DD']. Hay que revisarla cada año: nacionales,
+// autonómicos de Madrid y locales de Alcalá de Henares.
+const FESTIVOS_CIERRE = [];
+
+// Cierres de varios días seguidos. El primer y el último día también cuentan
+// como cerrados: [{ desde: 'AAAA-MM-DD', hasta: 'AAAA-MM-DD' }]
+const VACACIONES_CIERRE = [];
+
 // Espera a que el DOM esté completamente cargado
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -361,6 +385,84 @@ document.querySelectorAll('.producto .media').forEach(box=>{
 
   ajustar();
   ancho.addEventListener('change', ajustar);
+})();
+
+// Barra superior: indicador de apertura. Es un añadido: el horario está escrito
+// en el HTML y sigue ahí si este bloque no llega a ejecutarse.
+(function () {
+  const barra = document.querySelector('.topbar');
+  if (!barra) return;
+
+  // Fecha y hora de la tienda. Nunca la hora local del dispositivo: puede estar
+  // mal puesta o en otra zona horaria.
+  const relojMadrid = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Madrid',
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  });
+
+  function ahoraEnMadrid() {
+    const p = {};
+    relojMadrid.formatToParts(new Date()).forEach(({ type, value }) => { p[type] = value; });
+    // El día se maneja en UTC solo para sumar jornadas sin cambios de hora
+    return { dia: new Date(Date.UTC(p.year, p.month - 1, p.day)), hora: p.hour + ':' + p.minute };
+  }
+
+  const sumarDias = (dia, n) => new Date(dia.getTime() + n * 86400000);
+
+  function cierreExtraordinario(dia) {
+    const fecha = dia.toISOString().slice(0, 10);
+    return FESTIVOS_CIERRE.includes(fecha) ||
+      VACACIONES_CIERRE.some(({ desde, hasta }) => fecha >= desde && fecha <= hasta);
+  }
+
+  const tramos = dia => cierreExtraordinario(dia) ? [] : HORARIO[dia.getUTCDay()];
+
+  function nombreDia(dia, dentroDe) {
+    const formato = { timeZone: 'UTC', weekday: 'long' };
+    // A partir de una semana, "el lunes" sería ambiguo: se añade la fecha
+    if (dentroDe > 6) Object.assign(formato, { day: 'numeric', month: 'long' });
+    return new Intl.DateTimeFormat('es-ES', formato).format(dia).replace(',', '');
+  }
+
+  // Las horas 'HH:MM' se comparan como texto: siempre llevan dos cifras
+  function estadoApertura() {
+    const { dia, hora } = ahoraEnMadrid();
+    const hoy = tramos(dia);
+
+    const actual = hoy.find(([abre, cierra]) => hora >= abre && hora < cierra);
+    if (actual) return { abierto: true, texto: 'Abierto hasta las ' + actual[1] };
+
+    const siguiente = hoy.find(([abre]) => hora < abre);
+    if (siguiente) {
+      const cuando = siguiente[0] < '12:00' ? 'hoy' : 'esta tarde';
+      return { abierto: false, texto: 'Abrimos ' + cuando + ' a las ' + siguiente[0] };
+    }
+
+    const aviso = cierreExtraordinario(dia) ? 'Hoy cerrado. ' : '';
+    for (let n = 1; n <= 366; n++) {
+      const otro = sumarDias(dia, n);
+      if (!tramos(otro).length) continue;
+      const cuando = n === 1 ? 'mañana' : 'el ' + nombreDia(otro, n);
+      return { abierto: false, texto: aviso + 'Abrimos ' + cuando + ' a las ' + tramos(otro)[0][0] };
+    }
+    return { abierto: false, texto: 'Cerrado' };
+  }
+
+  function pintar() {
+    const { abierto, texto } = estadoApertura();
+    barra.dataset.estado = abierto ? 'abierto' : 'cerrado';
+    barra.querySelectorAll('[data-apertura]').forEach(el => {
+      el.textContent = texto;
+      el.hidden = false;
+    });
+    barra.querySelector('.topbar-control')
+      .setAttribute('aria-label', texto + '. Ver horario y contacto');
+  }
+
+  pintar();
+  setInterval(pintar, 20000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) pintar(); });
 })();
 
 // Barra superior: al pasar a escritorio los datos van en línea, se cierra el panel
