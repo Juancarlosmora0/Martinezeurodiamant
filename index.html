@@ -431,6 +431,30 @@
       }
     }
 
+    /* Banda de asesoramiento, bajo los tres servicios y con los márgenes del
+       titular. Entera en móvil; más apaisada según crece, con la bandeja
+       siempre dentro del encuadre */
+    .ayuda-banda {
+      width: calc(100% - 40px);
+      height: auto;
+      margin: 32px 20px 0;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+    @media (min-width: 600px) {
+      .ayuda-banda {
+        aspect-ratio: 2 / 1;
+      }
+    }
+    @media (min-width: 900px) {
+      .ayuda-banda {
+        width: calc(100% - 2 * var(--margen));
+        margin: 40px var(--margen) 0;
+        aspect-ratio: 5 / 2;
+      }
+    }
+
     /* ===== UNA JOYA PARA CADA OCASIÓN ===== */
     /* Sin JavaScript las cuatro categorías se leen abiertas.
        scripts.js añade .con-js: acordeón en móvil; en escritorio la foto de
@@ -1613,6 +1637,8 @@
     </a>
 
   </div>
+
+  <img class="ayuda-banda" src="imagenes/tienda/asesoramiento-manos.webp" alt="Manos presentando una bandeja de pulseras sobre el mostrador de A&amp;E Martínez Joyeros" width="1400" height="933" loading="lazy" decoding="async">
 </section>
 
 <!-- ===== UNA JOYA PARA CADA OCASIÓN ===== -->
