@@ -1525,7 +1525,7 @@ button:focus-visible {
 }
 
 .medida-hero-texto {
-  padding: 28px 20px 40px;
+  padding: 28px 24px 40px;
 }
 
 .medida-hero h1 {
@@ -1574,7 +1574,13 @@ button:focus-visible {
   }
 
   .medida-hero-texto {
-    padding: 36px 40px 48px;
+    padding: 36px 24px 48px;
+  }
+}
+
+@media (min-width: 769px) {
+  .medida-hero-texto {
+    padding: 36px var(--margen) 48px;
   }
 }
 
@@ -1812,6 +1818,50 @@ button:focus-visible {
     gap: 48px;
     align-items: center;
   }
+}
+
+/* AVISO DE COOKIES sin estilos en línea. scripts.js lo muestra y lo guarda.
+   Nombre propio: .cookie-banner tiene sus reglas en el <style> de la portada. */
+.cookie-aviso {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 999999;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 24px;
+  padding: 16px 20px;
+  background: var(--negro);
+  color: var(--crema);
+  transform: translateY(100%);
+  transition: transform 0.5s ease;
+}
+
+.cookie-aviso p {
+  max-width: 800px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.cookie-aviso a {
+  color: var(--dorado);
+  text-decoration: underline;
+}
+
+.cookie-aviso button {
+  min-height: 48px;
+  padding: 10px 28px;
+  border: none;
+  border-radius: 0;
+  background: var(--dorado);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--negro);
+  cursor: pointer;
 }
 
 /* ===== BOTÓN FLOTANTE CONTACTO ===== */
