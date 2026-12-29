@@ -16,7 +16,22 @@ const HORARIO = {
 // Días sueltos de cierre. Formato 'AAAA-MM-DD', entre comillas y separados por
 // comas: ['AAAA-MM-DD', 'AAAA-MM-DD']. Hay que revisarla cada año: nacionales,
 // autonómicos de Madrid y locales de Alcalá de Henares.
-const FESTIVOS_CIERRE = [];
+const FESTIVOS_CIERRE = [
+  '2027-01-01', // Año Nuevo
+  '2027-01-06', // Reyes
+  '2027-03-19', // San José
+  '2027-03-25', // Jueves Santo
+  '2027-03-26', // Viernes Santo
+  '2027-05-01', // Fiesta del Trabajo (sábado)
+  '2027-08-06', // Santos Niños, festivo local
+  '2027-08-16', // Asunción, trasladada al lunes
+  '2027-10-09', // Bautismo de Cervantes, festivo local (sábado)
+  '2027-10-12', // Fiesta Nacional
+  '2027-11-01', // Todos los Santos
+  '2027-12-06', // Constitución
+  '2027-12-08', // Inmaculada
+  '2027-12-25'  // Navidad (sábado)
+];
 
 // Cierres de varios días seguidos. El primer y el último día también cuentan
 // como cerrados: [{ desde: 'AAAA-MM-DD', hasta: 'AAAA-MM-DD' }]
