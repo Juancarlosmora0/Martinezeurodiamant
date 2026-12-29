@@ -25,11 +25,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap"></noscript>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=sprint04">
 
   <style>
-    /* Compensa header fijo */
-    body { padding-top: 70px; }
 
     /* ===== ANIMACIONES SCROLL — CSS DIRECTO ===== */
     .regalo-editorial-titulo {
@@ -357,44 +355,72 @@
 </head>
 <body>
 
+<!-- ===== BARRA SUPERIOR ===== -->
+<div class="topbar">
+  <button type="button" class="topbar-control" popovertarget="topbar-datos">
+    <span data-apertura>Horario y contacto</span>
+  </button>
+  <a class="topbar-llamar" href="tel:+34918825447"><span>918 82 54 47</span></a>
+  <noscript><p class="topbar-sinjs"><span class="topbar-tramo">L-V 10:00-14:00 y 17:00-20:00</span> <span class="topbar-tramo">Sáb 10:00-14:00</span></p></noscript>
+  <ul class="topbar-datos" id="topbar-datos" popover>
+    <li class="topbar-dato topbar-dato--lugar">
+      <div><span>C/ Marqués de Alonso Martínez, 5</span><span>Alcalá de Henares</span></div>
+    </li>
+    <li class="topbar-dato topbar-dato--horario">
+      <div><span class="topbar-estado" data-apertura hidden></span><span class="topbar-tramo">L-V 10:00-14:00 y 17:00-20:00</span> <span class="topbar-tramo">Sáb 10:00-14:00</span></div>
+    </li>
+    <li class="topbar-dato topbar-dato--telefono"><a href="tel:+34918825447"><span>918 82 54 47</span></a></li>
+    <li class="topbar-dato topbar-dato--llegar"><a href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer"><span>Cómo llegar</span></a></li>
+  </ul>
+</div>
+
 <!-- ===== HEADER ===== -->
 <header class="main-header">
-  <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
+  <div class="cabecera">
+    <div class="logo">
+      <a href="/" aria-label="A&amp;E Martínez Joyeros - Inicio">
+        <img src="imagenes/branding/logo-ae-martinez-joyeros.svg" alt="A&amp;E Martínez Joyeros" class="logo-img">
+      </a>
+    </div>
 
-  <div class="logo">
-    <a href="index.html" aria-label="A&E Martínez Joyeros - Inicio">
-      <img src="imagenes/branding/logo-ae-martinez-joyeros.svg" alt="A&E Martínez Joyeros" class="logo-img">
-    </a>
-  </div>
+    <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span>
+      <span></span>
+    </button>
 
-  <nav class="nav-menu" aria-label="Navegación principal">
-    <ul>
-      <li><a href="index.html">Inicio</a></li>
-      <li><a href="index.html#lookbook-verano">Tendencias</a></li>
-      <li class="nav-item-dropdown">
-        <a href="colecciones.html" class="nav-dropdown-trigger">
-          Colecciones <span class="dropdown-arrow">▾</span>
-        </a>
-        <div class="nav-dropdown">
-          <div class="nav-dropdown-col">
-            <span class="nav-dropdown-heading">Por Categoría</span>
-            <a href="anillos.html">Anillos</a>
-            <a href="pendientes.html">Pendientes</a>
-            <a href="collares.html">Collares</a>
-            <a href="pulseras.html">Pulseras</a>
-            <a href="relojes.html">Relojes</a>
+    <nav class="nav-menu" id="menu-principal" aria-label="Navegación principal">
+      <ul class="nav-lista">
+        <li class="nav-servicios">
+          <button type="button" class="nav-enlace nav-servicios-boton" aria-expanded="false" aria-controls="menu-servicios">
+            Servicios
+            <svg viewBox="0 0 12 8" width="12" height="8" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>
+          </button>
+          <div class="nav-servicios-panel" id="menu-servicios">
+            <ul>
+              <!-- DESTINO PROVISIONAL: sección de portada hasta que exista la página de Joyería y bisutería -->
+              <li><a href="index.html#joyeria">Joyería y bisutería</a></li>
+              <!-- DESTINO PROVISIONAL: hasta que exista la página de Compromiso y bodas -->
+              <li><a href="diseno-y-joyeria.html#compromiso-y-bodas">Compromiso y bodas</a></li>
+              <!-- DESTINO PROVISIONAL: hasta que exista la página de Joyería personalizada -->
+              <li><a href="diseno-y-joyeria.html#diseno-a-medida">Joyería personalizada</a></li>
+              <!-- DESTINO PROVISIONAL: hasta que exista la página de Taller y reparaciones -->
+              <li><a href="diseno-y-joyeria.html#faq-taller">Taller y reparaciones</a></li>
+              <li><a href="relojes.html">Relojería</a></li>
+            </ul>
           </div>
-        </div>
-      </li>
-      <li><a href="diseno-y-joyeria.html">Diseño y Joyería</a></li>
-      <li><a href="ideas-de-regalo.html">Ideas de Regalo</a></li>
-      <li><a href="index.html#contacto">Contacto</a></li>
-    </ul>
-  </nav>
+        </li>
+        <!-- DESTINO PROVISIONAL: hasta que exista la página de Nuestra historia -->
+        <li><a class="nav-enlace" href="index.html#nosotros">Nuestra historia</a></li>
+        <!-- DESTINO PROVISIONAL: hasta que exista la página de Visítanos -->
+        <li><a class="nav-enlace nav-cta" href="index.html#contacto">Visítanos</a></li>
+      </ul>
+
+      <div class="nav-contacto">
+        <a class="nav-contacto-llamar" href="tel:+34918825447">Llamar al 918 82 54 47</a>
+        <a href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+      </div>
+    </nav>
+  </div>
 </header>
 
 <!-- ===== BREADCRUMB ===== -->
@@ -592,6 +618,10 @@
       <ul>
         <li><a href="index.html#tendencias">Tendencias</a></li>
         <li><a href="colecciones.html">Colecciones</a></li>
+        <li><a href="anillos.html">Anillos</a></li>
+        <li><a href="pendientes.html">Pendientes</a></li>
+        <li><a href="collares.html">Collares</a></li>
+        <li><a href="pulseras.html">Pulseras</a></li>
         <li><a href="diseno-y-joyeria.html">Diseño y Joyería</a></li>
         <li><a href="index.html#nosotros">Nosotros</a></li>
       </ul>
@@ -623,7 +653,6 @@
 
 <nav class="mobile-cta-bar" aria-label="Contacto rápido">
   <a href="tel:+34918825447" class="mobile-cta-bar__item" data-evento="llamar">Llamar</a>
-  <a href="https://wa.me/34678417026" class="mobile-cta-bar__item" data-evento="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
   <a href="https://share.google/E8g7L2JX94vg79BGQ" class="mobile-cta-bar__item" data-evento="como-llegar" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
 </nav>
 
@@ -726,7 +755,7 @@
   </div>
 </div>
 
-<script src="scripts.js" defer></script>
+<script src="scripts.js?v=sprint03" defer></script>
 
 <!-- ===== JSON-LD ===== -->
 <script type="application/ld+json">

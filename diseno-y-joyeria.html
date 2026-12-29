@@ -27,231 +27,151 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap"></noscript>
   <link rel="preload" as="image" href="imagenes/banner%20eventos.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css">
-  <style>
-    /* ===== FAQ TALLER ===== */
-    .faq-taller {
-      padding: 48px 20px 64px;
-      background: var(--crema);
-      border-top: 1px solid rgba(0,0,0,0.05);
-    }
-    .faq-taller-inner {
-      max-width: 800px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .faq-taller-inner h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.3rem, 3vw, 1.8rem);
-      color: var(--negro);
-      text-align: center;
-      margin-bottom: 8px;
-    }
-    .faq-taller-inner details {
-      background: var(--blanco);
-      border-radius: 8px;
-      padding: 0 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-      border: 1px solid rgba(0,0,0,0.05);
-    }
-    .faq-taller-inner details summary {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--negro);
-      padding: 20px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      list-style: none;
-      line-height: 1.4;
-    }
-    .faq-taller-inner details summary::-webkit-details-marker {
-      display: none;
-    }
-    .faq-taller-inner details summary::after {
-      content: '+';
-      color: var(--dorado);
-      font-size: 1.3rem;
-      line-height: 1;
-      flex-shrink: 0;
-      margin-left: 12px;
-      transition: transform 0.2s ease;
-    }
-    .faq-taller-inner details[open] summary::after {
-      transform: rotate(45deg);
-    }
-    .faq-taller-inner details p {
-      padding-bottom: 20px;
-      color: var(--gris);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.92rem;
-      line-height: 1.7;
-      margin-top: 0;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css?v=sprint04">
 </head>
 <body>
 
+<!-- Iconos locales: se dibujan con <use href="#..."> -->
+<svg class="sr-only" width="0" height="0" aria-hidden="true">
+  <symbol id="i-mas" viewBox="0 0 18 18"><path d="M9 1v16M1 9h16" fill="none" stroke="currentColor" stroke-width="1.25"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/></g><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+  <symbol id="i-lugar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s7.5-6.6 7.5-12.3a7.5 7.5 0 0 0-15 0C4.5 15.4 12 22 12 22z"/><circle cx="12" cy="9.7" r="2.7"/></g></symbol>
+  <symbol id="i-flecha-abajo" viewBox="0 0 16 16"><path d="M8 1.5v13M2.5 9L8 14.5 13.5 9" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+
+<!-- ===== BARRA SUPERIOR ===== -->
+<div class="topbar">
+  <button type="button" class="topbar-control" popovertarget="topbar-datos">
+    <span data-apertura>Horario y contacto</span>
+  </button>
+  <a class="topbar-llamar" href="tel:+34918825447"><span>918 82 54 47</span></a>
+  <noscript><p class="topbar-sinjs"><span class="topbar-tramo">L-V 10:00-14:00 y 17:00-20:00</span> <span class="topbar-tramo">Sáb 10:00-14:00</span></p></noscript>
+  <ul class="topbar-datos" id="topbar-datos" popover>
+    <li class="topbar-dato topbar-dato--lugar">
+      <div><span>C/ Marqués de Alonso Martínez, 5</span><span>Alcalá de Henares</span></div>
+    </li>
+    <li class="topbar-dato topbar-dato--horario">
+      <div><span class="topbar-estado" data-apertura hidden></span><span class="topbar-tramo">L-V 10:00-14:00 y 17:00-20:00</span> <span class="topbar-tramo">Sáb 10:00-14:00</span></div>
+    </li>
+    <li class="topbar-dato topbar-dato--telefono"><a href="tel:+34918825447"><span>918 82 54 47</span></a></li>
+    <li class="topbar-dato topbar-dato--llegar"><a href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer"><span>Cómo llegar</span></a></li>
+  </ul>
+</div>
+
 <!-- ===== HEADER ===== -->
 <header class="main-header">
-  <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
+  <div class="cabecera">
+    <div class="logo">
+      <a href="/" aria-label="A&amp;E Martínez Joyeros - Inicio">
+        <img src="imagenes/branding/logo-ae-martinez-joyeros.svg" alt="A&amp;E Martínez Joyeros" class="logo-img">
+      </a>
+    </div>
 
-  <div class="logo">
-    <a href="index.html" aria-label="A&E Martínez Joyeros - Inicio">
-      <img src="imagenes/branding/logo-ae-martinez-joyeros.svg" alt="A&E Martínez Joyeros" class="logo-img">
-    </a>
-  </div>
+    <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span>
+      <span></span>
+    </button>
 
-  <nav class="nav-menu" aria-label="Navegación principal">
-    <ul>
-      <li><a href="index.html">Inicio</a></li>
-      <li><a href="index.html#lookbook-verano">Tendencias</a></li>
-      <li class="nav-item-dropdown">
-        <a href="colecciones.html" class="nav-dropdown-trigger">
-          Colecciones <span class="dropdown-arrow">▾</span>
-        </a>
-        <div class="nav-dropdown">
-          <div class="nav-dropdown-col">
-            <span class="nav-dropdown-heading">Por Categoría</span>
-            <a href="anillos.html">Anillos</a>
-            <a href="pendientes.html">Pendientes</a>
-            <a href="collares.html">Collares</a>
-            <a href="pulseras.html">Pulseras</a>
-            <a href="relojes.html">Relojes</a>
+    <nav class="nav-menu" id="menu-principal" aria-label="Navegación principal">
+      <ul class="nav-lista">
+        <li class="nav-servicios">
+          <button type="button" class="nav-enlace nav-servicios-boton" aria-expanded="false" aria-controls="menu-servicios">
+            Servicios
+            <svg viewBox="0 0 12 8" width="12" height="8" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>
+          </button>
+          <div class="nav-servicios-panel" id="menu-servicios">
+            <ul>
+              <!-- DESTINO PROVISIONAL: sección de portada hasta que exista la página de Joyería y bisutería -->
+              <li><a href="index.html#joyeria">Joyería y bisutería</a></li>
+              <!-- DESTINO PROVISIONAL: hasta que exista la página de Compromiso y bodas -->
+              <li><a href="diseno-y-joyeria.html#compromiso-y-bodas">Compromiso y bodas</a></li>
+              <!-- DESTINO PROVISIONAL: hasta que exista la página de Joyería personalizada -->
+              <li><a href="diseno-y-joyeria.html#diseno-a-medida">Joyería personalizada</a></li>
+              <!-- DESTINO PROVISIONAL: hasta que exista la página de Taller y reparaciones -->
+              <li><a href="diseno-y-joyeria.html#faq-taller">Taller y reparaciones</a></li>
+              <li><a href="relojes.html">Relojería</a></li>
+            </ul>
           </div>
-        </div>
-      </li>
-      <li><a href="diseno-y-joyeria.html" class="nav-active">Diseño y Joyería</a></li>
-      <li><a href="ideas-de-regalo.html">Ideas de Regalo</a></li>
-      <li><a href="index.html#contacto">Contacto</a></li>
-    </ul>
-  </nav>
+        </li>
+        <!-- DESTINO PROVISIONAL: hasta que exista la página de Nuestra historia -->
+        <li><a class="nav-enlace" href="index.html#nosotros">Nuestra historia</a></li>
+        <!-- DESTINO PROVISIONAL: hasta que exista la página de Visítanos -->
+        <li><a class="nav-enlace nav-cta" href="index.html#contacto">Visítanos</a></li>
+      </ul>
+
+      <div class="nav-contacto">
+        <a class="nav-contacto-llamar" href="tel:+34918825447">Llamar al 918 82 54 47</a>
+        <a href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+      </div>
+    </nav>
+  </div>
 </header>
 
+<main id="contenido-principal">
+
 <!-- ===== HERO ===== -->
-<section class="aj-hero">
-  <img
-    src="imagenes/banner%20eventos.webp"
-    alt="Alta Joyería y Diseño a Medida en Alcalá de Henares — A&E Martínez Joyeros"
-    loading="eager"
-    fetchpriority="high">
-  <div class="aj-hero__overlay">
-    <div class="aj-hero__content">
-      <span class="aj-eyebrow">Diseño a Medida · Alcalá de Henares</span>
-      <h1 class="aj-hero__title">Diseño y Joyería a tu Medida en Alcalá de Henares</h1>
-      <p class="aj-hero__sub">Más de 30 años asesorando a familias de Alcalá de Henares. Te ayudamos a diseñar tu joya ideal y gestionamos cada reparación con los mejores talleres colaboradores.</p>
+<!-- La imagen es un díptico: dos fotografías en un solo archivo. En móvil se ve
+     solo la de la izquierda (style.css, .medida-hero-foto). -->
+<section class="medida-hero" id="inicio">
+  <div class="medida-hero-texto">
+    <h1>Diseño y joyería a medida en Alcalá de Henares</h1>
+    <p>Alianzas, joyas personalizadas y reparaciones en Alcalá de Henares. Ana y Esther te acompañan en cada decisión.</p>
+  </div>
+  <div class="medida-hero-foto">
+    <!-- PLACEHOLDER: sustituir por foto real de tienda -->
+    <img src="imagenes/banner%20eventos.webp" alt="Anillos de compromiso en un estuche forrado de tela, y uno de ellos en la mano de una mujer" width="1725" height="750" loading="eager" fetchpriority="high" data-placeholder="true">
+  </div>
+</section>
+
+<!-- ===== SERVICIOS ===== -->
+<!-- Los id son destinos del menú, de la portada y de otras páginas: no cambiarlos
+     sin actualizar todos los enlaces. "Taller y reparaciones" del menú y de la
+     portada apunta a la pregunta #faq-taller, más abajo. -->
+<section class="servicios" aria-label="Servicios">
+  <article class="servicio" id="compromiso-y-bodas">
+    <div class="servicio-foto">
+      <!-- PLACEHOLDER: sustituir por foto real de tienda, categoria Compromiso y bodas -->
+      <img src="imagenes/pieza%20foto.jpg" alt="Anillos y pendientes sobre una composición de piedras" width="2360" height="1320" loading="lazy" data-placeholder="true">
     </div>
-  </div>
+    <div class="servicio-texto">
+      <h2>Compromiso y bodas</h2>
+      <p>Alianzas y anillos de compromiso que se adaptan a vuestra historia, estilo y presupuesto.</p>
+    </div>
+  </article>
+
+  <article class="servicio" id="diseno-a-medida">
+    <div class="servicio-foto">
+      <!-- PLACEHOLDER: sustituir por foto real de tienda, categoria Joyería personalizada -->
+      <img src="imagenes/taller%20foto.jpg" alt="Detalle del trabajo sobre una pieza de joyería" width="2360" height="1326" loading="lazy" data-placeholder="true">
+    </div>
+    <div class="servicio-texto">
+      <h2>Joyería personalizada</h2>
+      <p>Grabados, encargos a medida y nuevas posibilidades para esas joyas que ya tienes.</p>
+    </div>
+  </article>
+
+  <article class="servicio" id="taller-y-reparaciones">
+    <div class="servicio-foto">
+      <!-- PLACEHOLDER: sustituir por foto real de tienda, categoria Taller y reparaciones -->
+      <img src="imagenes/taller%202%20foto.jpg" alt="Joyero trabajando en una pieza bajo una lámpara con lupa" width="2344" height="1310" loading="lazy" data-placeholder="true">
+    </div>
+    <div class="servicio-texto">
+      <h2>Taller y reparaciones</h2>
+      <p>Limpieza, pulido, ajustes y reparaciones de joyas y relojes, en tienda o mediante nuestros talleres colaboradores.</p>
+    </div>
+  </article>
 </section>
 
-<!-- ===== AUTORIDAD ===== -->
-<section class="aj-autoridad reveal">
-  <div class="aj-autoridad__inner">
-    <span class="aj-eyebrow">Nuestra historia</span>
-    <p class="aj-autoridad__texto">En A&E Martínez Joyeros no solo vendemos joyas; te acompañamos en cada decisión importante. Ana y Esther te atienden en persona, asesorándote con calma y cercanía para encontrar o crear la pieza que estás buscando, sin prisas y sin compromiso.</p>
-    <a
-      href="#"
-      class="aj-autoridad__cta"
-      aria-label="Contactar con A&E Martínez Joyeros sobre alta joyería"
-      data-modal-trigger="true"
-      data-asunto="Información general"
-      rel="noopener">
-      Hablar con nosotros →
-    </a>
-  </div>
-</section>
-
-<!-- ===== PILARES ===== -->
-<section class="aj-pilares">
-  <div class="aj-pilares__grid">
-
-    <!-- Pilar 1: Compromiso -->
-    <article class="aj-pilar reveal">
-      <div class="aj-pilar__img-wrap">
-        <img
-          src="imagenes/pieza%20foto.jpg"
-          alt="Anillos de compromiso y alianzas de boda en Alcalá de Henares — A&E Martínez Joyeros"
-          loading="lazy">
-      </div>
-      <div class="aj-pilar__contenido">
-        <h2 class="aj-pilar__titulo">Compromiso y Bodas</h2>
-        <p class="aj-pilar__texto">Te ayudamos a elegir o diseñar la alianza perfecta. Trabajamos con metales nobles y gemas de calidad, adaptando cada pieza a tu historia.</p>
-        <a
-          href="#"
-          class="aj-pilar__cta"
-          aria-label="Reservar cita privada para anillos de compromiso y alianzas"
-          data-modal-trigger="true"
-          data-asunto="Compromiso y Bodas"
-          rel="noopener">
-          Cuéntanos tu idea →
-        </a>
-      </div>
-    </article>
-
-    <!-- Pilar 2: Diseño a Medida -->
-    <article class="aj-pilar reveal">
-      <div class="aj-pilar__img-wrap">
-        <img
-          src="imagenes/taller%20foto.jpg"
-          alt="Diseño de joyas a medida con maestros joyeros — A&E Martínez Joyeros Alcalá"
-          loading="lazy">
-      </div>
-      <div class="aj-pilar__contenido">
-        <h2 class="aj-pilar__titulo">Diseño a Medida</h2>
-        <p class="aj-pilar__texto">Cuéntanos tu idea y la hacemos realidad junto a maestros joyeros de confianza, dándole una segunda vida a piezas heredadas o creando algo completamente nuevo.</p>
-        <a
-          href="#"
-          class="aj-pilar__cta"
-          aria-label="Reservar cita privada para diseño de joya a medida"
-          data-modal-trigger="true"
-          data-asunto="Diseño a Medida"
-          rel="noopener">
-          Cuéntanos tu idea →
-        </a>
-      </div>
-    </article>
-
-    <!-- Pilar 3: Taller -->
-    <article class="aj-pilar reveal">
-      <div class="aj-pilar__img-wrap">
-        <img
-          src="imagenes/taller%202%20foto.jpg"
-          alt="Taller de reparación y restauración de joyas en Alcalá de Henares — A&E Martínez Joyeros"
-          loading="lazy">
-      </div>
-      <div class="aj-pilar__contenido">
-        <h2 class="aj-pilar__titulo">Taller y Restauración</h2>
-        <p class="aj-pilar__texto">Gestionamos reparaciones, ajustes y mantenimiento a través de talleres colaboradores de total confianza. Trae tu pieza y te damos presupuesto sin compromiso.</p>
-        <a
-          href="#"
-          class="aj-pilar__cta"
-          aria-label="Consultar sobre reparación o restauración de joyas"
-          data-modal-trigger="true"
-          data-asunto="Taller y Restauración"
-          rel="noopener">
-          Cuéntanos tu idea →
-        </a>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<section class="faq-taller" aria-labelledby="faq-taller-title">
-  <div class="faq-taller-inner">
-    <h2 id="faq-taller-title">Preguntas frecuentes sobre
+<!-- ===== FAQ ===== -->
+<section class="faq faq--interior" aria-labelledby="faq-taller-title">
+  <h2 id="faq-taller-title">Preguntas frecuentes sobre
     diseño a medida y reparaciones</h2>
 
+  <div class="faq-lista">
     <details>
-      <summary>¿Quién fabrica las piezas de diseño a medida?</summary>
+      <summary><span>¿Quién fabrica las piezas de diseño a medida?</span>
+        <svg class="faq-icono" aria-hidden="true"><use href="#i-mas"/></svg></summary>
       <p>En A&E Martínez Joyeros nos encargamos de todo el proceso. Recogemos
       tu pieza, escuchamos tus ideas y trabajamos en estrecha colaboración
       con maestros joyeros y talleres externos especializados para dar vida
@@ -259,16 +179,19 @@
     </details>
 
     <details>
-      <summary>¿Realizáis diseño a medida en Alcalá de
-      Henares?</summary>
+      <summary><span>¿Realizáis diseño a medida en Alcalá de
+      Henares?</span>
+        <svg class="faq-icono" aria-hidden="true"><use href="#i-mas"/></svg></summary>
       <p>Cada pieza es única y el tiempo de trabajo depende de la complejidad
       del arreglo o del nuevo diseño. Tráenos tu joya a la tienda y, tras
       consultarlo con el taller, te facilitaremos una estimación precisa
       de tiempo y coste sin compromiso.</p>
     </details>
 
-    <details>
-      <summary>¿Reparáis relojes en Alcalá de Henares?</summary>
+    <!-- Destino de "Taller y reparaciones": scripts.js lo abre al llegar por enlace -->
+    <details id="faq-taller">
+      <summary><span>¿Reparáis relojes en Alcalá de Henares?</span>
+        <svg class="faq-icono" aria-hidden="true"><use href="#i-mas"/></svg></summary>
       <p>Sí, en nuestro taller en tienda realizamos el cambio de
       pilas, el ajuste de eslabones, el pulido y la limpieza de piezas
       y relojes. Las reparaciones internas de relojería las gestionamos
@@ -278,81 +201,84 @@
 </section>
 
 <!-- ===== CTA FINAL ===== -->
-<section class="aj-cta-final reveal">
-  <div class="aj-cta-final__inner">
-    <span class="aj-eyebrow">Atención personalizada</span>
-    <h2 class="aj-cta-final__titulo">Cada pieza merece<br>una conversación.</h2>
-    <p class="aj-cta-final__sub">Visítanos en la Calle Marqués de Alonso Martínez, 5 · Alcalá de Henares<br>o contáctanos directamente para una cita privada.</p>
-    <div class="aj-cta-final__btns">
-      <a
-        href="#"
-        class="aj-btn-primary"
-        aria-label="Reservar cita privada de alta joyería"
-        data-modal-trigger="true"
-        data-asunto="Reservar cita privada"
-        rel="noopener">
-        Reservar Cita Privada
-      </a>
-      <a
-        href="https://share.google/E8g7L2JX94vg79BGQ"
-        class="aj-btn-secondary"
-        aria-label="Ver ubicación de A&E Martínez Joyeros en Google Maps"
-        target="_blank"
-        rel="noopener">
-        Cómo llegar →
-      </a>
-    </div>
+<!-- FUTURO ASISTENTE: esta sección ya no abre el formulario antiguo. data-accion solo
+     marca dónde engancharlo; hoy no hace nada. Bastará con añadir aquí un botón y,
+     en scripts.js, escucharlo:
+       document.querySelector('[data-accion="asistente-diseno"] .boton-asistente')
+         .addEventListener('click', () => abrirAsistente('Diseño a medida'));
+     Los dos enlaces se mantienen: funcionan aunque el asistente o el JavaScript fallen. -->
+<section class="medida-cta" data-accion="asistente-diseno" aria-labelledby="medida-cta-titulo">
+  <div>
+    <h2 id="medida-cta-titulo">Cada pieza merece una conversación.</h2>
+    <p>Cuéntanos qué tienes en mente. Te esperamos en nuestra joyería en Alcalá de Henares.</p>
+  </div>
+  <div class="medida-cta-acciones">
+    <a class="boton boton--principal" href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+    <a class="boton" href="tel:+34918825447">Llamar</a>
   </div>
 </section>
 
+</main>
+
 <!-- ===== FOOTER ===== -->
-<footer class="site-footer">
-  <div class="footer-grid">
-    <div class="footer-col">
-      <h3>Legal</h3>
-      <ul>
-        <li><a href="aviso-legal.html">Aviso legal</a></li>
-        <li><a href="privacidad.html">Privacidad</a></li>
-        <li><a href="cookies.html">Cookies</a></li>
-      </ul>
+<footer class="pie">
+  <div class="pie-cabeza">
+    <div>
+      <img class="pie-logo" src="imagenes/branding/logo-ae-martinez-joyeros-blanco.svg" alt="A&amp;E Martínez Joyeros" width="1021" height="212" loading="lazy">
+      <p class="pie-frase">Desde 1996, formando parte de tus momentos más especiales.</p>
+      <div class="pie-redes">
+        <a href="https://www.instagram.com/aemartinezjoyeros/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-instagram"/></svg><span>Instagram</span></a>
+        <a href="https://www.tiktok.com/@aemartinezjoyeros" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-tiktok"/></svg><span>TikTok</span></a>
+        <a href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-lugar"/></svg><span>Google Maps</span></a>
+      </div>
     </div>
-    <div class="footer-col">
-      <h3>Secciones</h3>
-      <ul>
-        <li><a href="index.html#lookbook-verano">Tendencias</a></li>
-        <li><a href="colecciones.html">Colecciones</a></li>
-        <li><a href="diseno-y-joyeria.html">Diseño y Joyería</a></li>
-        <li><a href="index.html#nosotros">Nosotros</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h3>Redes</h3>
-      <ul>
-        <li><a href="https://www.instagram.com/aemartinezjoyeros/" target="_blank" rel="noopener noreferrer">@aemartinezjoyeros</a></li>
-        <li><a href="https://www.tiktok.com/@aemartinezjoyeros" target="_blank" rel="noopener noreferrer">TikTok · @aemartinezjoyeros</a></li>
-        <li><a href="https://share.google/E8g7L2JX94vg79BGQ"
-           target="_blank"
-           rel="noopener noreferrer">Google Maps</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h3>Contacto</h3>
-      <ul>
-        <li><a href="tel:+34918825447">+34 918 82 54 47</a></li>
-        <li><a href="mailto:martinezeurodiamant@gmail.com">martinezeurodiamant@gmail.com</a></li>
-        <li>Calle Marqués de Alonso Martínez, 5 · 28805 Alcalá de Henares</li>
-        <li>L-V 10:00-14:00 y 17:00-20:00 · Sáb 10:00-14:00 · Domingo cerrado</li>
-      </ul>
+
+    <div class="pie-grupos">
+        <details class="pie-grupo" open>
+          <summary><h3>Explora</h3><svg aria-hidden="true"><use href="#i-mas"/></svg></summary>
+          <ul>
+            <li><a href="index.html#joyeria"><span>Joyería y bisutería</span></a></li>
+            <li><a href="colecciones.html"><span>Colecciones</span></a></li>
+            <li><a href="anillos.html"><span>Anillos</span></a></li>
+            <li><a href="pendientes.html"><span>Pendientes</span></a></li>
+            <li><a href="collares.html"><span>Collares</span></a></li>
+            <li><a href="pulseras.html"><span>Pulseras</span></a></li>
+            <li><a href="relojes.html"><span>Relojería</span></a></li>
+            <li><a href="ideas-de-regalo.html"><span>Ideas de regalo</span></a></li>
+            <li><a href="diseno-y-joyeria.html"><span>Bodas y diseño a medida</span></a></li>
+            <li><a href="index.html#nosotros"><span>Nuestra historia</span></a></li>
+          </ul>
+        </details>
+
+        <div class="pie-grupo pie-contacto">
+          <h3>Contacto</h3>
+          <a href="tel:+34918825447"><span>918 82 54 47</span></a><br>
+          <a href="mailto:martinezeurodiamant@gmail.com"><span>martinezeurodiamant<wbr>@gmail.com</span></a>
+          <address>Calle Marqués de Alonso <span class="sin-corte">Martínez, 5</span><br>28805 Alcalá de Henares (Madrid)</address>
+          <p>Lunes a viernes 10:00-14:00 y <span class="sin-corte">17:00-20:00</span><br>Sábado 10:00-14:00<br>Domingo cerrado</p>
+        </div>
+
+        <details class="pie-grupo" open>
+          <summary><h3>Información legal</h3><svg aria-hidden="true"><use href="#i-mas"/></svg></summary>
+          <ul>
+            <li><a href="aviso-legal.html"><span>Aviso legal</span></a></li>
+            <li><a href="privacidad.html"><span>Privacidad</span></a></li>
+            <li><a href="cookies.html"><span>Cookies</span></a></li>
+          </ul>
+        </details>
     </div>
   </div>
-  <div class="footer-bottom">
-    <span id="year"></span> · A&E Martínez Joyeros · Alcalá de Henares
+
+  <div class="pie-cierre">
+    <p><span id="year"></span> · A&amp;E Martínez Joyeros · <span class="sin-corte">Alcalá de Henares</span></p>
+    <a href="#inicio"><span>Volver arriba</span><svg aria-hidden="true"><use href="#i-flecha-abajo"/></svg></a>
   </div>
+
+  <p class="pie-firma" aria-hidden="true">A&amp;E Martínez</p>
 </footer>
 
 <nav class="mobile-cta-bar" aria-label="Contacto rápido">
   <a href="tel:+34918825447" class="mobile-cta-bar__item" data-evento="llamar">Llamar</a>
-  <a href="https://wa.me/34678417026" class="mobile-cta-bar__item" data-evento="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
   <a href="https://share.google/E8g7L2JX94vg79BGQ" class="mobile-cta-bar__item" data-evento="como-llegar" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
 </nav>
 
@@ -371,63 +297,16 @@
 </button>
 
 <!-- ===== BANNER COOKIES ===== -->
-<div id="cookie-banner" style="
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: #1F1E1C;
-  color: #fff;
-  padding: 15px 20px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
-  box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
-  z-index: 999999;
-  transform: translateY(100%);
-  transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
-  font-family: 'Montserrat', sans-serif;
-">
-  <p style="margin: 0; font-size: 0.9rem; color: #e0e0e0; max-width: 800px; text-align: center;">
+<div id="cookie-banner" class="cookie-aviso">
+  <p>
     Usamos cookies para mejorar tu experiencia y analizar el tráfico.
     Al continuar navegando, aceptas su uso.
-    <a href="cookies.html" aria-label="Más información sobre nuestra política de cookies" style="color: #C8A462; text-decoration: underline;">Más información</a>.
+    <a href="cookies.html" aria-label="Más información sobre nuestra política de cookies">Más información</a>.
   </p>
-  <button onclick="acceptCookies()" style="
-    background: #C8A462;
-    color: #fff;
-    border: none;
-    padding: 10px 25px;
-    border-radius: 50px;
-    font-weight: 700;
-    font-size: 0.85rem;
-    cursor: pointer;
-    box-shadow: 0 4px 10px rgba(200, 164, 98, 0.3);
-    transition: transform 0.2s;
-  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-    ACEPTAR
-  </button>
+  <button type="button" id="cookie-accept-btn">Aceptar</button>
 </div>
 
-<script src="scripts.js" defer></script>
-
-<script>
-  window.addEventListener('load', function() {
-    if (!localStorage.getItem('cookiesAccepted')) {
-      setTimeout(() => {
-        const banner = document.getElementById('cookie-banner');
-        if (banner) banner.style.transform = 'translateY(0)';
-      }, 2000);
-    }
-  });
-  function acceptCookies() {
-    localStorage.setItem('cookiesAccepted', 'true');
-    const banner = document.getElementById('cookie-banner');
-    if (banner) banner.style.transform = 'translateY(100%)';
-  }
-</script>
+<script src="scripts.js?v=sprint03" defer></script>
 
 <script type="application/ld+json">
 {

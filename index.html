@@ -38,352 +38,1285 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap"></noscript>
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=sprint04">
 
   <style>
-    .hero-content-wrapper {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      text-align: center;
-      width: 90%;
-      max-width: 800px;
-      z-index: 10;
+    /* ===== BASE DE PORTADA ===== */
+    .enlace-editorial {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--negro);
+      text-decoration: underline;
+      text-decoration-color: var(--dorado);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 8px;
     }
-    .hero-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.5rem, 5vw, 4rem);
+    .enlace-editorial:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    /* ===== HERO ===== */
+    /* La cabecera flota sobre el vídeo */
+    .main-header {
+      margin-bottom: -68px;
+    }
+    @media (min-width: 769px) {
+      .main-header {
+        margin-bottom: -84px;
+      }
+    }
+    /* Llena la pantalla. La cabecera y la barra inferior flotan encima, así
+       que sus huecos van como espacio interior. */
+    .hero {
+      display: grid;
+      align-items: center;
+      aspect-ratio: auto;
+      min-height: min(100vh, 880px);
+      min-height: min(100svh, 880px);
+      padding: 68px 0 82px;
+      padding-bottom: var(--hueco-barra);
+      background: var(--negro);
+    }
+    .hero-overlay {
+      background: var(--negro);
+      opacity: 0.65;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 20px 20px 24px;
+      text-align: center;
       color: var(--blanco);
-      margin-bottom: 1.25rem;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
     }
     .hero-logo-img {
       width: 100%;
-      max-width: 600px;
+      max-width: 200px;
       height: auto;
-      display: block;
-      margin: 0 auto;
+      margin: 0 auto 20px;
     }
-    @media (max-width: 768px) {
-      .hero-logo-img {
-        max-width: 320px;
-      }
+    .hero-title {
+      margin-bottom: 14px;
+      font-size: clamp(1.75rem, 4.4vw, 3.5rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+      color: var(--blanco);
     }
     .hero-subtitle {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(1rem, 1.5vw, 1.2rem);
-      color: var(--blanco);
-      line-height: 1.6;
-      margin-bottom: 2.5rem;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+      max-width: 40em;
+      margin: 0 auto 22px;
+      font-size: 1rem;
+      line-height: 1.55;
+      text-wrap: balance;
     }
-    .btn-hero-premium {
-      display: inline-block;
-      padding: 15px 40px;
-      border: 1px solid var(--blanco);
-      background-color: rgba(0, 0, 0, 0.3);
-      color: var(--blanco);
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 500;
-      font-size: 0.9rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      text-decoration: none;
-      backdrop-filter: blur(5px);
-      transition: all 0.4s ease;
-    }
-    .btn-hero-premium:hover {
-      background-color: var(--blanco);
+    .hero-cta-principal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 52px;
+      padding: 12px 20px;
+      background: var(--crema);
       color: var(--negro);
+      font-size: 1rem;
+      font-weight: 600;
+      white-space: nowrap;
     }
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      pointer-events: none;
+    .hero-cta-principal svg {
+      flex-shrink: 0;
+      transition: transform 0.4s ease;
     }
-    @media (max-width: 768px) {
+    .hero-cta-principal:hover {
+      background: var(--dorado);
+    }
+    .hero-cta-principal:hover svg {
+      transform: translateY(4px);
+    }
+
+    /* ===== VALORACIÓN DE GOOGLE ===== */
+    .google-logo {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+    }
+    .estrellas {
+      display: inline-flex;
+      gap: 3px;
+      color: var(--dorado);
+    }
+    .estrellas svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+    /* Dos filas ordenadas en móvil, una sola desde 600px */
+    .hero-valoracion {
+      display: inline-grid;
+      grid-template-columns: auto auto;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 10px;
+      min-height: 48px;
+      margin-top: 18px;
+      color: var(--blanco);
+      font-size: 1rem;
+    }
+    .hero-valoracion .google-logo {
+      justify-self: end;
+    }
+    .hero-valoracion .estrellas {
+      justify-self: start;
+    }
+    .hero-valoracion-texto {
+      grid-column: 1 / -1;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 6px;
+      transition: text-decoration-color 0.3s ease;
+    }
+    .hero-valoracion:hover .hero-valoracion-texto {
+      text-decoration-color: var(--dorado);
+    }
+    @media (min-width: 600px) {
+      .hero-valoracion {
+        display: inline-flex;
+      }
+    }
+    @media (min-width: 769px) {
+      .hero {
+        min-height: min(calc(100vh - 49px), 920px);
+        padding: 84px 0 0;
+      }
+      .hero-content {
+        padding: 40px;
+      }
+      .hero-logo-img {
+        max-width: 360px;
+        margin-bottom: 36px;
+      }
       .hero-title {
         margin-bottom: 20px;
       }
       .hero-subtitle {
-        line-height: 1.6;
-        margin-bottom: 35px;
-        padding: 0 15px;
+        margin-bottom: 36px;
+        font-size: 1.125rem;
+        line-height: 1.65;
       }
-      .btn-hero-premium {
-        display: block;
-        width: 90%;
-        max-width: 320px;
-        margin: 0 auto;
+      .hero-cta-principal {
+        min-height: 56px;
+        padding: 14px 32px;
+      }
+      .hero-valoracion {
+        margin-top: 28px;
       }
     }
-    .historia-section {
-      background-color: var(--crema);
+    @media (prefers-reduced-motion: reduce) {
+      .hero-cta-principal svg,
+      .hero-valoracion-texto {
+        transition: none;
+      }
     }
-    .historia-container {
-      max-width: 800px;
-      margin: 0 auto;
-      text-align: center;
-      padding: 4rem 1.5rem;
+
+    /* ===== TRES BLOQUES DE SERVICIO ===== */
+    /* Cada bloque es un único enlace.
+       Móvil: fila compacta con la foto a la izquierda.
+       Escritorio: tres fotografías grandes a sangre, con el texto en una
+       cartela crema que muerde la esquina inferior de la imagen. */
+    /* Destino del botón del hero: la sección ya trae su propio aire arriba, así
+       que descuenta menos que el resto de anclas. El titular queda 26-42px por
+       debajo de la cabecera reducida (68-70px) y el hero sale de la pantalla. */
+    .ayuda {
+      padding-top: 64px;
+      scroll-margin-top: 32px;
     }
-    .historia-titulo {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.8rem, 3vw, 2.5rem);
-      color: var(--negro);
-      margin-bottom: 1.25rem;
-    }
-    .historia-intro {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1.1rem;
-      color: var(--negro);
+    .titulo-seccion {
+      font-size: clamp(1.875rem, 3.6vw, 3rem);
       font-weight: 500;
-      margin-bottom: 1.25rem;
-      line-height: 1.7;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
     }
-    .historia-completa {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.5s ease-out, opacity 0.5s ease-out;
-      opacity: 0;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.95rem;
-      color: var(--gris);
-      line-height: 1.8;
-      text-align: left;
-    }
-    .historia-completa.abierto {
-      max-height: 1000px;
-      opacity: 1;
-      margin-bottom: 1.25rem;
-    }
-    .btn-leer-mas {
-      background: none;
-      border: none;
-      border-bottom: 1px solid var(--dorado);
-      color: var(--dorado);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      padding-bottom: 3px;
-      transition: color 0.3s, border-bottom-color 0.3s;
-    }
-    .btn-leer-mas:hover {
-      color: var(--negro);
-      border-bottom-color: var(--negro);
-    }
-    /* ===== LOOKBOOK VERANO ===== */
-    .lookbook-verano {
-      background: var(--crema);
-      padding: 56px 0 48px;
-    }
-    .lookbook-inner {
-      max-width: 100%;
-      padding: 0 12px;
-    }
-    .lookbook-titulo {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.5rem, 4vw, 2.2rem);
-      color: var(--negro);
-      text-align: center;
+    .ayuda .titulo-seccion {
+      padding: 0 20px;
       margin-bottom: 32px;
-      padding: 0 8px;
     }
-
-    /* Wrapper con flechas */
-    .lookbook-slider-wrap {
+    .bloque {
+      display: grid;
+      grid-template-columns: 36% 1fr;
+      border-top: 1px solid var(--borde);
+      color: var(--negro);
+    }
+    .bloque-foto {
       position: relative;
-      display: flex;
-      align-items: center;
-      gap: 0;
-    }
-
-    /* Slider */
-    .lookbook-slider {
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      scroll-behavior: smooth;
-      flex: 1;
-    }
-    .lookbook-slider::-webkit-scrollbar { display: none; }
-
-    /* Cada slide es un enlace */
-    .lookbook-slide {
-      flex: 0 0 92vw;
-      scroll-snap-align: start;
-      display: block;
-      text-decoration: none;
       overflow: hidden;
-      aspect-ratio: 1 / 1;
     }
-    .lookbook-slide img {
+    .bloque-foto img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
-      transition: transform 0.4s ease;
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .lookbook-slide:hover img {
-      transform: scale(1.03);
+    #alta-joyeria .bloque-foto img {
+      object-position: 14% center;
     }
-
-    /* Flechas — ocultas por defecto, visibles en hover del wrap */
-    .lookbook-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 10;
-      width: 44px;
-      height: 44px;
-      background: var(--blanco);
-      border: 1.5px solid var(--negro);
-      border-radius: 50%;
-      color: var(--negro);
-      cursor: pointer;
-      display: none; /* oculto en móvil */
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.3s ease, background 0.2s ease,
-                  color 0.2s ease;
-      padding: 0;
+    .bloque-texto {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 24px 20px;
     }
-    .lookbook-arrow svg {
-      width: 20px;
-      height: 20px;
-    }
-    .lookbook-arrow--prev { left: 8px; }
-    .lookbook-arrow--next { right: 8px; }
-
-    .lookbook-arrow:hover {
-      background: var(--negro);
-      color: var(--blanco);
-    }
-
-    /* Flechas visibles solo en desktop al hacer hover */
-    @media (min-width: 768px) {
-      .lookbook-arrow { display: flex; }
-      .lookbook-slider-wrap:hover .lookbook-arrow {
-        opacity: 1;
-      }
-      .lookbook-slide {
-        flex: 0 0 calc(33.333% - 3px);
-      }
-    }
-    @media (min-width: 1100px) {
-      .lookbook-slide {
-        flex: 0 0 calc(25% - 3px);
-      }
-    }
-
-    /* Editorial SEO */
-    .lookbook-editorial {
-      margin-top: 48px;
-      padding-top: 40px;
-      border-top: 1px solid rgba(0,0,0,0.08);
-      padding-left: 8px;
-      padding-right: 8px;
-    }
-    .lookbook-editorial-titulo {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-      color: var(--negro);
-      margin-bottom: 16px;
+    .bloque-texto h3 {
+      margin-bottom: 8px;
+      font-size: 1.375rem;
       font-weight: 500;
+      line-height: 1.2;
+      text-wrap: balance;
     }
-    .lookbook-editorial-texto {
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(0.88rem, 1.5vw, 0.95rem);
+    .bloque-texto p {
+      margin-bottom: 16px;
+      font-size: 1rem;
+      line-height: 1.55;
       color: var(--gris);
-      line-height: 1.85;
-      margin: 0;
     }
-    @media (min-width: 768px) {
-      .lookbook-inner { padding: 0 20px; }
-      .lookbook-editorial-texto {
-        column-count: 2;
-        column-gap: 40px;
-      }
-    }
-
-    /* ===== SILOS — área clicable total via ::before ===== */
-    /* .silo ya tiene position: relative en style.css — no se duplica */
-    .silo-cta {
+    .bloque-cta {
+      margin-top: auto;
+      padding-bottom: 5px;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
       position: relative;
-      z-index: 1;
     }
-    .silo-cta::before {
+    .bloque-cta::after {
       content: '';
       position: absolute;
-      inset: 0;
-      z-index: 0;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--dorado);
+      transform-origin: left;
+      transition: transform 0.5s ease;
+    }
+    /* Móvil: las filas respetan el margen del titular y las tres fotos tienen
+       la misma proporción, sin estirarse con la altura del texto */
+    @media (max-width: 599px) {
+      .ayuda .titulo-seccion {
+        margin-bottom: 24px;
+      }
+      .bloque {
+        --foto: min(28vw, 128px);
+        grid-template-columns: var(--foto) 1fr;
+        column-gap: 16px;
+        margin: 0 20px;
+        padding: 24px 0;
+      }
+      .bloque:last-child {
+        padding-bottom: 0;
+      }
+      .bloque-foto {
+        align-self: start;
+        aspect-ratio: 4 / 5;
+      }
+      .bloque-texto {
+        padding: 0;
+      }
+      .bloque-texto h3 {
+        margin-top: -3px;
+        font-size: clamp(1.1875rem, 5.6vw, 1.375rem);
+      }
+      .bloque-texto p {
+        margin-bottom: 14px;
+      }
+      /* Con esto "Conocer nuestros servicios" cabe en una línea desde 375px */
+      .bloque-cta {
+        letter-spacing: -0.02em;
+      }
+    }
+    @media (max-width: 374px) {
+      /* En dos líneas, el subrayado mide lo que el texto y no toda la columna */
+      .bloque-cta {
+        max-width: 9.6em;
+      }
+    }
+    @media (min-width: 500px) and (max-width: 599px) {
+      .bloque-foto {
+        aspect-ratio: 1;
+      }
+    }
+    @media (min-width: 600px) and (max-width: 899px) {
+      .bloque {
+        grid-template-columns: 30% 1fr;
+      }
+      .bloque-texto {
+        padding: 36px 40px;
+      }
+      .bloque-texto h3 {
+        font-size: 1.625rem;
+      }
+    }
+    @media (min-width: 900px) {
+      .ayuda {
+        padding-top: 112px;
+        scroll-margin-top: 0;
+      }
+      .ayuda .titulo-seccion {
+        padding: 0 var(--margen);
+        margin-bottom: 56px;
+      }
+      .ayuda-bloques {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .bloque {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        min-height: clamp(560px, 50vw, 820px);
+        border-top: none;
+      }
+      .bloque-foto {
+        position: absolute;
+        inset: 0;
+      }
+      .bloque-texto {
+        position: relative;
+        width: calc(100% - clamp(24px, 4vw, 72px));
+        min-height: 292px;
+        padding: 32px clamp(20px, 2.8vw, 40px) 36px 40px;
+        background: var(--crema);
+      }
+      .bloque-texto h3 {
+        margin-bottom: 12px;
+        font-size: clamp(1.5rem, 2.1vw, 2rem);
+      }
+      .bloque-texto p {
+        max-width: 25em;
+      }
+      .bloque-cta::after {
+        transform: scaleX(0.4);
+      }
+      .bloque:focus-visible {
+        outline-offset: -6px;
+      }
+      .bloque:focus-visible .bloque-cta::after {
+        transform: none;
+      }
+    }
+    @media (hover: hover) {
+      .bloque:hover .bloque-foto img {
+        transform: scale(1.03);
+      }
+      .bloque:hover .bloque-cta::after {
+        transform: none;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bloque-foto img,
+      .bloque-cta::after {
+        transition: none;
+      }
+      .bloque:hover .bloque-foto img {
+        transform: none;
+      }
     }
 
-    /* ===== LOOKBOOK — indicador desliza (solo móvil) ===== */
-    .lookbook-swipe-hint {
-      display: block;
-      text-align: center;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.72rem;
-      font-style: italic;
+    /* Banda de asesoramiento, bajo los tres servicios y con los márgenes del
+       titular. Entera en móvil y más apaisada en tableta, con la bandeja siempre
+       dentro del encuadre; en escritorio, un detalle centrado de 540px */
+    .ayuda-banda {
+      width: calc(100% - 40px);
+      height: auto;
+      margin: 32px 20px 0;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+    @media (min-width: 600px) {
+      .ayuda-banda {
+        aspect-ratio: 2 / 1;
+      }
+    }
+    @media (min-width: 769px) {
+      .ayuda-banda {
+        max-width: 540px;
+        margin: 64px auto 0;
+        aspect-ratio: 3 / 2;
+      }
+    }
+
+    /* ===== UNA JOYA PARA CADA OCASIÓN ===== */
+    /* Sin JavaScript las cuatro categorías se leen abiertas.
+       scripts.js añade .con-js: acordeón en móvil; en escritorio la foto de
+       la categoría activa ocupa el marco de la izquierda. Es la misma imagen
+       en los dos casos, no hay fotografías duplicadas. */
+    .joyeria {
+      padding: 80px 20px;
+    }
+    .joyeria .titulo-seccion {
+      margin-bottom: 28px;
+    }
+    .categoria {
+      border-top: 1px solid var(--borde);
+    }
+    .categoria:last-child {
+      border-bottom: 1px solid var(--borde);
+    }
+    .categoria h3 {
+      font-size: inherit;
+    }
+    .categoria-boton {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+      min-height: 68px;
+      padding: 14px 4px 14px 0;
+      background: none;
+      border: none;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.375rem, 2.3vw, 2rem);
+      font-weight: 500;
+      line-height: 1.2;
+      text-align: left;
+      color: var(--negro);
+      cursor: pointer;
+    }
+    .signo {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    [aria-expanded="true"] > .signo {
+      transform: rotate(45deg);
+    }
+    .categoria-panel {
+      padding-bottom: 28px;
+    }
+    .categoria-foto {
+      overflow: hidden;
+      aspect-ratio: 5 / 4;
+      margin-bottom: 20px;
+    }
+    .categoria-foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .categoria-frase {
+      margin-bottom: 8px;
+      font-size: 1.125rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+    .categoria-descripcion {
+      max-width: 36em;
+      font-size: 1rem;
+      line-height: 1.65;
       color: var(--gris);
-      opacity: 1;
-      margin-top: 10px;
-      letter-spacing: 0.05em;
+      text-wrap: pretty;
+    }
+    .con-js .categoria-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      padding-bottom: 0;
+      visibility: hidden;
+      transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s;
+    }
+    .con-js .categoria-recorte {
+      min-height: 0;
+      overflow: hidden;
+    }
+    .con-js .categoria-descripcion {
+      padding-bottom: 28px;
+    }
+    .con-js .categoria.es-activa .categoria-panel {
+      grid-template-rows: 1fr;
+      visibility: visible;
+    }
+    @media (min-width: 900px) {
+      .joyeria {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 128px 40px;
+      }
+      .joyeria .titulo-seccion {
+        margin-bottom: 56px;
+      }
+      .categoria-boton {
+        min-height: 84px;
+      }
+      .categoria-frase {
+        font-size: 1.1875rem;
+      }
+      /* Marco fijo a la izquierda: la altura no cambia al elegir categoría */
+      .ocasiones.con-js {
+        --foto: 54%;
+        position: relative;
+        min-height: clamp(560px, 48vw, 680px);
+        padding-left: calc(var(--foto) + clamp(40px, 6vw, 96px));
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .con-js .categoria-foto {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: var(--foto);
+        height: 100%;
+        margin: 0;
+        aspect-ratio: auto;
+        opacity: 0;
+        transition: opacity 0.7s ease;
+      }
+      .con-js .es-activa .categoria-foto {
+        opacity: 1;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .signo,
+      .con-js .categoria-panel,
+      .con-js .categoria-foto {
+        transition: none;
+      }
     }
 
-    @media (min-width: 768px) {
-      .lookbook-swipe-hint { display: none; }
-    }
-
-    .lookbook-editorial-texto--second {
-      margin-top: 15px;
-    }
-
-    /* ===== EDITORIAL ACORDEÓN ===== */
-
-    /* Mobile: segundo párrafo oculto por defecto */
-    #editorial-segundo-parrafo {
+    /* Las fotos de las categorías cerradas esperan a que cargue la página */
+    .ocasiones.con-js:not(.pagina-cargada) .categoria:not(.es-activa) img {
       display: none;
     }
-    #editorial-segundo-parrafo.editorial-abierto {
-      display: block;
+
+    /* ===== NUESTRA HISTORIA ===== */
+    /* Base (móvil y sin JavaScript): tríptico de fotos y línea temporal.
+       Escritorio con .con-js: las fotos quedan fijas con position: sticky y
+       cambian mientras avanzan los textos. El scroll nunca se intercepta. */
+    .historia {
+      --paso: max(58vh, 360px);
+      padding: 80px 20px;
+      background: var(--blanco);
+    }
+    .historia .titulo-seccion {
+      margin-bottom: 28px;
+    }
+    .historia-fotos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+    .historia-foto {
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+    }
+    .historia-foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .historia-progreso {
+      display: none;
+    }
+    .etapas {
+      list-style: none;
+    }
+    .etapa {
+      --hito: 14px;
+      position: relative;
+      padding: 0 0 32px 32px;
+    }
+    .etapa:last-child {
+      padding-bottom: 0;
+    }
+    /* Tramo de línea hasta la etapa siguiente: base gris y avance dorado */
+    .etapa:not(:last-child)::before,
+    .etapa:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: var(--hito);
+      left: 4px;
+      width: 1px;
+      height: 100%;
+      background: var(--borde);
+    }
+    .etapa:not(:last-child)::after {
+      left: 3.5px;
+      width: 2px;
+      background: var(--dorado);
+      transform-origin: top;
+      transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .etapa-hito {
+      position: absolute;
+      top: calc(var(--hito) - 4px);
+      left: 0;
+      z-index: 1;
+      width: 9px;
+      height: 9px;
+      border: 1px solid var(--dorado);
+      background: var(--dorado);
+      transform: rotate(45deg);
+      transition: background 0.5s ease;
+    }
+    .etapa h3 {
+      margin-bottom: 8px;
+      font-size: clamp(1.375rem, 2.6vw, 2.25rem);
+      font-weight: 500;
+      line-height: 1.25;
+      font-variant-numeric: lining-nums;
+      text-wrap: balance;
+    }
+    .etapa p {
+      max-width: 26em;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--gris);
+    }
+    .con-js .etapa:not(.es-pasada)::after {
+      transform: scaleY(0);
+    }
+    .con-js .etapa:not(.es-pasada):not(.es-activa) .etapa-hito {
+      background: var(--blanco);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .con-js .etapa-texto {
+        transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .con-js .etapa:not(.es-vista) .etapa-texto {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+    }
+    @media (min-width: 900px) {
+      .historia {
+        padding: 112px var(--margen);
+      }
+      .historia .titulo-seccion {
+        margin-bottom: 40px;
+      }
+      .historia-relato.con-js {
+        display: grid;
+        grid-template-columns: 6fr 5fr;
+        column-gap: clamp(48px, 7vw, 112px);
+        align-items: start;
+      }
+      .con-js .historia-fijo {
+        position: sticky;
+        /* El segundo límite evita que la cabecera la tape en pantallas bajas */
+        --alto-foto: max(min(67vh, 79vh - 100px), 300px);
+        top: calc(50vh - var(--alto-foto) / 2 + 25px);
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: min(100%, var(--alto-foto) * 0.8);
+      }
+      /* Vertical 4:5, como las fotos: se ven enteras, sin recorte, y el hueco
+         mide lo mismo en las tres etapas */
+      .con-js .historia-fotos {
+        position: relative;
+        display: block;
+        aspect-ratio: 4 / 5;
+        margin: 0;
+      }
+      .con-js .historia-foto {
+        position: absolute;
+        inset: 0;
+        aspect-ratio: auto;
+        opacity: 0;
+        transition: opacity 0.8s ease;
+      }
+      .con-js .historia-foto.es-activa {
+        opacity: 1;
+      }
+      .con-js .historia-progreso {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .historia-progreso span {
+        height: 2px;
+        background: var(--borde);
+        transition: background 0.6s ease;
+      }
+      .historia-progreso .es-activa,
+      .historia-progreso .es-pasada {
+        background: var(--dorado);
+      }
+      .con-js .etapa {
+        --hito: 50%;
+        display: flex;
+        align-items: center;
+        min-height: var(--paso);
+        padding: 0 0 0 clamp(40px, 5vw, 72px);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .etapa:not(:last-child)::after,
+      .etapa-hito,
+      .con-js .historia-foto,
+      .historia-progreso span {
+        transition: none;
+      }
     }
 
-    /* Botón Ver más */
-    .editorial-toggle {
+    /* ===== INSTAGRAM ===== */
+    /* HTML estático, sin JavaScript ni widgets. La tira va a sangre y se
+       desplaza de forma nativa en todos los anchos; el borde derecho corta
+       siempre una foto para que se vea que hay más. Fotos enteras: dos en
+       móvil, tres en tablet y cuatro en escritorio.
+       No lleva espacio inferior: lo pone la sección que venga detrás, así el
+       bloque se puede mover sin cambiar estilos. */
+    .instagram {
+      --lado: 20px;
+      padding-top: 72px;
+      /* 100vw incluye la barra de scroll vertical: lo que sobra se recorta aquí
+         y no llega a la página. hidden es la reserva de navegadores antiguos */
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
+    .instagram-cabecera {
+      padding: 0 var(--lado);
+      margin-bottom: 20px;
+    }
+    .instagram-cabecera p {
+      margin-top: 12px;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--gris);
+      text-wrap: pretty;
+    }
+    .instagram-perfil {
       display: inline-flex;
       align-items: center;
-      background: transparent;
-      border: none;
-      padding: 6px 0;
+      gap: 10px;
+      min-height: 48px;
       margin-top: 8px;
-      cursor: pointer;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--negro);
-      letter-spacing: 0.05em;
+      font-size: 1rem;
+      font-weight: 600;
       text-decoration: underline;
-      text-underline-offset: 3px;
-      transition: opacity 0.2s ease;
+      text-decoration-color: var(--dorado);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 7px;
     }
-    .editorial-toggle:hover { opacity: 0.7; }
-
-    /* Desktop: mostrar todo, ocultar botón */
-    @media (min-width: 768px) {
-      #editorial-segundo-parrafo {
-        display: block !important;
+    .instagram-perfil:hover {
+      text-decoration-thickness: 2px;
+    }
+    .instagram-galeria {
+      /* Aire antes de la primera foto y después de la última. A cero, la tira
+         toca los dos bordes de la pantalla */
+      --aire: 0px;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 44vw;
+      gap: 4px;
+      margin-inline: calc(50% - 50vw);
+      padding-inline: var(--aire);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--aire);
+      scrollbar-width: none;
+    }
+    .instagram-galeria::-webkit-scrollbar {
+      display: none;
+    }
+    .instagram-galeria:focus-visible {
+      outline: 2px solid var(--dorado);
+      outline-offset: -2px;
+    }
+    .publicacion {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      scroll-snap-align: start;
+    }
+    /* Con el tabulador, la publicación enfocada es el único punto de anclaje:
+       la tira se coloca sola en ella y nunca queda cortada */
+    .instagram-galeria:has(.publicacion:focus-visible) .publicacion:not(:focus-visible) {
+      scroll-snap-align: none;
+    }
+    .publicacion:focus-visible {
+      border: 4px solid var(--crema);
+      outline: 2px solid var(--negro);
+      outline-offset: -2px;
+    }
+    .publicacion-foto {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media (min-width: 600px) {
+      .instagram-galeria {
+        grid-auto-columns: 30vw;
       }
-      .editorial-toggle { display: none; }
+    }
+    @media (min-width: 900px) {
+      .instagram {
+        --lado: var(--margen);
+        padding-top: 112px;
+      }
+      .instagram-cabecera {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: end;
+        margin-bottom: 36px;
+      }
+      .instagram-perfil {
+        grid-area: 1 / 2 / span 2;
+        margin: 0 0 -10px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .instagram-galeria {
+        grid-auto-columns: 21vw;
+      }
+    }
+    @media (hover: hover) {
+      .publicacion:hover .publicacion-foto {
+        transform: scale(1.03);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .publicacion-foto {
+        transition: none;
+      }
+      .publicacion:hover .publicacion-foto {
+        transform: none;
+      }
+    }
+
+    /* ===== OPINIONES ===== */
+    /* Móvil: valoración, carrusel nativo (scroll-snap) y enlaces.
+       Escritorio: valoración fija a la izquierda y reseñas en columna. */
+    .opiniones {
+      display: flex;
+      flex-direction: column;
+      padding: 72px 24px;
+    }
+    .opiniones-lado {
+      display: contents;
+    }
+    .opiniones-titulo {
+      margin-bottom: 24px;
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    .valoracion {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--dorado);
+    }
+    .valoracion-cifra {
+      display: block;
+      margin-bottom: 0.22em;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(6rem, 13vw, 11rem);
+      font-weight: 500;
+      font-variant-numeric: lining-nums;
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+    }
+    .valoracion .estrellas {
+      margin-bottom: 12px;
+    }
+    .valoracion .estrellas svg {
+      width: 22px;
+      height: 22px;
+    }
+    .valoracion-texto {
+      display: block;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+    .opiniones-enlaces {
+      order: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 24px;
+    }
+    .enlace-resenas {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 56px;
+      padding: 12px 24px;
+      border: 1px solid var(--negro);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .enlace-resenas:hover {
+      border-color: var(--dorado);
+      background: var(--blanco);
+    }
+    .enlace-discreto {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      font-size: 1rem;
+      color: var(--gris);
+    }
+    .enlace-discreto:hover {
+      color: var(--negro);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+    .opiniones-enlaces .enlace-discreto {
+      align-self: center;
+    }
+    .testimonio blockquote {
+      font-size: 1rem;
+      font-variant-numeric: lining-nums;
+      line-height: 1.65;
+      text-wrap: pretty;
+    }
+    .testimonio blockquote::before {
+      content: '\201C';
+    }
+    .testimonio blockquote::after {
+      content: '\201D';
+    }
+    .testimonio figcaption {
+      margin-top: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .carrusel-controles {
+      display: none;
+    }
+    @media (max-width: 899px) {
+      /* Todas las reseñas miden lo que la más larga: nada salta al pasar */
+      .testimonios {
+        display: flex;
+        gap: 24px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+      }
+      .testimonios:focus-visible {
+        outline: 2px solid var(--dorado);
+        outline-offset: 4px;
+      }
+      .testimonio {
+        flex: 0 0 100%;
+        display: flex;
+        flex-direction: column;
+        padding: 32px 0 20px;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+      /* Cuanto más breve es la reseña, mayor es la letra */
+      .testimonio blockquote {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(1.1875rem, 3.2vw, 1.5rem);
+        font-weight: 500;
+        line-height: 1.5;
+      }
+      .testimonio--media blockquote {
+        font-size: clamp(1.4375rem, 4.2vw, 2rem);
+        line-height: 1.4;
+      }
+      .testimonio--breve blockquote {
+        font-size: clamp(1.625rem, 5vw, 2.375rem);
+        line-height: 1.35;
+      }
+      .testimonio figcaption {
+        margin-top: auto;
+        padding-top: 20px;
+      }
+      .con-js .testimonios {
+        scrollbar-width: none;
+      }
+      .con-js .testimonios::-webkit-scrollbar {
+        display: none;
+      }
+      .con-js .carrusel-controles {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .carrusel-flecha {
+        flex: 0 0 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 48px;
+        border: 1px solid var(--borde);
+        border-radius: 0;
+        background: none;
+        color: var(--negro);
+        cursor: pointer;
+        transition: border-color 0.3s ease, opacity 0.3s ease;
+      }
+      .carrusel-flecha:hover {
+        border-color: var(--dorado);
+      }
+      .carrusel-flecha[aria-disabled="true"] {
+        opacity: 0.3;
+        cursor: default;
+      }
+      .carrusel-flecha svg {
+        transform: rotate(-90deg);
+      }
+      .carrusel-flecha--anterior svg {
+        transform: rotate(90deg);
+      }
+      .carrusel-posicion {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+      }
+      .carrusel-posicion span {
+        height: 2px;
+        background: var(--borde);
+        transition: background 0.4s ease;
+      }
+      .carrusel-posicion .es-activa {
+        background: var(--dorado);
+      }
+    }
+    @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+      .testimonios {
+        scroll-behavior: smooth;
+      }
+    }
+    @media (min-width: 900px) {
+      .opiniones {
+        display: grid;
+        grid-template-columns: 4fr 7fr;
+        gap: clamp(48px, 7vw, 112px);
+        align-items: start;
+        padding: 112px var(--margen);
+      }
+      .opiniones-lado {
+        display: block;
+        position: sticky;
+        top: 112px;
+      }
+      .enlace-resenas {
+        align-self: flex-start;
+      }
+      .opiniones-enlaces .enlace-discreto {
+        align-self: flex-start;
+      }
+      .testimonio {
+        position: relative;
+        padding: 40px 0;
+      }
+      .testimonio:first-child {
+        padding-top: 0;
+      }
+      .testimonio:last-child {
+        padding-bottom: 0;
+      }
+      .testimonio + .testimonio {
+        border-top: 1px solid var(--borde);
+      }
+      /* La línea que separa cada reseña se dibuja en dorado al señalarla */
+      .testimonio + .testimonio::before {
+        content: '';
+        position: absolute;
+        top: -1px;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: var(--dorado);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .testimonio:hover::before {
+        transform: scaleX(1);
+      }
+      .testimonio blockquote {
+        max-width: 42em;
+      }
+      .testimonio--principal blockquote,
+      .testimonio--segundo blockquote {
+        font-family: 'Playfair Display', serif;
+        font-weight: 500;
+      }
+      .testimonio--principal blockquote {
+        font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+        line-height: 1.35;
+      }
+      .testimonio--segundo blockquote {
+        font-size: clamp(1.1875rem, 1.7vw, 1.5rem);
+        line-height: 1.5;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .testimonio + .testimonio::before,
+      .carrusel-flecha,
+      .carrusel-posicion span {
+        transition: none;
+      }
+    }
+
+    /* ===== CONTACTO Y UBICACIÓN ===== */
+    .contacto {
+      background: var(--blanco);
+    }
+    .contacto-foto {
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+    }
+    .contacto-foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .contacto-datos {
+      padding: 40px 24px 56px;
+    }
+    .contacto-datos h2 {
+      margin-bottom: 16px;
+      font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .contacto-datos address {
+      font-size: 1.1875rem;
+      font-style: normal;
+      line-height: 1.6;
+    }
+    .horario {
+      max-width: 26em;
+      margin: 28px 0;
+      padding: 20px 0;
+      border-top: 1px solid var(--borde);
+      border-bottom: 1px solid var(--borde);
+    }
+    .horario h3 {
+      margin-bottom: 8px;
+      font-size: 1.25rem;
+      font-weight: 500;
+    }
+    .horario dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 24px;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .horario dd {
+      color: var(--gris);
+    }
+    .contacto-acciones {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .contacto-secundario {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    /* El fondo crema evita el destello blanco mientras carga el mapa */
+    .contacto-mapa {
+      overflow: hidden;
+      height: clamp(320px, 88vw, 400px);
+      background: var(--crema);
+    }
+    .contacto-mapa iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    /* Móvil: al llegar desde el menú, el primer botón se ve sin desplazarse */
+    @media (max-width: 599px) {
+      .contacto {
+        scroll-margin-top: 76px;
+      }
+      .contacto-datos {
+        padding-top: 28px;
+      }
+      .contacto-datos h2 {
+        margin-bottom: 12px;
+      }
+      .horario {
+        margin: 20px 0;
+        padding: 16px 0;
+      }
+    }
+    @media (min-width: 700px) {
+      .contacto-acciones {
+        display: flex;
+        flex-wrap: wrap;
+        max-width: 26em;
+      }
+      .contacto-acciones .boton {
+        flex: 1 1 auto;
+      }
+      .contacto-mapa {
+        height: clamp(400px, 34vw, 560px);
+      }
+    }
+    /* Dos columnas. La foto conserva su 16:9, con las tres vitrinas enteras, y
+       no se estira con el texto: su borde superior coincide con las mayúsculas
+       del título */
+    @media (min-width: 769px) {
+      .contacto-ficha {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .contacto-foto {
+        align-self: start;
+        margin-top: 76px;
+      }
+      .contacto-foto img {
+        height: auto;
+        aspect-ratio: 16 / 9;
+      }
+      .contacto-datos {
+        padding: 64px 40px 64px clamp(40px, 7vw, 120px);
+      }
+    }
+    @media (min-width: 1200px) {
+      .contacto-ficha {
+        grid-template-columns: 7fr 5fr;
+      }
+      .contacto-datos {
+        padding-left: clamp(40px, 5vw, 96px);
+      }
+    }
+
+    /* ===== MODAL: texto de 16px y zonas táctiles de 48px ===== */
+    .contact-modal-close {
+      top: 8px;
+      right: 8px;
+      width: 48px;
+      height: 48px;
+    }
+    .contact-modal-sub,
+    .contact-modal-feedback {
+      font-size: 1rem;
+    }
+    .contact-field input,
+    .contact-field textarea {
+      min-height: 48px;
+      font-size: 1rem;
+    }
+    .contact-modal-submit {
+      min-height: 52px;
+      font-size: 0.875rem;
     }
 
     /* ===== BANNER COOKIES ===== */
@@ -537,44 +1470,82 @@
 </head>
 <body>
 
+<!-- Iconos locales: se dibujan con <use href="#..."> -->
+<svg class="sr-only" width="0" height="0" aria-hidden="true">
+  <symbol id="i-estrella" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.1L12 17.9l-6.3 3.5L7 14.3l-5.2-5 7.1-.9z"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 18 18"><path d="M9 1v16M1 9h16" fill="none" stroke="currentColor" stroke-width="1.25"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/></g><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+  <symbol id="i-lugar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s7.5-6.6 7.5-12.3a7.5 7.5 0 0 0-15 0C4.5 15.4 12 22 12 22z"/><circle cx="12" cy="9.7" r="2.7"/></g></symbol>
+  <symbol id="i-flecha-abajo" viewBox="0 0 16 16"><path d="M8 1.5v13M2.5 9L8 14.5 13.5 9" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+
+<!-- ===== BARRA SUPERIOR ===== -->
+<div class="topbar">
+  <button type="button" class="topbar-control" popovertarget="topbar-datos">
+    <span data-apertura>Horario y contacto</span>
+  </button>
+  <a class="topbar-llamar" href="tel:+34918825447"><span>918 82 54 47</span></a>
+  <noscript><p class="topbar-sinjs"><span class="topbar-tramo">L-V 10:00-14:00 y 17:00-20:00</span> <span class="topbar-tramo">Sáb 10:00-14:00</span></p></noscript>
+  <ul class="topbar-datos" id="topbar-datos" popover>
+    <li class="topbar-dato topbar-dato--lugar">
+      <div><span>C/ Marqués de Alonso Martínez, 5</span><span>Alcalá de Henares</span></div>
+    </li>
+    <li class="topbar-dato topbar-dato--horario">
+      <div><span class="topbar-estado" data-apertura hidden></span><span class="topbar-tramo">L-V 10:00-14:00 y 17:00-20:00</span> <span class="topbar-tramo">Sáb 10:00-14:00</span></div>
+    </li>
+    <li class="topbar-dato topbar-dato--telefono"><a href="tel:+34918825447"><span>918 82 54 47</span></a></li>
+    <li class="topbar-dato topbar-dato--llegar"><a href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer"><span>Cómo llegar</span></a></li>
+  </ul>
+</div>
+
 <!-- ===== HEADER ===== -->
 <header class="main-header">
-  <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
+  <div class="cabecera">
+    <div class="logo">
+      <a href="/" aria-label="A&amp;E Martínez Joyeros - Inicio">
+        <img src="imagenes/branding/logo-ae-martinez-joyeros.svg" alt="A&amp;E Martínez Joyeros" class="logo-img">
+      </a>
+    </div>
 
-  <div class="logo">
-    <a href="index.html" aria-label="A&E Martínez Joyeros - Inicio">
-      <img src="imagenes/branding/logo-ae-martinez-joyeros.svg" alt="A&E Martínez Joyeros" class="logo-img">
-    </a>
-  </div>
+    <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span>
+      <span></span>
+    </button>
 
-  <nav class="nav-menu" aria-label="Navegación principal">
-    <ul>
-      <li><a href="index.html">Inicio</a></li>
-      <li><a href="index.html#lookbook-verano">Tendencias</a></li>
-      <li class="nav-item-dropdown">
-        <a href="colecciones.html" class="nav-dropdown-trigger">
-          Colecciones <span class="dropdown-arrow">▾</span>
-        </a>
-        <div class="nav-dropdown">
-          <div class="nav-dropdown-col">
-            <span class="nav-dropdown-heading">Por Categoría</span>
-            <a href="anillos.html">Anillos</a>
-            <a href="pendientes.html">Pendientes</a>
-            <a href="collares.html">Collares</a>
-            <a href="pulseras.html">Pulseras</a>
-            <a href="relojes.html">Relojes</a>
+    <nav class="nav-menu" id="menu-principal" aria-label="Navegación principal">
+      <ul class="nav-lista">
+        <li class="nav-servicios">
+          <button type="button" class="nav-enlace nav-servicios-boton" aria-expanded="false" aria-controls="menu-servicios">
+            Servicios
+            <svg viewBox="0 0 12 8" width="12" height="8" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>
+          </button>
+          <div class="nav-servicios-panel" id="menu-servicios">
+            <ul>
+              <!-- DESTINO PROVISIONAL: sección de portada hasta que exista la página de Joyería y bisutería -->
+              <li><a href="index.html#joyeria">Joyería y bisutería</a></li>
+              <!-- DESTINO PROVISIONAL: hasta que exista la página de Compromiso y bodas -->
+              <li><a href="diseno-y-joyeria.html#compromiso-y-bodas">Compromiso y bodas</a></li>
+              <!-- DESTINO PROVISIONAL: hasta que exista la página de Joyería personalizada -->
+              <li><a href="diseno-y-joyeria.html#diseno-a-medida">Joyería personalizada</a></li>
+              <!-- DESTINO PROVISIONAL: hasta que exista la página de Taller y reparaciones -->
+              <li><a href="diseno-y-joyeria.html#faq-taller">Taller y reparaciones</a></li>
+              <li><a href="relojes.html">Relojería</a></li>
+            </ul>
           </div>
-        </div>
-      </li>
-      <li><a href="diseno-y-joyeria.html">Diseño y Joyería</a></li>
-      <li><a href="ideas-de-regalo.html">Ideas de Regalo</a></li>
-      <li><a href="index.html#contacto">Contacto</a></li>
-    </ul>
-  </nav>
+        </li>
+        <!-- DESTINO PROVISIONAL: hasta que exista la página de Nuestra historia -->
+        <li><a class="nav-enlace" href="index.html#nosotros">Nuestra historia</a></li>
+        <!-- DESTINO PROVISIONAL: hasta que exista la página de Visítanos -->
+        <li><a class="nav-enlace nav-cta" href="index.html#contacto">Visítanos</a></li>
+      </ul>
+
+      <div class="nav-contacto">
+        <a class="nav-contacto-llamar" href="tel:+34918825447">Llamar al 918 82 54 47</a>
+        <a href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+      </div>
+    </nav>
+  </div>
 </header>
 
 <main id="contenido-principal">
@@ -589,320 +1560,321 @@
     <source src="imagenes/hero-video.mp4" type="video/mp4">
   </video>
   <div class="hero-overlay" aria-hidden="true"></div>
-  <div class="hero-content-wrapper">
-    <h1 class="hero-title">
-      <img src="imagenes/branding/logo-ae-martinez-joyeros-blanco.svg" alt="A&E Martínez Joyeros" class="hero-logo-img">
-      <span class="sr-only">Joyería y relojería familiar en Alcalá de Henares</span>
-    </h1>
-    <p class="hero-subtitle">
-      Joyería familiar en Alcalá de Henares con más de 30 años de historia. Encuentra desde regalos de tendencia hasta alianzas y diseño a medida, con el trato cercano de siempre.
-    </p>
-    <a href="colecciones.html" class="btn-hero-premium" aria-label="Descubre la colección de joyería de A&E Martínez Joyeros">
-      DESCUBRE LA COLECCIÓN
+  <div class="hero-content">
+    <img src="imagenes/branding/logo-ae-martinez-joyeros-blanco.svg" alt="A&amp;E Martínez Joyeros" class="hero-logo-img">
+    <h1 class="hero-title">Joyería en Alcalá de Henares desde 1996.</h1>
+    <p class="hero-subtitle">Desde un pequeño detalle hasta las joyas que recordarás toda la vida. Descubre nuestra selección de joyería, bisutería y relojería, con el asesoramiento de siempre.</p>
+    <a href="#ayuda" class="hero-cta-principal">
+      Descubre nuestra joyería
+      <svg width="16" height="16" aria-hidden="true"><use href="#i-flecha-abajo"/></svg>
+    </a>
+    <div>
+      <a class="hero-valoracion" href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer" aria-label="5,0 · Más de 100 reseñas en Google. Abre nuestra ficha de Google en una pestaña nueva">
+        <img class="google-logo" src="imagenes/google-g.svg" alt="" width="22" height="22">
+        <span class="estrellas" aria-hidden="true"><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg></span>
+        <span class="hero-valoracion-texto">5,0 · Más de 100 reseñas en Google</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- RESERVADO: contenedor para el futuro asistente de IA. Sin funcionalidad y oculto (atributo hidden) hasta que se desarrolle. -->
+  <div id="asistente-ia" hidden></div>
+</section>
+
+<!-- ===== EN QUÉ PODEMOS AYUDARTE ===== -->
+<section class="ayuda" id="ayuda" aria-labelledby="ayuda-titulo">
+  <h2 class="titulo-seccion" id="ayuda-titulo">¿En qué podemos ayudarte?</h2>
+
+  <div class="ayuda-bloques">
+
+    <!-- id="alta-joyeria": lo enlazan los pies de otras páginas -->
+    <a class="bloque" id="alta-joyeria" href="diseno-y-joyeria.html#compromiso-y-bodas">
+      <div class="bloque-foto">
+        <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Compromiso y bodas -->
+        <img src="imagenes/banner%20eventos.webp" alt="Anillos de compromiso en un estuche forrado de tela" width="1725" height="750" loading="lazy" decoding="async" data-placeholder="true">
+      </div>
+      <div class="bloque-texto">
+        <h3>Compromiso y bodas</h3>
+        <p>Alianzas y anillos de compromiso, con asesoramiento personalizado.</p>
+        <span class="bloque-cta">Descubrir más</span>
+      </div>
+    </a>
+
+    <!-- FUTURO ASISTENTE: este bloque ya no abre el formulario antiguo, es un enlace normal.
+         Para engancharlo al asistente nuevo basta con escuchar su data-accion en scripts.js:
+           document.querySelector('[data-accion="asistente-joyeria-personalizada"]')
+             .addEventListener('click', (e) => { e.preventDefault(); abrirAsistente(); });
+         El href se mantiene: es el destino si el asistente o el JavaScript fallan. -->
+    <a class="bloque" href="diseno-y-joyeria.html#diseno-a-medida" data-accion="asistente-joyeria-personalizada">
+      <div class="bloque-foto">
+        <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Joyería personalizada -->
+        <img src="imagenes/charms1.webp" alt="Tres colgantes dorados con forma de caracola, concha y estrella" width="1080" height="1080" loading="lazy" decoding="async" data-placeholder="true">
+      </div>
+      <div class="bloque-texto">
+        <h3>Joyería personalizada</h3>
+        <p>Encargos, grabados y transformación de piezas que ya tienes.</p>
+        <span class="bloque-cta">Cuéntanos tu idea</span>
+      </div>
+    </a>
+
+    <a class="bloque" href="diseno-y-joyeria.html#faq-taller">
+      <div class="bloque-foto">
+        <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Taller y reparaciones -->
+        <img src="imagenes/taller%20foto.jpg" alt="Detalle del trabajo sobre una pieza de joyería" width="2360" height="1326" loading="lazy" decoding="async" data-placeholder="true">
+      </div>
+      <div class="bloque-texto">
+        <h3>Taller y reparaciones</h3>
+        <p>Limpieza, pulido, pilas y correas en nuestro taller en tienda. Las reparaciones complejas de joyas y relojes, con talleres colaboradores.</p>
+        <span class="bloque-cta">Conocer nuestros servicios</span>
+      </div>
+    </a>
+
+  </div>
+
+  <img class="ayuda-banda" src="imagenes/tienda/asesoramiento-manos.webp" alt="Manos presentando una bandeja de pulseras sobre el mostrador de A&amp;E Martínez Joyeros" width="1400" height="933" loading="lazy" decoding="async">
+</section>
+
+<!-- ===== UNA JOYA PARA CADA OCASIÓN ===== -->
+<section class="joyeria" id="joyeria" aria-labelledby="joyeria-titulo">
+  <!-- Anclaje heredado: los pies de otras páginas enlazan #colecciones -->
+  <span id="colecciones"></span>
+
+  <h2 class="titulo-seccion" id="joyeria-titulo">Una joya para cada ocasión</h2>
+
+  <div class="ocasiones" id="ocasiones">
+    <article class="categoria es-activa">
+      <h3>
+        <button type="button" class="categoria-boton" id="boton-oro" aria-expanded="true" aria-controls="panel-oro">
+          Joyería de oro
+          <svg class="signo" aria-hidden="true"><use href="#i-mas"/></svg>
+        </button>
+      </h3>
+      <div class="categoria-panel" id="panel-oro" role="region" aria-labelledby="boton-oro">
+        <div class="categoria-recorte">
+          <div class="categoria-foto">
+            <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Joyería de oro -->
+            <img src="imagenes/foto%20regalo%203.webp" alt="Colgante dorado redondo con una piedra central" width="1350" height="975" loading="lazy" decoding="async" data-placeholder="true">
+          </div>
+          <p class="categoria-frase">Para celebrar algo que merece durar.</p>
+          <p class="categoria-descripcion">Desde unas alianzas hasta una cadena de oro para alguien especial. Te ayudamos a elegir una pieza que conserve su significado con el paso del tiempo.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="categoria">
+      <h3>
+        <button type="button" class="categoria-boton" id="boton-plata" aria-expanded="true" aria-controls="panel-plata">
+          Joyería de plata
+          <svg class="signo" aria-hidden="true"><use href="#i-mas"/></svg>
+        </button>
+      </h3>
+      <div class="categoria-panel" id="panel-plata" role="region" aria-labelledby="boton-plata">
+        <div class="categoria-recorte">
+          <div class="categoria-foto">
+            <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Joyería de plata -->
+            <img src="imagenes/foto%20regalo%205.webp" alt="Mujer con un brazalete plateado de textura irregular" width="900" height="1070" loading="lazy" decoding="async" data-placeholder="true">
+          </div>
+          <p class="categoria-frase">Para acompañarte en tu día a día.</p>
+          <p class="categoria-descripcion">Diseños versátiles que puedes combinar, regalar y llevar en cualquier ocasión.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="categoria" id="tendencias">
+      <!-- Anclajes heredados: los pies de otras páginas enlazan #tendencias y vercel.json redirige /tendencias a #lookbook-verano -->
+      <span id="lookbook-verano"></span>
+      <h3>
+        <button type="button" class="categoria-boton" id="boton-tendencia" aria-expanded="true" aria-controls="panel-tendencia">
+          Bisutería de tendencia
+          <svg class="signo" aria-hidden="true"><use href="#i-mas"/></svg>
+        </button>
+      </h3>
+      <div class="categoria-panel" id="panel-tendencia" role="region" aria-labelledby="boton-tendencia">
+        <div class="categoria-recorte">
+          <div class="categoria-foto">
+            <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Bisutería de tendencia -->
+            <img src="imagenes/pulseras%20portada.webp" alt="Mujer con pulseras de piedras de colores en ambas muñecas" width="3000" height="3000" loading="lazy" decoding="async" data-placeholder="true">
+          </div>
+          <p class="categoria-frase">Para renovar tu estilo con pequeños detalles.</p>
+          <p class="categoria-descripcion">Descubre nuevas formas de combinar tus accesorios y encontrar un regalo especial para diferentes presupuestos.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="categoria">
+      <h3>
+        <button type="button" class="categoria-boton" id="boton-reloj" aria-expanded="true" aria-controls="panel-reloj">
+          Relojería
+          <svg class="signo" aria-hidden="true"><use href="#i-mas"/></svg>
+        </button>
+      </h3>
+      <div class="categoria-panel" id="panel-reloj" role="region" aria-labelledby="boton-reloj">
+        <div class="categoria-recorte">
+          <div class="categoria-foto">
+            <!-- PLACEHOLDER: sustituir por foto real de tienda — categoria Relojería -->
+            <img src="imagenes/relojes%20portada.webp" alt="Reloj de acero con esfera oscura en la muñeca" width="967" height="1200" loading="lazy" decoding="async" data-placeholder="true">
+          </div>
+          <p class="categoria-frase">Para regalar tiempo y compartir momentos.</p>
+          <p class="categoria-descripcion">Te ayudamos a elegir un reloj que encaje con tu estilo y tus necesidades, con la tranquilidad de contar con asesoramiento en tienda.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== NUESTRA HISTORIA ===== -->
+<section class="historia" id="nosotros" aria-labelledby="historia-titulo">
+  <h2 class="titulo-seccion" id="historia-titulo">Nuestra historia</h2>
+
+  <div class="historia-relato" id="historia-relato">
+    <div class="historia-fijo">
+      <div class="historia-fotos">
+        <div class="historia-foto es-activa">
+          <img src="imagenes/historia/historia-01-antes.webp" alt="Fachada de A&amp;E Martínez Joyeros con la persiana antigua, antes de la reforma" width="1000" height="1250" loading="lazy" decoding="async">
+        </div>
+        <div class="historia-foto">
+          <img src="imagenes/historia/historia-02-ana-esther.webp" alt="Ana y Esther atendiendo tras el mostrador de A&amp;E Martínez Joyeros" width="1000" height="1250" loading="lazy" decoding="async">
+        </div>
+        <div class="historia-foto">
+          <img src="imagenes/historia/historia-03-hoy.webp" alt="La fachada renovada de A&amp;E Martínez Joyeros, con el rótulo pintado a mano" width="1000" height="1250" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="historia-progreso" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+
+    <ol class="etapas">
+      <li class="etapa">
+        <span class="etapa-hito" aria-hidden="true"></span>
+        <div class="etapa-texto">
+          <h3>1996. Nuestros comienzos</h3>
+          <p>La joyería abre en 1996, fundada por Manuel Martínez.</p>
+        </div>
+      </li>
+      <li class="etapa">
+        <span class="etapa-hito" aria-hidden="true"></span>
+        <div class="etapa-texto">
+          <h3>El relevo familiar</h3>
+          <p>Ana y Esther toman el relevo y continúan el negocio.</p>
+        </div>
+      </li>
+      <li class="etapa">
+        <span class="etapa-hito" aria-hidden="true"></span>
+        <div class="etapa-texto">
+          <h3>A&amp;E Martínez Joyeros hoy</h3>
+          <p>El mismo trato cercano, en una joyería abierta a nuevas generaciones.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== INSTAGRAM ===== -->
+<!-- POSICIÓN PENDIENTE DE DECISIÓN. Este bloque puede moverse íntegro, desde el comentario
+     "INSTAGRAM" hasta el cierre de su section, entre el hero y "¿En qué podemos ayudarte?".
+     Basta con mover el bloque: no hay que cambiar ningún estilo. -->
+<section class="instagram" id="instagram" aria-labelledby="instagram-titulo">
+  <div class="instagram-cabecera">
+    <h2 class="titulo-seccion" id="instagram-titulo">El día a día de nuestra joyería</h2>
+    <p>Consejos, novedades y momentos que compartimos contigo.</p>
+    <a class="instagram-perfil" href="https://www.instagram.com/aemartinezjoyeros/" target="_blank" rel="noopener noreferrer">
+      <img src="imagenes/instagram/icono-instagram.svg" alt="Instagram:" width="24" height="24" loading="lazy" decoding="async">
+      @aemartinezjoyeros
+    </a>
+  </div>
+
+  <!-- CÓMO CAMBIAR O AÑADIR PUBLICACIONES. No hay que tocar el CSS: la fila se reparte sola.
+       Para añadir una sexta, copia un bloque entero (de <a class="publicacion"> a su cierre),
+       pégalo donde quieras que aparezca y cambia en la copia:
+       1. Imagen (src): 600 x 750 px, vertical 4:5, WebP y menos de 80 KB, en imagenes/instagram/.
+          Ponle siempre un NOMBRE NUEVO: el navegador guarda las imágenes un año y, si repites el
+          nombre, seguiría mostrando la antigua. Deja width="600" height="750".
+       2. Enlace: en Instagram, "Copiar enlace". Pégalo en href y en data-ig-url.
+       3. Texto alternativo (alt): una frase que describa lo que se ve en la foto.
+       4. aria-label del enlace: cambia solo el tema, entre los dos puntos y el paréntesis.
+       5. Tipo (data-ig-tipo): "post" o "reel". No se ve en la página, queda como dato.
+       6. Orden: manda la posición en este HTML. data-ig-orden es solo la referencia. -->
+  <div class="instagram-galeria" tabindex="0" role="group" aria-label="Publicaciones de Instagram">
+    <a class="publicacion" href="https://www.instagram.com/p/DfUnJhaiswS/" target="_blank" rel="noopener noreferrer" aria-label="Ver esta publicación en Instagram: preparando la semana (se abre en una pestaña nueva)" data-ig-url="https://www.instagram.com/p/DfUnJhaiswS/" data-ig-tipo="post" data-ig-orden="1">
+      <img class="publicacion-foto" src="imagenes/instagram/ig-01-preparando-la-semana.webp" alt="Escaparate de A&amp;E Martínez Joyeros con las colecciones preparadas para la semana" width="600" height="750" loading="lazy" decoding="async">
+    </a>
+    <a class="publicacion" href="https://www.instagram.com/p/DfpdVUrKyk9/" target="_blank" rel="noopener noreferrer" aria-label="Ver esta publicación en Instagram: el regalo perfecto (se abre en una pestaña nueva)" data-ig-url="https://www.instagram.com/p/DfpdVUrKyk9/" data-ig-tipo="post" data-ig-orden="2">
+      <img class="publicacion-foto" src="imagenes/instagram/ig-02-el-regalo-perfecto.webp" alt="Bandeja con pulseras, pendientes y colgantes en A&amp;E Martínez Joyeros" width="600" height="750" loading="lazy" decoding="async">
+    </a>
+    <a class="publicacion" href="https://www.instagram.com/p/DeZMtiCKRwv/" target="_blank" rel="noopener noreferrer" aria-label="Ver esta publicación en Instagram: favoritos de la semana (se abre en una pestaña nueva)" data-ig-url="https://www.instagram.com/p/DeZMtiCKRwv/" data-ig-tipo="post" data-ig-orden="3">
+      <img class="publicacion-foto" src="imagenes/instagram/ig-03-favoritos-de-la-semana.webp" alt="Conjunto de collar, pulsera y pendientes con piedras de color" width="600" height="750" loading="lazy" decoding="async">
+    </a>
+    <a class="publicacion" href="https://www.instagram.com/p/DclSLvkCmON/" target="_blank" rel="noopener noreferrer" aria-label="Ver esta publicación en Instagram: made to travel (se abre en una pestaña nueva)" data-ig-url="https://www.instagram.com/p/DclSLvkCmON/" data-ig-tipo="post" data-ig-orden="4">
+      <img class="publicacion-foto" src="imagenes/instagram/ig-04-made-to-travel.webp" alt="Colgante dorado y pulseras de A&amp;E Martínez Joyeros" width="600" height="750" loading="lazy" decoding="async">
+    </a>
+    <a class="publicacion" href="https://www.instagram.com/p/DdhElyNivrq/" target="_blank" rel="noopener noreferrer" aria-label="Ver esta publicación en Instagram: pulsera de circonitas (se abre en una pestaña nueva)" data-ig-url="https://www.instagram.com/p/DdhElyNivrq/" data-ig-tipo="post" data-ig-orden="5">
+      <img class="publicacion-foto" src="imagenes/instagram/ig-05-pulsera-circonitas.webp" alt="Pulsera de circonitas en el mostrador de A&amp;E Martínez Joyeros" width="600" height="750" loading="lazy" decoding="async">
     </a>
   </div>
 </section>
 
-<!-- ===== SILOS ===== -->
-<div class="silos-grid">
-
-  <section id="tendencias" class="silo reveal">
-    <span class="silo-label">TENDENCIAS</span>
-    <img src="imagenes/tendencia.webp" alt="Tendencias de joyería en Alcalá de Henares — A&E Martínez Joyeros" loading="lazy">
-    <div class="silo-overlay" aria-hidden="true"></div>
-    <div class="silo-content">
-      <h2 class="silo-title">Tendencias</h2>
-      <a href="#lookbook-verano" class="silo-cta" aria-label="Ver colección de tendencias de joyería y bisutería">VER COLECCIÓN</a>
-    </div>
-  </section>
-
-  <section id="colecciones" class="silo reveal">
-    <span class="silo-label">COLECCIONES</span>
-    <img src="imagenes/colecciones.webp" alt="Colecciones de joyería Vidal &amp; Vidal en Alcalá de Henares — A&E Martínez Joyeros" loading="lazy">
-    <div class="silo-overlay" aria-hidden="true"></div>
-    <div class="silo-content">
-      <h2 class="silo-title">Colecciones</h2>
-      <a href="colecciones.html" class="silo-cta" aria-label="Ver catálogo completo de colecciones de joyería">VER COLECCIÓN</a>
-    </div>
-  </section>
-
-  <section id="alta-joyeria" class="silo reveal">
-    <span class="silo-label">DISEÑO Y JOYERÍA</span>
-    <img src="imagenes/alta%20joyeria.webp" alt="Diseño y joyería a medida en Alcalá de Henares — A&E Martínez Joyeros" loading="lazy">
-    <div class="silo-overlay" aria-hidden="true"></div>
-    <div class="silo-content">
-      <h2 class="silo-title">Diseño y Joyería</h2>
-      <a href="diseno-y-joyeria.html" class="silo-cta" aria-label="Reservar cita para diseño y joyería a medida">RESERVAR CITA</a>
-    </div>
-  </section>
-
-</div>
-
-<!-- ===== LOOKBOOK VERANO ===== -->
-<section class="lookbook-verano" id="lookbook-verano"
-  aria-labelledby="lookbook-titulo">
-  <div class="lookbook-inner">
-
-    <h2 id="lookbook-titulo" class="lookbook-titulo">
-      Tendencias de Temporada en Alcalá de Henares
-    </h2>
-
-    <div class="lookbook-slider-wrap">
-
-      <button class="lookbook-arrow lookbook-arrow--prev"
-              aria-label="Anterior">
-        <svg viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="1.5"
-             aria-hidden="true">
-          <circle cx="12" cy="12" r="11"/>
-          <polyline points="13.5,8 9.5,12 13.5,16"/>
-        </svg>
-      </button>
-
-      <div class="lookbook-slider" role="list"
-           aria-label="Lookbook de tendencias de temporada">
-
-        <a href="collares.html" class="lookbook-slide"
-           aria-label="Ver colección de collares">
-          <img src="imagenes/trase vidal collar cascada.webp"
-               alt="Colgante cascada geométrico Vidal &amp; Vidal"
-               loading="lazy">
-        </a>
-
-        <a href="collares.html" class="lookbook-slide"
-           aria-label="Ver colección de collares">
-          <img src="imagenes/traser vidal luna imbertida.webp"
-               alt="Collar doble luna invertida Vidal &amp; Vidal"
-               loading="lazy">
-        </a>
-
-        <a href="collares.html" class="lookbook-slide"
-           aria-label="Ver colección de collares">
-          <img src="imagenes/tras lux collar lacado negro.webp"
-               alt="Gargantilla lacado negro Luxenter"
-               loading="lazy">
-        </a>
-
-        <a href="pulseras.html" class="lookbook-slide"
-           aria-label="Ver colección de pulseras">
-          <img src="imagenes/tras lux ojo.webp"
-               alt="Pulsera ojo de tigre Luxenter"
-               loading="lazy">
-        </a>
-
-        <a href="pulseras.html" class="lookbook-slide"
-           aria-label="Ver colección de pulseras">
-          <img src="imagenes/traseralux rojo.webp"
-               alt="Pulsera jade rojo Luxenter"
-               loading="lazy">
-        </a>
-
-        <a href="pulseras.html" class="lookbook-slide"
-           aria-label="Ver colección de pulseras">
-          <img src="imagenes/traser puls lux Simder.webp"
-               alt="Pulsera Simder azul Luxenter"
-               loading="lazy">
-        </a>
-
-        <a href="pulseras.html" class="lookbook-slide"
-           aria-label="Ver colección de pulseras">
-          <img src="imagenes/traser vidal Reflexes.webp"
-               alt="Pulsera Reflexes Silver Vidal &amp; Vidal"
-               loading="lazy">
-        </a>
-
-        <a href="pendientes.html" class="lookbook-slide"
-           aria-label="Ver colección de pendientes">
-          <img src="imagenes/traser aros entrelazados.webp"
-               alt="Collar aros entrelazados Vidal &amp; Vidal"
-               loading="lazy">
-        </a>
-
-        <a href="pendientes.html" class="lookbook-slide"
-           aria-label="Ver colección de pendientes">
-          <img src="imagenes/traser vidal pend Reflexes.webp"
-               alt="Pendientes Reflexes Silver Vidal &amp; Vidal"
-               loading="lazy">
-        </a>
-
-        <a href="anillos.html" class="lookbook-slide"
-           aria-label="Ver colección de anillos">
-          <img src="imagenes/trase anillo ancho drop.webp"
-               alt="Anillo Ancho Drop Vidal &amp; Vidal"
-               loading="lazy">
-        </a>
-
-      </div>
-
-      <button class="lookbook-arrow lookbook-arrow--next"
-              aria-label="Siguiente">
-        <svg viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="1.5"
-             aria-hidden="true">
-          <circle cx="12" cy="12" r="11"/>
-          <polyline points="10.5,8 14.5,12 10.5,16"/>
-        </svg>
-      </button>
-
-    </div><!-- fin slider-wrap -->
-
-    <p class="lookbook-swipe-hint" aria-hidden="true">
-      desliza
-    </p>
-
-    <!-- Bloque editorial SEO -->
-    <div class="lookbook-editorial">
-      <h3 class="lookbook-editorial-titulo">
-        Tendencias y Colecciones en Alcalá de Henares
-      </h3>
-      <p class="lookbook-editorial-texto">
-        En <strong>A&E Martínez Joyeros</strong> sabemos que
-        tu estilo es tu mejor carta de presentación. Desde
-        nuestra boutique en el corazón de
-        <strong>Alcalá de Henares</strong>, seleccionamos
-        cuidadosamente las tendencias de cada temporada,
-        protagonizadas por las colecciones oficiales de
-        firmas como <strong>Luxenter</strong> y
-        <strong>Vidal&nbsp;&amp;&nbsp;Vidal</strong>.
-      </p>
-      <button class="editorial-toggle"
-              aria-expanded="false"
-              aria-controls="editorial-segundo-parrafo">
-        <span class="editorial-toggle-label">+ Ver más</span>
-      </button>
-      <p class="lookbook-editorial-texto
-                lookbook-editorial-texto--second"
-         id="editorial-segundo-parrafo">
-        Nuestra apuesta es clara: diseños de precisión,
-        ligeros y totalmente respetuosos con tu piel.
-        Descubre collares de doble altura, pulseras de
-        eslabones perfectas para combinar entre sí y aros
-        de gran volumen. Piezas con acabados impecables en
-        <strong>tonos dorados y plateados
-        inalterables</strong>, pensadas para elevar tu look
-        y acompañarte con comodidad en tu día a día.
-      </p>
-    </div>
-
-  </div><!-- fin lookbook-inner -->
-</section>
-
-<!-- ===== NUESTRA HISTORIA ===== -->
-<section class="historia-section" id="nosotros">
-  <div class="historia-container">
-    <h2 class="historia-titulo">Nuestra Historia</h2>
-    <p class="historia-intro">
-      Más de treinta años en el corazón de Alcalá de Henares. Una joyería familiar donde cada pieza tiene una historia y cada cliente, un nombre.
-    </p>
-    <div class="historia-completa" id="textoHistoria">
-      <p><strong>Más de 30 años</strong> en el corazón de <strong>Alcalá de Henares</strong> transformando la pasión por la alta joyería y la relojería en un arte al alcance de todos.</p>
-      <p>La historia de <strong>A&E Martínez Joyeros</strong> comienza con <strong>Manuel Martínez</strong>, joyero de profesión dedicado toda su vida a su gran pasión: la creación y admiración por las piezas únicas. Su oficio, marcado por el detalle y el amor por la orfebrería, sentó las bases de una tradición familiar que hoy continúan sus hijas, <strong>Ana y Esther Martínez</strong>.</p>
-      <p>Con una visión renovada y el mismo espíritu artesanal de su padre, Ana y Esther mantienen vivo su legado en nuestra <strong>tienda de la Calle Marqués de Alonso Martínez</strong>. Combinamos el diseño contemporáneo en <strong>piezas de alta orfebrería</strong> con una atención personalizada que nos define como referentes para quienes buscan <strong>anillos de boda y alianzas de compromiso en Alcalá</strong>.</p>
-      <p>Nuestra vitrina ofrece un equilibrio perfecto entre la tradición y las últimas tendencias. Trabajamos con orfebres españoles de prestigio y somos distribuidores oficiales de firmas líderes en <strong>bisutería de diseño y relojería moderna</strong> como <strong>Vidal &amp; Vidal, Viceroy, Mark Maddox, Fidda y Sobrani</strong>.</p>
-      <a href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener" class="btn-visit">
-        Visítanos en el Centro de Alcalá (Junto a Vía Complutense)
-      </a>
-    </div>
-    <button id="btnHistoria"
-            class="btn-leer-mas"
-            aria-expanded="false"
-            aria-controls="textoHistoria">
-      Conoce nuestra historia ↓
-    </button>
-  </div>
-</section>
-
 <!-- ===== OPINIONES ===== -->
-<section id="opiniones" class="opiniones reveal">
-  <h2>Opiniones sobre A&E Martínez Joyeros en Alcalá</h2>
-  <p class="sub">Lo que dicen nuestros clientes en Google.
-    <a href="https://share.google/sbeHRptwFxPi9qsBP" target="_blank" rel="noopener">Ver todas en Google Maps</a>
-  </p>
-
-  <div class="opiniones-marquee">
-    <div class="opiniones-track">
-
-      <article class="opinion">
-        <div class="stars">★★★★★</div>
-        <p>"Trato impecable y joyas preciosas. Me ajustaron la talla en el día."</p>
-        <div class="autor">— Laura G.</div>
-      </article>
-
-      <article class="opinion">
-        <div class="stars">★★★★★</div>
-        <p>"Compré un colgante precioso. Calidad y precio excelentes. ¡Repetiré!"</p>
-        <div class="autor">— Marta M.</div>
-      </article>
-
-      <article class="opinion">
-        <div class="stars">★★★★★</div>
-        <p>"Profesionales y muy cercanos. Me ayudaron a elegir un regalo perfecto."</p>
-        <div class="autor">— María A.</div>
-      </article>
-
-      <article class="opinion">
-        <div class="stars">★★★★★</div>
-        <p>"Tienen joyas preciosas y un trato de confianza. Muy recomendables."</p>
-        <div class="autor">— Alberto M.</div>
-      </article>
-
-      <article class="opinion">
-        <div class="stars">★★★★★</div>
-        <p>"Llevé a reparar un collar familiar y el resultado del taller fue espectacular. Profesionales de los de antes."</p>
-        <div class="autor">— Elena S.</div>
-      </article>
-
-      <article class="opinion">
-        <div class="stars">★★★★★</div>
-        <p>"El mejor sitio para comprar un regalo de última hora. Tienen mucha variedad de bisutería moderna y relojes."</p>
-        <div class="autor">— Javier P.</div>
-      </article>
-
-      <!-- Duplicado para scroll infinito sin salto -->
-      <article class="opinion">
-        <div class="stars">★★★★★</div>
-        <p>"Trato impecable y joyas preciosas. Me ajustaron la talla en el día."</p>
-        <div class="autor">— Laura G.</div>
-      </article>
-
-      <article class="opinion">
-        <div class="stars">★★★★★</div>
-        <p>"Compré un colgante precioso. Calidad y precio excelentes. ¡Repetiré!"</p>
-        <div class="autor">— David R.</div>
-      </article>
-
-      <article class="opinion">
-        <div class="stars">★★★★★</div>
-        <p>"Profesionales y muy cercanos. Me ayudaron a elegir un regalo perfecto."</p>
-        <div class="autor">— María A.</div>
-      </article>
-
-      <article class="opinion">
-        <div class="stars">★★★★★</div>
-        <p>"Tienen joyas preciosas y un trato de confianza. Muy recomendables."</p>
-        <div class="autor">— Alberto M.</div>
-      </article>
-
-      <article class="opinion">
-        <div class="stars">★★★★★</div>
-        <p>"Llevé a reparar un collar familiar y el resultado del taller fue espectacular. Profesionales de los de antes."</p>
-        <div class="autor">— Elena S.</div>
-      </article>
-
-      <article class="opinion">
-        <div class="stars">★★★★★</div>
-        <p>"El mejor sitio para comprar un regalo de última hora. Tienen mucha variedad de bisutería moderna y relojes."</p>
-        <div class="autor">— Javier P.</div>
-      </article>
-
+<!-- Reseñas reales de Google, copiadas literalmente. No corregir ortografía ni signos. -->
+<section class="opiniones" id="opiniones" aria-labelledby="opiniones-titulo">
+  <div class="opiniones-lado">
+    <div class="valoracion">
+      <h2 class="opiniones-titulo" id="opiniones-titulo">Lo que dicen nuestros clientes</h2>
+      <p>
+        <span class="valoracion-cifra">5,0</span>
+        <span class="estrellas" aria-hidden="true"><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg></span>
+        <span class="valoracion-texto">de 5 en Google · Más de 100 reseñas de clientes</span>
+      </p>
+    </div>
+    <div class="opiniones-enlaces">
+      <a class="enlace-resenas" href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer">
+        <img class="google-logo" src="imagenes/google-g.svg" alt="" width="22" height="22" loading="lazy" decoding="async">
+        Ver reseñas en Google
+      </a>
+      <a class="enlace-discreto" href="https://search.google.com/local/writereview?placeid=ChIJO0UhOkBJQg0RXNhDQ0A3apM" target="_blank" rel="noopener noreferrer">Deja tu reseña en Google</a>
     </div>
   </div>
 
-  <div class="opiniones-cta">
-    <a class="btn-review"
-       href="https://search.google.com/local/writereview?placeid=ChIJO0UhOkBJQg0RXNhDQ0A3apM"
-       target="_blank" rel="noopener">Deja tu reseña en Google</a>
+  <div class="resenas" id="resenas">
+    <div class="testimonios" tabindex="0" role="group" aria-label="Reseñas de clientes en Google">
+      <figure class="testimonio testimonio--principal testimonio--media">
+        <blockquote>La mejor joyería de Alcalá de Henares!! Hemos comprado las alianzas de boda y da gusto lo majas que son y lo cómoda que te sientes en sus manos. Gracias por todo!!</blockquote>
+        <figcaption>Rocío Pérez</figcaption>
+      </figure>
+
+      <figure class="testimonio testimonio--segundo">
+        <blockquote>Solemos venir a esta joyería desde hace bastante tiempo porque tanto la atención como las joyas que tienen son maravillosas. Hace poco me han arreglado un anillo que le faltaba una circonita y lo han dejado perfecto y super limpito! Siempre te atienden con una sonrisa y son super amables.</blockquote>
+        <figcaption>Alexandra</figcaption>
+      </figure>
+
+      <figure class="testimonio">
+        <blockquote>Da gusto comprar en comercios locales con esta atención. Las dos chicas que llevan la tienda son súper amables, detallistas y profesionales. Me asesoraron super bien y salí encantado con la compra. Destacaría el trato humano y la relación calidad-precio.</blockquote>
+        <figcaption>Edu Albert Andrés</figcaption>
+      </figure>
+
+      <figure class="testimonio testimonio--media">
+        <blockquote>Compramos una cruz y una cadena de oro muy bonita. Muy buena relación calidad precio. Esther nos atendió muy bien y nos ayudó a decidirnos. Sin duda volveremos</blockquote>
+        <figcaption>Bea J</figcaption>
+      </figure>
+
+      <figure class="testimonio testimonio--breve">
+        <blockquote>recomendable 100% establecimiento de toda la vida, Ana y Esther son encantadoras y te asesoran en todo.</blockquote>
+        <figcaption>Marta Cecilia Martínez</figcaption>
+      </figure>
+    </div>
+
+    <div class="carrusel-controles">
+      <button type="button" class="carrusel-flecha carrusel-flecha--anterior" aria-label="Reseña anterior">
+        <svg width="16" height="16" aria-hidden="true"><use href="#i-flecha-abajo"/></svg>
+      </button>
+      <div class="carrusel-posicion" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <button type="button" class="carrusel-flecha" aria-label="Reseña siguiente">
+        <svg width="16" height="16" aria-hidden="true"><use href="#i-flecha-abajo"/></svg>
+      </button>
+    </div>
   </div>
+
+  <!-- PLACEHOLDER: hueco para las fotos reales de piezas de clientes (pendientes de recibir y con su permiso).
+       Oculto hasta tener las imágenes; al añadirlas, quitar el atributo hidden. -->
+  <div class="opiniones-fotos" data-placeholder="true" hidden></div>
 </section>
 
 <!-- ===== FAQ ===== -->
@@ -910,162 +1882,175 @@
   aria-labelledby="faq-title">
   <h2 id="faq-title">Preguntas frecuentes</h2>
 
-  <details>
-    <summary>¿Dónde se encuentra A&E Martínez Joyeros
-    en Alcalá de Henares?</summary>
-    <p>Estamos ubicados en la <strong>Calle Marqués
-    de Alonso Martínez, 5</strong>, en pleno centro
-    comercial y casco histórico de Alcalá de Henares,
-    muy cerca de la Vía Complutense y la Plaza de
-    Cervantes.</p>
-  </details>
+  <div class="faq-lista">
+    <details>
+      <summary><span>¿Dónde se encuentra A&E Martínez Joyeros
+      en Alcalá de Henares?</span>
+        <svg class="faq-icono" aria-hidden="true"><use href="#i-mas"/></svg></summary>
+      <p>Estamos ubicados en la <strong>Calle Marqués
+      de Alonso Martínez, 5</strong>, en pleno centro
+      comercial y casco histórico de Alcalá de Henares,
+      muy cerca de la Vía Complutense y la Plaza de
+      Cervantes.</p>
+    </details>
 
-  <details>
-    <summary>¿Qué marcas de joyería y relojería
-    ofrecéis?</summary>
-    <p>Somos distribuidores oficiales en Alcalá de
-    firmas de tendencia como <strong>Luxenter, Vidal &amp;
-    Vidal, Viceroy y Mark Maddox</strong>. También
-    contamos con colecciones exclusivas de Fidda
-    y Sobrani.</p>
-  </details>
+    <details>
+      <summary><span>¿Qué marcas de joyería y relojería
+      ofrecéis?</span>
+        <svg class="faq-icono" aria-hidden="true"><use href="#i-mas"/></svg></summary>
+      <p>Somos distribuidores oficiales en Alcalá de
+      firmas de tendencia como <strong>Luxenter, Vidal &amp;
+      Vidal, Viceroy y Mark Maddox</strong>. También
+      contamos con colecciones exclusivas de Fidda
+      y Sobrani.</p>
+    </details>
 
-  <details>
-    <summary>¿Contáis con taller de reparaciones
-    y ajustes?</summary>
-    <p>Sí, en nuestro <strong>taller en
-    tienda</strong> realizamos limpiezas, pulidos,
-    ajustes de eslabones y cambio de pilas, con la
-    experiencia de nuestros 30 años en Alcalá de
-    Henares. Los encargos y reparaciones que requieren
-    fundición, y las reparaciones internas de relojes,
-    los gestionamos como compostura a través de
-    talleres colaboradores de confianza.</p>
-  </details>
+    <details>
+      <summary><span>¿Contáis con taller de reparaciones
+      y ajustes?</span>
+        <svg class="faq-icono" aria-hidden="true"><use href="#i-mas"/></svg></summary>
+      <p>Sí, en nuestro <strong>taller en
+      tienda</strong> realizamos limpiezas, pulidos,
+      ajustes de eslabones y cambio de pilas, con la
+      experiencia de nuestros 30 años en Alcalá de
+      Henares. Los encargos y reparaciones que requieren
+      fundición, y las reparaciones internas de relojes,
+      los gestionamos como compostura a través de
+      talleres colaboradores de confianza.</p>
+    </details>
 
-  <details>
-    <summary>¿Diseñáis alianzas de boda o piezas
-    personalizadas?</summary>
-    <p>En A&E Martínez Joyeros somos expertos en
-    <strong>anillos de compromiso y alianzas de
-    boda</strong>. Ofrecemos asesoramiento para
-    crear piezas a medida y diseños personalizados
-    que se adapten a tu estilo y presupuesto.</p>
-  </details>
+    <details>
+      <summary><span>¿Diseñáis alianzas de boda o piezas
+      personalizadas?</span>
+        <svg class="faq-icono" aria-hidden="true"><use href="#i-mas"/></svg></summary>
+      <p>En A&E Martínez Joyeros somos expertos en
+      <strong>anillos de compromiso y alianzas de
+      boda</strong>. Ofrecemos asesoramiento para
+      crear piezas a medida y diseños personalizados
+      que se adapten a tu estilo y presupuesto.</p>
+    </details>
 
-  <details>
-    <summary>¿Qué métodos de pago aceptáis?</summary>
-    <p>Para tu comodidad, aceptamos efectivo y todas
-    las tarjetas de crédito/débito, ofreciendo
-    atención personalizada para todas tus compras
-    en tienda.</p>
-  </details>
+    <details>
+      <summary><span>¿Qué métodos de pago aceptáis?</span>
+        <svg class="faq-icono" aria-hidden="true"><use href="#i-mas"/></svg></summary>
+      <p>Para tu comodidad, aceptamos efectivo y todas
+      las tarjetas de crédito/débito, ofreciendo
+      atención personalizada para todas tus compras
+      en tienda.</p>
+    </details>
+  </div>
 </section>
 
-<!-- ===== CONTACTO ===== -->
-<section id="contacto" class="contacto reveal" aria-labelledby="contacto-title">
-  <div class="contacto-wrap">
-    <div class="contacto-texto">
-      <h2 id="contacto-title">Contacto</h2>
-      <p class="lead">Ven a conocernos en el corazón de Alcalá de Henares. Te asesoraremos para encontrar la pieza perfecta.</p>
-      <ul class="contacto-datos">
-        <li><strong>A&E Martínez Joyeros</strong></li>
-        <li>Calle Marqués de Alonso Martínez, 5 · 28805 Alcalá de Henares (Madrid)</li>
-        <li><a href="tel:+34918825447">+34 918 82 54 47</a></li>
-        <li><a href="mailto:martinezeurodiamant@gmail.com">martinezeurodiamant@gmail.com</a></li>
-      </ul>
+<!-- ===== CONTACTO Y UBICACIÓN ===== -->
+<section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
+  <div class="contacto-ficha">
+    <div class="contacto-foto">
+      <img src="imagenes/tienda/visitanos-tienda.webp" alt="Interior de A&amp;E Martínez Joyeros: las tres vitrinas del fondo bajo las lámparas de la tienda" width="1448" height="814" loading="lazy" decoding="async">
+    </div>
+
+    <div class="contacto-datos">
+      <h2 id="contacto-titulo">Visítanos</h2>
+      <address>
+        Calle Marqués de Alonso <span class="sin-corte">Martínez, 5</span><br>
+        28805 Alcalá de Henares (Madrid)
+      </address>
+
       <div class="horario">
         <h3>Horario</h3>
-        <p>L-V 10:00-14:00 y 17:00-20:00 · Sáb 10:00-14:00 · Domingo cerrado</p>
+        <dl>
+          <dt>Lunes a viernes</dt>
+          <dd>10:00-14:00 y <span class="sin-corte">17:00-20:00</span></dd>
+          <dt>Sábado</dt>
+          <dd>10:00-14:00</dd>
+          <dt>Domingo</dt>
+          <dd>Cerrado</dd>
+        </dl>
       </div>
-      <div class="cta-maps">
-        <a class="btn-visit"
-           href="https://share.google/E8g7L2JX94vg79BGQ"
-           target="_blank" rel="noopener">
-          ¿Cómo llegar? Abrir en Google Maps
-        </a>
-        <a class="btn-contacto-modal"
-           href="#"
-           data-modal-trigger="true"
-           data-asunto="Contacto general"
-           rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none"
-               stroke="currentColor" stroke-width="1.5"
-               aria-hidden="true">
-            <path stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M3 8l7.89 5.26a2 2 0 002.22
-                  0L21 8M5 19h14a2 2 0 002-2V7a2
-                  2 0 00-2-2H5a2 2 0 00-2 2v10a2
-                  2 0 002 2z"/>
-          </svg>
-          ENVIAR MENSAJE
-        </a>
+
+      <div class="contacto-acciones">
+        <a class="boton boton--principal" href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+        <a class="boton" href="tel:+34918825447">Llamar al <span class="sin-corte">918 82 54 47</span></a>
+      </div>
+
+      <div class="contacto-secundario">
+        <a class="enlace-discreto" href="#" data-modal-trigger="true" data-asunto="Contacto general">Escríbenos un mensaje</a>
+        <a class="enlace-discreto" href="mailto:martinezeurodiamant@gmail.com">martinezeurodiamant<wbr>@gmail.com</a>
       </div>
     </div>
-    <div class="contacto-mapa" aria-hidden="true">
-      <iframe
-        title="Mapa de ubicación — A&E Martínez Joyeros en Alcalá de Henares"
-        src="https://www.google.com/maps?q=Calle%20Marqu%C3%A9s%20de%20Alonso%20Mart%C3%ADnez%205%2C%2028805%20Alcal%C3%A1%20de%20Henares&z=16&output=embed"
-        width="100%"
-        height="400"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade">
-      </iframe>
-    </div>
+  </div>
+
+  <!-- AVISO COOKIES: este mapa incrustado carga cookies de Google sin consentimiento previo.
+       Pendiente de decidir: cargarlo tras aceptar o sustituirlo por una imagen con enlace. -->
+  <div class="contacto-mapa">
+    <iframe
+      title="Mapa de ubicación de A&amp;E Martínez Joyeros en Alcalá de Henares"
+      src="https://www.google.com/maps?q=Calle%20Marqu%C3%A9s%20de%20Alonso%20Mart%C3%ADnez%205%2C%2028805%20Alcal%C3%A1%20de%20Henares&z=16&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
 </section>
 
 </main>
 
 <!-- ===== FOOTER ===== -->
-<footer class="site-footer">
-  <div class="footer-grid">
-    <div class="footer-col">
-      <h3>Legal</h3>
-      <ul>
-        <li><a href="aviso-legal.html">Aviso legal</a></li>
-        <li><a href="privacidad.html">Privacidad</a></li>
-        <li><a href="cookies.html">Cookies</a></li>
-      </ul>
+<footer class="pie">
+  <div class="pie-cabeza">
+    <div>
+      <img class="pie-logo" src="imagenes/branding/logo-ae-martinez-joyeros-blanco.svg" alt="A&amp;E Martínez Joyeros" width="1021" height="212" loading="lazy" decoding="async">
+      <p class="pie-frase">Desde 1996, formando parte de tus momentos más especiales.</p>
+      <div class="pie-redes">
+        <a href="https://www.instagram.com/aemartinezjoyeros/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-instagram"/></svg><span>Instagram</span></a>
+        <a href="https://www.tiktok.com/@aemartinezjoyeros" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-tiktok"/></svg><span>TikTok</span></a>
+        <a href="https://share.google/E8g7L2JX94vg79BGQ" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-lugar"/></svg><span>Google Maps</span></a>
+      </div>
     </div>
-    <div class="footer-col">
-      <h3>Secciones</h3>
-      <ul>
-        <li><a href="#tendencias">Tendencias</a></li>
-        <li><a href="#colecciones">Colecciones</a></li>
-        <li><a href="#alta-joyeria">Alta Joyería</a></li>
-        <li><a href="#nosotros">Nosotros</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h3>Redes</h3>
-      <ul>
-        <li><a href="https://www.instagram.com/aemartinezjoyeros/" target="_blank" rel="noopener noreferrer">@aemartinezjoyeros</a></li>
-        <li><a href="https://www.tiktok.com/@aemartinezjoyeros" target="_blank" rel="noopener noreferrer">TikTok · @aemartinezjoyeros</a></li>
-        <li><a href="https://share.google/E8g7L2JX94vg79BGQ"
-           target="_blank"
-           rel="noopener noreferrer">Google Maps</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h3>Contacto</h3>
-      <ul>
-        <li><a href="tel:+34918825447">+34 918 82 54 47</a></li>
-        <li><a href="mailto:martinezeurodiamant@gmail.com">martinezeurodiamant@gmail.com</a></li>
-        <li>Calle Marqués de Alonso Martínez, 5 · 28805 Alcalá de Henares</li>
-        <li>L-V 10:00-14:00 y 17:00-20:00 · Sáb 10:00-14:00 · Domingo cerrado</li>
-      </ul>
+
+    <div class="pie-grupos">
+        <details class="pie-grupo" open>
+          <summary><h3>Explora</h3><svg aria-hidden="true"><use href="#i-mas"/></svg></summary>
+          <ul>
+            <li><a href="#joyeria"><span>Joyería y bisutería</span></a></li>
+            <li><a href="colecciones.html"><span>Colecciones</span></a></li>
+            <li><a href="anillos.html"><span>Anillos</span></a></li>
+            <li><a href="pendientes.html"><span>Pendientes</span></a></li>
+            <li><a href="collares.html"><span>Collares</span></a></li>
+            <li><a href="pulseras.html"><span>Pulseras</span></a></li>
+            <li><a href="relojes.html"><span>Relojería</span></a></li>
+            <li><a href="ideas-de-regalo.html"><span>Ideas de regalo</span></a></li>
+            <li><a href="diseno-y-joyeria.html"><span>Bodas y diseño a medida</span></a></li>
+            <li><a href="#nosotros"><span>Nuestra historia</span></a></li>
+          </ul>
+        </details>
+
+        <div class="pie-grupo pie-contacto">
+          <h3>Contacto</h3>
+          <a href="tel:+34918825447"><span>918 82 54 47</span></a><br>
+          <a href="mailto:martinezeurodiamant@gmail.com"><span>martinezeurodiamant<wbr>@gmail.com</span></a>
+          <address>Calle Marqués de Alonso <span class="sin-corte">Martínez, 5</span><br>28805 Alcalá de Henares (Madrid)</address>
+          <p>Lunes a viernes 10:00-14:00 y <span class="sin-corte">17:00-20:00</span><br>Sábado 10:00-14:00<br>Domingo cerrado</p>
+        </div>
+
+        <details class="pie-grupo" open>
+          <summary><h3>Información legal</h3><svg aria-hidden="true"><use href="#i-mas"/></svg></summary>
+          <ul>
+            <li><a href="aviso-legal.html"><span>Aviso legal</span></a></li>
+            <li><a href="privacidad.html"><span>Privacidad</span></a></li>
+            <li><a href="cookies.html"><span>Cookies</span></a></li>
+          </ul>
+        </details>
     </div>
   </div>
-  <div class="footer-bottom">
-    <span id="year"></span> · A&E Martínez Joyeros · Alcalá de Henares
+
+  <div class="pie-cierre">
+    <p><span id="year"></span> · A&amp;E Martínez Joyeros · <span class="sin-corte">Alcalá de Henares</span></p>
+    <a href="#inicio"><span>Volver arriba</span><svg aria-hidden="true"><use href="#i-flecha-abajo"/></svg></a>
   </div>
+
+  <p class="pie-firma" aria-hidden="true">A&amp;E Martínez</p>
 </footer>
 
 <nav class="mobile-cta-bar" aria-label="Contacto rápido">
   <a href="tel:+34918825447" class="mobile-cta-bar__item" data-evento="llamar">Llamar</a>
-  <a href="https://wa.me/34678417026" class="mobile-cta-bar__item" data-evento="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
   <a href="https://share.google/E8g7L2JX94vg79BGQ" class="mobile-cta-bar__item" data-evento="como-llegar" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
 </nav>
 
@@ -1099,7 +2084,7 @@
   </button>
 </div>
 
-<script src="scripts.js" defer></script>
+<script src="scripts.js?v=sprint03" defer></script>
 
 <div class="contact-modal-overlay" id="contact-modal"
      role="dialog" aria-modal="true"
