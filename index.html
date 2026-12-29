@@ -432,8 +432,8 @@
     }
 
     /* Banda de asesoramiento, bajo los tres servicios y con los márgenes del
-       titular. Entera en móvil; más apaisada según crece, con la bandeja
-       siempre dentro del encuadre */
+       titular. Entera en móvil y más apaisada en tableta, con la bandeja siempre
+       dentro del encuadre; en escritorio, un detalle centrado de 540px */
     .ayuda-banda {
       width: calc(100% - 40px);
       height: auto;
@@ -447,11 +447,11 @@
         aspect-ratio: 2 / 1;
       }
     }
-    @media (min-width: 900px) {
+    @media (min-width: 769px) {
       .ayuda-banda {
-        width: calc(100% - 2 * var(--margen));
-        margin: 40px var(--margen) 0;
-        aspect-ratio: 5 / 2;
+        max-width: 540px;
+        margin: 64px auto 0;
+        aspect-ratio: 3 / 2;
       }
     }
 
