@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ae-martinez-asistente",
+  "main": "src/worker.js",
+  // Fecha del día en que se creó el proyecto, como indica la documentación:
+  // https://developers.cloudflare.com/workers/configuration/compatibility-dates/
+  "compatibility_date": "2026-12-30",
+  // Disponible como env.AI. No tiene simulación local: cada llamada se ejecuta
+  // en Cloudflare y consume cuota, también con `wrangler dev`.
+  "ai": {
+    "binding": "AI"
+  }
+}
