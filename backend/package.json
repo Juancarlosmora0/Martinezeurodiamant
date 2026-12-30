@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "wrangler dev --local",
+    "dev:ia": "wrangler dev",
     "types": "wrangler types"
   },
   "devDependencies": {
