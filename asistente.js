@@ -48,10 +48,10 @@
   var TELEFONO_MARCAR = '+34918825447';
 
   var SUGERENCIAS = [
-    '¿Qué horario tenéis?',
+    'Horarios',
     'Busco un regalo',
-    '¿Hacéis alianzas a medida?',
-    '¿Cambiáis la pila de un reloj?'
+    'Alianzas a medida',
+    'Cambiar pila'
   ];
 
   // --- Estado de la conversación ------------------------------------------
