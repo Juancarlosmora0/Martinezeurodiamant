@@ -128,7 +128,7 @@ export default {
           resuelta: false,
           capa: 0,
           ...(depurar ? { diagnostico: { ...diag, ms_total: Date.now() - t0 } } : {})
-        });
+        }, 200, cors);
       }
 
       // --- CAPA 4 ---------------------------------------------------------
@@ -188,6 +188,6 @@ export default {
       resuelta: salida.resuelta,
       capa: salida.capa,
       ...(depurar ? { diagnostico: { ...diag, ms_total: Date.now() - t0 } } : {})
-    });
+    }, 200, cors);
   }
 };

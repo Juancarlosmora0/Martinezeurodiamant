@@ -9,6 +9,7 @@ import { categorizar, categorizarConversacion } from '../src/categorias.js';
 import { quitarMetadatos, quitarPresentacion, construirEntrada } from '../src/modelo.js';
 import { permitirPeticion, permitirLlamadaAlModelo, reiniciarLimites, TOPES } from '../src/limites.js';
 import { cabecerasCors, origenPermitido } from '../src/cors.js';
+import worker from '../src/worker.js';
 
 let ok = 0, mal = 0;
 const comprobar = (nombre, condicion, detalle = '') => {
@@ -919,6 +920,59 @@ titulo('SPRINT 04 · Techo diario de llamadas al modelo');
   // Día UTC siguiente: contador a cero, que es cuando Cloudflare repone cuota.
   const manana = Date.parse('2027-02-18T00:30:00Z');
   comprobar('al cambiar el día UTC se reinicia', permitirLlamadaAlModelo(manana).ok);
+}
+
+titulo('SPRINT 04 · El worker entero responde con CORS en TODAS las rutas');
+{
+  // Las pruebas de arriba comprueban cors.js por separado, y eso dejó pasar
+  // el fallo de verdad: dos respuestas del worker no pasaban las cabeceras.
+  // GET /salud funcionaba y POST /chat no, que es justo lo que usa el widget.
+  // Esto llama al worker de verdad, como lo llamaría un navegador.
+  const ORIGEN = 'https://martinezeurodiamant-x4ht-abc123-juanitos-projects.vercel.app';
+  const pedir = (metodo, ruta, cuerpo) => new Request('https://w.dev' + ruta, {
+    method: metodo,
+    headers: { Origin: ORIGEN, ...(cuerpo ? { 'Content-Type': 'application/json' } : {}) },
+    ...(cuerpo ? { body: JSON.stringify(cuerpo) } : {})
+  });
+  const cabecera = (r) => r.headers.get('Access-Control-Allow-Origin');
+
+  const preflight = await worker.fetch(pedir('OPTIONS', '/chat'), {});
+  comprobar('el preflight OPTIONS devuelve el origen',
+    cabecera(preflight) === ORIGEN, String(cabecera(preflight)));
+  comprobar('el preflight permite POST',
+    (preflight.headers.get('Access-Control-Allow-Methods') || '').includes('POST'));
+  comprobar('el preflight permite Content-Type',
+    (preflight.headers.get('Access-Control-Allow-Headers') || '').toLowerCase().includes('content-type'));
+
+  const salud = await worker.fetch(pedir('GET', '/salud'), {});
+  comprobar('GET /salud devuelve el origen', cabecera(salud) === ORIGEN);
+
+  const bienvenida = await worker.fetch(pedir('GET', '/bienvenida'), {});
+  comprobar('GET /bienvenida devuelve el origen', cabecera(bienvenida) === ORIGEN);
+
+  // Una pregunta que resuelve la capa 1: no toca el modelo, así que no
+  // hace falta env.AI.
+  const chat = await worker.fetch(pedir('POST', '/chat', {
+    mensaje: '¿qué horario tenéis?', turno: 1, presentado: true
+  }), {});
+  comprobar('POST /chat devuelve el origen (el fallo que se nos coló)',
+    cabecera(chat) === ORIGEN, String(cabecera(chat)));
+  const datos = await chat.json();
+  comprobar('POST /chat responde de verdad', typeof datos.respuesta === 'string' && datos.respuesta.length > 10);
+
+  // Errores: también tienen que llevar cabecera, o el navegador oculta el motivo.
+  const malo = await worker.fetch(pedir('POST', '/chat', { mensaje: '' }), {});
+  comprobar('un 400 también devuelve el origen', cabecera(malo) === ORIGEN);
+  const perdido = await worker.fetch(pedir('GET', '/noexiste'), {});
+  comprobar('un 404 también devuelve el origen', cabecera(perdido) === ORIGEN);
+
+  // Y un dominio ajeno no recibe cabecera en ninguna ruta.
+  const ajeno = new Request('https://w.dev/chat', {
+    method: 'POST', headers: { Origin: 'https://otrajoyeria.es', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ mensaje: '¿qué horario tenéis?', turno: 1, presentado: true })
+  });
+  comprobar('un dominio ajeno NO recibe cabecera en POST /chat',
+    cabecera(await worker.fetch(ajeno, {})) === null);
 }
 
 titulo('SPRINT 04 · CORS');
