@@ -148,33 +148,88 @@
 
 /* ---------- Panel ---------- */
 
-/* Por encima de la cabecera de la web (9999), que si no tapa el título. */
+/* Velo: oscurece la web detrás para que la lámina se lea como algo que se
+   ha abierto encima, no como una web medio rota. Tocarlo cierra. */
+.ia-velo {
+  position: fixed;
+  inset: 0;
+  z-index: 10010;
+  background: color-mix(in srgb, var(--negro) 60%, transparent);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.ia-velo[hidden] { display: none; }
+
+/* EL PANEL SE ANCLA AL VIEWPORT VISUAL, NO A LA PANTALLA.
+   --------------------------------------------------------------------------
+   iOS no encoge la pantalla al abrir el teclado: lo pone encima. Un panel a
+   pantalla completa sigue midiendo lo mismo, la página se desplaza por debajo
+   y asoman las fotos de la web. Parece roto, y lo parecía.
+   --ia-vv-alto y --ia-vv-top los escribe asistente.js leyendo
+   window.visualViewport, que sí sabe cuánto sitio queda libre de verdad.
+   Con eso la lámina encoge y se queda justo encima del teclado.
+
+   Nunca a pantalla completa, en ningún tamaño: siempre se ve un poco de la
+   web alrededor, que es lo que hace que se entienda como una capa. */
 .ia-panel {
   position: fixed;
-  /* El aviso de cookies va por encima de todo (z-index 999999) y taparia el
-     campo de escribir. El panel le cede esa franja. */
-  inset: 0 0 var(--ia-hueco-inferior, 0px) 0;
+  left: 10px;
+  right: 10px;
+  /* Un dedo de web por arriba. Con el teclado abierto hay poco sitio, así que
+     el margen superior cede antes que el panel. */
+  top: calc(var(--ia-vv-top, 0px) + min(56px, 8vh));
+  height: calc(
+    var(--ia-vv-alto, 100vh)
+    - min(56px, 8vh)
+    - 10px
+    - var(--ia-hueco-inferior, 0px)
+  );
+  /* Por debajo de esto no encoge: deja sitio a la cabecera y al campo. */
+  min-height: 260px;
   z-index: 10020;
   display: flex;
   flex-direction: column;
   background: var(--blanco);
   color: var(--negro);
-  border: 0;
+  border: 1px solid color-mix(in srgb, var(--negro) 16%, transparent);
   font-family: 'Montserrat', sans-serif;
 }
 
 .ia-panel[hidden] { display: none; }
 
-/* En ventana, la única línea del panel: sin sombra, es lo que lo despega de
-   una página que también es crema y blanca. Un móvil tumbado pasa de 768px
-   pero no tiene alto para una ventana: se queda a pantalla completa. */
-@media (min-width: 768px) and (min-height: 481px) {
+/* Mientras está abierto en móvil, la web de detrás no se mueve: si no, al
+   tocar el campo la página se desplaza sola y se ve medio desencajada. */
+body.ia-abierto { overflow: hidden; }
+
+/* Teclado abierto: quedan unos 300px de alto. La cabecera y el aviso legal
+   ceden el sitio, que lo que hace falta ver es la conversación. */
+.ia-panel--compacto .ia-cabecera { padding-top: 10px; padding-bottom: 10px; }
+.ia-panel--compacto .ia-cabecera__alcance { display: none; }
+.ia-panel--compacto .ia-cabecera__titulo { font-size: 14px; }
+.ia-panel--compacto .ia-aviso { display: none; }
+.ia-panel--compacto .ia-sugerencias { padding-bottom: 8px; }
+
+/* En tablet y ordenador, ventana anclada abajo a la derecha. */
+@media (min-width: 768px) {
+  .ia-velo { background: color-mix(in srgb, var(--negro) 28%, transparent); }
+
   .ia-panel {
-    inset: auto 18px calc(18px + var(--ia-hueco-inferior, 0px)) auto;
+    left: auto;
+    right: 18px;
+    top: auto;
+    bottom: calc(18px + var(--ia-hueco-inferior, 0px));
     width: 420px;
-    height: min(700px, calc(100vh - 36px - var(--ia-hueco-inferior, 0px)));
-    border: 1px solid color-mix(in srgb, var(--negro) 16%, transparent);
+    height: min(
+      700px,
+      calc(var(--ia-vv-alto, 100vh) - 36px - var(--ia-hueco-inferior, 0px))
+    );
   }
+
+  /* En ordenador la web de detrás sí puede seguir desplazándose: el panel no
+     la tapa y bloquearla es molesto. */
+  body.ia-abierto { overflow: auto; }
 }
 
 /* ---------- Cabecera ---------- */

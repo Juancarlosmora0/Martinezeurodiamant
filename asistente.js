@@ -166,9 +166,10 @@
     forma.appendChild(campo);
     forma.appendChild(enviarBtn);
 
+    // Una linea: es lo ultimo que se lee antes de escribir, y con el teclado
+    // abierto tres lineas se comian el sitio de la conversacion.
     var aviso = crear('p', 'ia-aviso',
-      'Asistente automático. Para confirmar cualquier encargo, precio o plazo, ' +
-      'habla con Ana o Esther en la tienda.');
+      'Asistente automático. Los encargos, precios y plazos se confirman en la tienda.');
 
     pie.appendChild(forma);
     pie.appendChild(aviso);
@@ -206,18 +207,28 @@
     lanzador.appendChild(marca);
     lanzador.appendChild(crear('span', 'ia-lanzador__burbuja', '¿En qué puedo ayudarte?'));
 
+    // Velo. Oscurece la web de detrás y cierra al tocarlo, que es lo que
+    // todo el mundo intenta hacer primero.
+    var velo = crear('button', 'ia-velo');
+    velo.type = 'button';
+    velo.hidden = true;
+    velo.setAttribute('aria-label', 'Cerrar el asistente');
+    velo.setAttribute('tabindex', '-1');
+
     document.body.appendChild(lanzador);
+    document.body.appendChild(velo);
     document.body.appendChild(panel);
 
     el = {
       panel: panel, hilo: hilo, campo: campo, enviar: enviarBtn,
       esperando: esperando, sugerencias: sugerencias, lanzador: lanzador,
-      cerrar: cerrar, forma: forma
+      cerrar: cerrar, forma: forma, velo: velo
     };
 
     // Eventos
     lanzador.addEventListener('click', function () { abrir(); });
     cerrar.addEventListener('click', function () { cerrarPanel(); });
+    velo.addEventListener('click', function () { cerrarPanel(); });
 
     forma.addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -230,6 +241,12 @@
         ev.preventDefault();
         enviar(campo.value);
       }
+    });
+
+    // iOS tarda un momento en levantar el teclado: se vuelve a medir despues.
+    campo.addEventListener('focus', function () {
+      setTimeout(medirViewportSuave, 120);
+      setTimeout(medirViewportSuave, 400);
     });
 
     campo.addEventListener('input', function () {
@@ -298,9 +315,12 @@
   function abrir(textoInicial) {
     if (!estado.abierto) {
       estado.abierto = true;
+      el.velo.hidden = false;
       el.panel.hidden = false;
       el.lanzador.hidden = true;
       el.lanzador.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('ia-abierto');
+      medirViewport();
       pedirBienvenida();
     }
     if (textoInicial) {
@@ -313,8 +333,10 @@
   function cerrarPanel() {
     estado.abierto = false;
     el.panel.hidden = true;
+    el.velo.hidden = true;
     el.lanzador.hidden = false;
     el.lanzador.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('ia-abierto');
     aparcarFoco(el.lanzador);
   }
 
@@ -453,6 +475,57 @@
     bloque.appendChild(b);
   }
 
+  // --- El teclado del movil ------------------------------------------------
+  //
+  // iOS no encoge la pantalla cuando abre el teclado: lo pone por encima. Un
+  // panel position:fixed sigue midiendo la pantalla entera, la pagina se
+  // desplaza por debajo y asoman las fotos de la web. Parecia roto.
+  //
+  // window.visualViewport si sabe cuanto sitio queda libre de verdad. Se
+  // publica en dos variables y el CSS dimensiona la lamina con ellas, asi que
+  // encoge y se queda justo encima del teclado.
+  var vvPendiente = false;
+
+  function medirViewport() {
+    var vv = window.visualViewport;
+    var raiz = document.documentElement.style;
+    if (!vv) {
+      // Navegadores sin visualViewport: la pantalla entera, como siempre.
+      raiz.setProperty('--ia-vv-alto', window.innerHeight + 'px');
+      raiz.setProperty('--ia-vv-top', '0px');
+      return;
+    }
+    raiz.setProperty('--ia-vv-alto', Math.round(vv.height) + 'px');
+    // offsetTop es lo que iOS ha desplazado la ventana hacia arriba.
+    raiz.setProperty('--ia-vv-top', Math.round(vv.offsetTop) + 'px');
+
+    // Con el teclado abierto quedan unos 300px: la cabecera y el aviso legal
+    // se comerian la conversacion entera. En ese caso se encogen.
+    if (el.panel) el.panel.classList.toggle('ia-panel--compacto', vv.height < 520);
+  }
+
+  // El teclado dispara resize y scroll muchas veces seguidas mientras sube.
+  function medirViewportSuave() {
+    if (vvPendiente) return;
+    vvPendiente = true;
+    requestAnimationFrame(function () {
+      vvPendiente = false;
+      medirViewport();
+      // Con el panel mas bajo, el ultimo mensaje tiene que seguir a la vista.
+      if (estado.abierto && el.hilo) el.hilo.scrollTop = el.hilo.scrollHeight;
+    });
+  }
+
+  function vigilarViewport() {
+    medirViewport();
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', medirViewportSuave);
+      window.visualViewport.addEventListener('scroll', medirViewportSuave);
+    }
+    window.addEventListener('orientationchange', medirViewportSuave);
+    window.addEventListener('resize', medirViewportSuave);
+  }
+
   // --- Convivencia con el aviso de cookies --------------------------------
   //
   // El aviso de cookies es position:fixed abajo con z-index 999999, y se
@@ -492,6 +565,7 @@
     construir();
     engancharHtml();
     vigilarAvisoInferior();
+    vigilarViewport();
   }
 
   if (document.readyState === 'loading') {
