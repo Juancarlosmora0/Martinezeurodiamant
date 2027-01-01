@@ -376,7 +376,10 @@ body.ia-abierto { overflow: hidden; }
   justify-content: center;
   min-height: 48px;
   padding: 10px 18px;
-  border: 0;
+  /* El filo dorado NO es decorativo: el hilo es blanco y estos botones son
+     blancos, asi que sin borde son literalmente invisibles. Paso dos horas
+     en produccion sin que nadie viera "Como llegar". */
+  border: 1px solid var(--dorado);
   border-radius: 2px;
   background: var(--blanco);
   color: var(--negro);
@@ -392,6 +395,7 @@ body.ia-abierto { overflow: hidden; }
 
 .ia-accion--principal {
   background: var(--negro);
+  border-color: var(--negro);
   color: var(--crema);
 }
 

@@ -492,6 +492,17 @@
       });
     });
 
+    // Enganche generico: cualquier elemento con data-accion="abrir-asistente"
+    // abre el chat. Sirve para enlazar el asistente desde cualquier sitio de
+    // la web sin tocar este archivo.
+    var genericos = document.querySelectorAll('[data-accion="abrir-asistente"]');
+    Array.prototype.forEach.call(genericos, function (n) {
+      n.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        abrir();
+      });
+    });
+
     // Bloque de entrada en la portada.
     var bloque = document.getElementById('asistente-ia');
     if (!bloque) return;
