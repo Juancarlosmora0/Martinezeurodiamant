@@ -31,6 +31,10 @@
   // funcione también en 404.html servida desde cualquier subcarpeta.
   var LOGO = (script && script.dataset.logo) || '/imagenes/branding/android-chrome-192x192.png';
 
+  // Una respuesta en 15 milisegundos no parece pensada, parece un truco. Se
+  // deja el indicador puesto al menos este tiempo aunque ya haya respuesta.
+  var ESPERA_MINIMA = 1200;
+
   var LIMITE_MENSAJE = 500;
   var LIMITE_HISTORIAL = 10;
   var MAX_TURNOS = 30;
@@ -134,8 +138,16 @@
     hilo.setAttribute('aria-live', 'polite');
     hilo.setAttribute('aria-relevant', 'additions');
 
-    var esperando = crear('div', 'ia-esperando', 'Un momento\u2026');
+    // "Revisando" con tres puntos que laten: se lee como alguien trabajando,
+    // no como una barra de carga.
+    var esperando = crear('div', 'ia-esperando');
     esperando.hidden = true;
+    esperando.setAttribute('aria-live', 'polite');
+    esperando.appendChild(crear('span', 'ia-esperando__texto', 'Revisando'));
+    var puntos = crear('span', 'ia-esperando__puntos');
+    puntos.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 3; i++) puntos.appendChild(crear('span', 'ia-punto'));
+    esperando.appendChild(puntos);
 
     // Sugerencias
     var sugerencias = crear('div', 'ia-sugerencias');
@@ -299,9 +311,21 @@
     return div;
   }
 
+  var tEsperaDesde = 0;
+
   function mostrarEsperando(si) {
     el.esperando.hidden = !si;
-    if (si) el.hilo.scrollTop = el.hilo.scrollHeight;
+    if (si) {
+      tEsperaDesde = Date.now();
+      el.hilo.scrollTop = el.hilo.scrollHeight;
+    }
+  }
+
+  // Espera lo que falte para llegar a ESPERA_MINIMA y entonces sigue.
+  function trasLaEspera(seguir) {
+    var falta = ESPERA_MINIMA - (Date.now() - tEsperaDesde);
+    if (falta > 0) setTimeout(seguir, falta);
+    else seguir();
   }
 
   function bloquear(si) {
@@ -398,7 +422,7 @@
     // aunque este falle.
     estado.historial.push({ rol: 'cliente', texto: texto });
 
-    if (!API) { fallo('sin_api'); return; }
+    if (!API) { trasLaEspera(function () { fallo('sin_api'); }); return; }
 
     fetch(API + '/chat', {
       method: 'POST',
@@ -410,7 +434,12 @@
           .catch(function () { return null; })
           .then(function (d) { return { estado: r.status, datos: d }; });
       })
-      .then(function (res) {
+      .then(function (res) { trasLaEspera(function () { pintarRespuesta(res); }); })
+      .catch(function () { trasLaEspera(function () { fallo('red'); }); });
+  }
+
+  function pintarRespuesta(res) {
+    {
         mostrarEsperando(false);
         bloquear(false);
 
@@ -437,8 +466,7 @@
         estado.historial.push({ rol: 'asistente', texto: d.respuesta });
         estado.sinResolverSeguidas = d.resuelta ? 0 : estado.sinResolverSeguidas + 1;
         aparcarFoco(el.campo);
-      })
-      .catch(function () { fallo('red'); });
+    }
   }
 
   // Si algo se rompe, el cliente no se queda colgado: se le da el teléfono.
@@ -499,9 +527,22 @@
     // offsetTop es lo que iOS ha desplazado la ventana hacia arriba.
     raiz.setProperty('--ia-vv-top', Math.round(vv.offsetTop) + 'px');
 
-    // Con el teclado abierto quedan unos 300px: la cabecera y el aviso legal
-    // se comerian la conversacion entera. En ese caso se encogen.
-    if (el.panel) el.panel.classList.toggle('ia-panel--compacto', vv.height < 520);
+    // LO QUE TAPA EL TECLADO, medido desde abajo.
+    //
+    // Un position:fixed se coloca respecto a la ventana ENTERA, que en iOS no
+    // encoge con el teclado. Calcular solo la altura dejaba una franja entre
+    // el panel y el teclado por donde asomaba la web y la barra de Safari.
+    // Anclando el panel a esta distancia, no hay hueco posible.
+    var tapado = window.innerHeight - (vv.offsetTop + vv.height);
+    raiz.setProperty('--ia-vv-abajo', Math.max(Math.round(tapado), 0) + 'px');
+
+    // Compacto cuando de verdad queda poco sitio. Antes miraba solo el alto de
+    // la ventana y con el teclado abierto no se activaba: la cabecera, las
+    // sugerencias y el pie sumaban mas que el panel y el campo se salia fuera.
+    var libre = vv.height - Math.max(tapado, 0);
+    if (el.panel) {
+      el.panel.classList.toggle('ia-panel--compacto', libre < 560 || tapado > 120);
+    }
   }
 
   // El teclado dispara resize y scroll muchas veces seguidas mientras sube.

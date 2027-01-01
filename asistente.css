@@ -180,14 +180,11 @@
   /* Un dedo de web por arriba. Con el teclado abierto hay poco sitio, así que
      el margen superior cede antes que el panel. */
   top: calc(var(--ia-vv-top, 0px) + min(56px, 8vh));
-  height: calc(
-    var(--ia-vv-alto, 100vh)
-    - min(56px, 8vh)
-    - 10px
-    - var(--ia-hueco-inferior, 0px)
-  );
-  /* Por debajo de esto no encoge: deja sitio a la cabecera y al campo. */
-  min-height: 260px;
+  /* Anclado por ABAJO al borde de lo que tapa el teclado, no por altura
+     calculada: así el panel termina justo donde empieza el teclado y no
+     queda ninguna franja de web asomando en medio. */
+  bottom: calc(var(--ia-vv-abajo, 0px) + 10px + var(--ia-hueco-inferior, 0px));
+  height: auto;
   z-index: 10020;
   display: flex;
   flex-direction: column;
@@ -209,7 +206,9 @@ body.ia-abierto { overflow: hidden; }
 .ia-panel--compacto .ia-cabecera__alcance { display: none; }
 .ia-panel--compacto .ia-cabecera__titulo { font-size: 14px; }
 .ia-panel--compacto .ia-aviso { display: none; }
-.ia-panel--compacto .ia-sugerencias { padding-bottom: 8px; }
+/* Con el teclado abierto ya está escribiendo: las sugerencias sobran y el
+   sitio hace falta para la conversación. */
+.ia-panel--compacto .ia-sugerencias { display: none; }
 
 /* En tablet y ordenador, ventana anclada abajo a la derecha. */
 @media (min-width: 768px) {
@@ -298,6 +297,12 @@ body.ia-abierto { overflow: hidden; }
 
 .ia-hilo {
   flex: 1 1 auto;
+  /* En iOS el desplazamiento con el dedo dentro de un panel fijo necesita
+     que se declare, o el gesto se lo queda la página de detrás. */
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  /* Sin esto, un hijo flexible no encoge por debajo de su contenido y con el
+     teclado abierto empuja el campo de escribir fuera del panel. */
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -421,15 +426,39 @@ body.ia-abierto { overflow: hidden; }
 /* ---------- Estado de espera ---------- */
 
 .ia-esperando {
-  flex: 0 0 auto;
   align-self: flex-start;
-  margin: 0 16px 20px;
-  padding: 14px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 16px 14px;
+  padding: 10px 14px;
   border-radius: 2px;
   background: var(--crema);
   color: var(--gris);
-  font-size: 16px;
-  line-height: 1.3;
+  font-size: 14px;
+}
+
+.ia-esperando__puntos {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.ia-punto {
+  width: 5px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--dorado);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ia-punto { animation: ia-latir 1.1s ease-in-out infinite; }
+  .ia-punto:nth-child(2) { animation-delay: 0.18s; }
+  .ia-punto:nth-child(3) { animation-delay: 0.36s; }
+}
+
+@keyframes ia-latir {
+  0%, 60%, 100% { opacity: 0.25; }
+  30% { opacity: 1; }
 }
 
 .ia-esperando[hidden] { display: none; }
