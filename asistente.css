@@ -1,0 +1,360 @@
+/* =========================================================================
+   Asistente virtual de A&E Martínez Joyeros — estilos del widget
+   -------------------------------------------------------------------------
+   REGLAS DE MARCA QUE CUMPLE ESTE ARCHIVO:
+   - Cero hexadecimales. Todo el color sale de las variables de estilos.css
+     (--crema, --negro, --dorado, --gris, --blanco). Las transparencias se
+     hacen con color-mix sobre esas mismas variables.
+   - Cero border-radius por encima de 2px.
+   - Cero box-shadow.
+   - Cero degradados.
+   - Mobile-first: lo de abajo es el móvil, las consultas @media suben.
+   ========================================================================= */
+
+/* ---------- Botón lanzador ---------- */
+
+.ia-lanzador {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 1px solid var(--dorado);
+  border-radius: 2px;
+  background: var(--negro);
+  color: var(--crema);
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ia-lanzador:hover,
+.ia-lanzador:focus-visible {
+  background: var(--dorado);
+  color: var(--negro);
+}
+
+.ia-lanzador[hidden] { display: none; }
+
+.ia-lanzador__punto {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--dorado);
+  flex: 0 0 auto;
+}
+
+.ia-lanzador:hover .ia-lanzador__punto,
+.ia-lanzador:focus-visible .ia-lanzador__punto {
+  background: var(--negro);
+}
+
+/* ---------- Panel ---------- */
+
+.ia-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  background: var(--blanco);
+  border: 0;
+  font-family: inherit;
+}
+
+.ia-panel[hidden] { display: none; }
+
+@media (min-width: 768px) {
+  .ia-panel {
+    inset: auto 16px 16px auto;
+    width: 400px;
+    height: min(620px, calc(100vh - 32px));
+    border: 1px solid var(--negro);
+  }
+}
+
+/* ---------- Cabecera ---------- */
+
+.ia-cabecera {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: var(--negro);
+  color: var(--crema);
+  border-bottom: 1px solid var(--dorado);
+}
+
+.ia-cabecera__textos { flex: 1 1 auto; min-width: 0; }
+
+.ia-cabecera__titulo {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--crema);
+}
+
+/* El subtítulo dice de qué sabe el asistente. Evita que el cliente se
+   encuentre con un "eso no te lo puedo decir" después de escribir. */
+.ia-cabecera__alcance {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--crema) 70%, transparent);
+}
+
+.ia-cerrar {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--crema) 35%, transparent);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--crema);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ia-cerrar:hover,
+.ia-cerrar:focus-visible {
+  border-color: var(--dorado);
+  color: var(--dorado);
+}
+
+/* ---------- Hilo ---------- */
+
+.ia-hilo {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--blanco);
+}
+
+.ia-mensaje { max-width: 88%; }
+
+.ia-mensaje__texto {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 2px;
+  font-size: 15px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ia-mensaje__hora {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--gris);
+}
+
+/* Asistente: a la izquierda, con un filete dorado que lo ancla a la marca. */
+.ia-mensaje--asistente { align-self: flex-start; }
+
+.ia-mensaje--asistente .ia-mensaje__texto {
+  background: var(--crema);
+  color: var(--negro);
+  border-left: 2px solid var(--dorado);
+}
+
+/* Cliente: a la derecha, sin relleno de color, solo contorno. */
+.ia-mensaje--cliente { align-self: flex-end; }
+
+.ia-mensaje--cliente .ia-mensaje__texto {
+  background: var(--blanco);
+  color: var(--negro);
+  border: 1px solid color-mix(in srgb, var(--negro) 20%, transparent);
+}
+
+.ia-mensaje--cliente .ia-mensaje__hora { text-align: right; }
+
+/* ---------- Acciones ---------- */
+
+.ia-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ia-accion {
+  display: inline-block;
+  padding: 9px 14px;
+  border: 1px solid var(--dorado);
+  border-radius: 2px;
+  background: var(--blanco);
+  color: var(--negro);
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ia-accion:hover,
+.ia-accion:focus-visible {
+  background: var(--dorado);
+  color: var(--negro);
+}
+
+.ia-accion--principal {
+  background: var(--negro);
+  color: var(--crema);
+  border-color: var(--negro);
+}
+
+.ia-accion--principal:hover,
+.ia-accion--principal:focus-visible {
+  background: var(--dorado);
+  color: var(--negro);
+  border-color: var(--dorado);
+}
+
+/* ---------- Estado de espera ---------- */
+
+.ia-esperando {
+  align-self: flex-start;
+  padding: 10px 12px;
+  border-left: 2px solid var(--dorado);
+  background: var(--crema);
+  color: var(--gris);
+  font-size: 14px;
+  font-style: italic;
+}
+
+.ia-esperando[hidden] { display: none; }
+
+/* ---------- Sugerencias de arranque ---------- */
+
+.ia-sugerencias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 16px 14px;
+}
+
+.ia-sugerencias[hidden] { display: none; }
+
+.ia-sugerencia {
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--negro) 25%, transparent);
+  border-radius: 2px;
+  background: var(--blanco);
+  color: var(--negro);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ia-sugerencia:hover,
+.ia-sugerencia:focus-visible {
+  border-color: var(--dorado);
+  background: var(--crema);
+}
+
+/* ---------- Pie con el formulario ---------- */
+
+.ia-pie {
+  flex: 0 0 auto;
+  border-top: 1px solid color-mix(in srgb, var(--negro) 15%, transparent);
+  background: var(--blanco);
+}
+
+.ia-forma {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 12px;
+}
+
+.ia-campo {
+  flex: 1 1 auto;
+  min-height: 42px;
+  max-height: 120px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--negro) 30%, transparent);
+  border-radius: 2px;
+  background: var(--blanco);
+  color: var(--negro);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.4;
+  resize: none;
+}
+
+.ia-campo:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: -2px;
+}
+
+.ia-campo::placeholder { color: var(--gris); }
+
+.ia-enviar {
+  flex: 0 0 auto;
+  height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--negro);
+  border-radius: 2px;
+  background: var(--negro);
+  color: var(--crema);
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ia-enviar:hover:not(:disabled),
+.ia-enviar:focus-visible:not(:disabled) {
+  background: var(--dorado);
+  color: var(--negro);
+  border-color: var(--dorado);
+}
+
+.ia-enviar:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ia-aviso {
+  margin: 0;
+  padding: 0 12px 10px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--gris);
+}
+
+/* ---------- Accesibilidad ---------- */
+
+.ia-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ia-lanzador,
+  .ia-accion,
+  .ia-enviar { transition: none; }
+}
