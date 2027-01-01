@@ -28,7 +28,7 @@
 .ia-lanzador {
   position: fixed;
   right: 12px;
-  bottom: calc(12px + env(safe-area-inset-bottom));
+  bottom: calc(12px + env(safe-area-inset-bottom) + var(--ia-hueco-inferior, 0px));
   z-index: 9991;
   display: inline-flex;
   align-items: center;
@@ -120,7 +120,9 @@
 
 /* En móvil sube sobre la barra "Llamar / Cómo llegar", donde la haya. */
 @media (max-width: 768px) {
-  body:has(.mobile-cta-bar) .ia-lanzador { bottom: var(--hueco-barra); }
+  body:has(.mobile-cta-bar) .ia-lanzador {
+    bottom: calc(var(--hueco-barra) + var(--ia-hueco-inferior, 0px));
+  }
 
   /* El pie reserva también su hueco, para que no tape la última línea */
   body:has(.mobile-cta-bar):has(.ia-lanzador) :is(.site-footer, .pie) {
@@ -131,9 +133,16 @@
 @media (min-width: 769px) {
   .ia-lanzador {
     right: 18px;
-    bottom: 18px;
-    min-height: 56px;
-    padding: 0 24px;
+    /* Tiene que sumar el hueco igual que la regla base: si se fija a pelo,
+       pisa el calculo y el aviso de cookies vuelve a tapar el lanzador. */
+    bottom: calc(18px + var(--ia-hueco-inferior, 0px));
+  }
+
+  /* El lanzador ya no es un boton con relleno: el tamano lo ponen el avatar
+     y la burbuja, asi que aqui solo crecen ellos. */
+  @media (min-width: 769px) {
+    .ia-lanzador__marca { width: 52px; height: 52px; }
+    .ia-lanzador__burbuja { min-height: 52px; font-size: 16px; padding: 0 18px; }
   }
 }
 
@@ -142,7 +151,9 @@
 /* Por encima de la cabecera de la web (9999), que si no tapa el título. */
 .ia-panel {
   position: fixed;
-  inset: 0;
+  /* El aviso de cookies va por encima de todo (z-index 999999) y taparia el
+     campo de escribir. El panel le cede esa franja. */
+  inset: 0 0 var(--ia-hueco-inferior, 0px) 0;
   z-index: 10020;
   display: flex;
   flex-direction: column;
@@ -159,9 +170,9 @@
    pero no tiene alto para una ventana: se queda a pantalla completa. */
 @media (min-width: 768px) and (min-height: 481px) {
   .ia-panel {
-    inset: auto 18px 18px auto;
+    inset: auto 18px calc(18px + var(--ia-hueco-inferior, 0px)) auto;
     width: 420px;
-    height: min(700px, calc(100vh - 36px));
+    height: min(700px, calc(100vh - 36px - var(--ia-hueco-inferior, 0px)));
     border: 1px solid color-mix(in srgb, var(--negro) 16%, transparent);
   }
 }

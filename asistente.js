@@ -453,9 +453,45 @@
     bloque.appendChild(b);
   }
 
+  // --- Convivencia con el aviso de cookies --------------------------------
+  //
+  // El aviso de cookies es position:fixed abajo con z-index 999999, y se
+  // muestra cambiando el estilo en linea desde scripts.js, sin clase. Tapaba
+  // el lanzador y, con el panel abierto, el campo de escribir. Le pasaba a
+  // todo visitante nuevo, que es justo el que mas falta hace que pueda
+  // preguntar.
+  //
+  // En vez de tocar la web, el widget se aparta: publica la altura ocupada en
+  // --ia-hueco-inferior y el CSS la suma. Cuando el aviso se acepta, vuelve a
+  // cero. Si algun dia desaparece ese aviso, esto no estorba.
+  function vigilarAvisoInferior() {
+    var aviso = document.getElementById('cookie-banner');
+    if (!aviso) return;
+
+    function medir() {
+      var r = aviso.getBoundingClientRect();
+      // Visible = su borde superior esta dentro de la ventana.
+      var visible = r.height > 0 && r.top < (window.innerHeight - 2);
+      document.documentElement.style.setProperty(
+        '--ia-hueco-inferior', visible ? Math.round(r.height) + 'px' : '0px');
+    }
+
+    medir();
+    aviso.addEventListener('transitionend', medir);
+    window.addEventListener('resize', medir);
+    // scripts.js lo muestra con un setTimeout de 2 segundos y lo oculta
+    // escribiendo style.transform: un observador del atributo lo pilla.
+    if (window.MutationObserver) {
+      new MutationObserver(medir).observe(aviso, {
+        attributes: true, attributeFilter: ['style', 'class']
+      });
+    }
+  }
+
   function arrancar() {
     construir();
     engancharHtml();
+    vigilarAvisoInferior();
   }
 
   if (document.readyState === 'loading') {
