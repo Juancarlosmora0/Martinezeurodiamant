@@ -182,9 +182,14 @@
   top: calc(var(--ia-vv-top, 0px) + min(56px, 8vh));
   /* Anclado por ABAJO al borde de lo que tapa el teclado, no por altura
      calculada: así el panel termina justo donde empieza el teclado y no
-     queda ninguna franja de web asomando en medio. */
-  bottom: calc(var(--ia-vv-abajo, 0px) + 10px + var(--ia-hueco-inferior, 0px));
+     queda ninguna franja de web asomando en medio.
+     max y no suma: el teclado de iOS tapa el aviso de cookies, no se apila
+     sobre él. Sumarlos dejaba el panel sin sitio para la conversación. */
+  bottom: calc(max(var(--ia-vv-abajo, 0px), var(--ia-hueco-inferior, 0px)) + 10px);
   height: auto;
+  /* Para que lo de dentro pueda adaptarse al alto real del panel, que con el
+     aviso de cookies no es el de la ventana. Ver Sugerencias. */
+  container-type: size;
   z-index: 10020;
   display: flex;
   flex-direction: column;
@@ -469,6 +474,10 @@ body.ia-abierto { overflow: hidden; }
 
 /* ---------- Sugerencias de arranque ---------- */
 
+/* Siempre enteras: lo que no cabe en una fila baja a la siguiente. Antes, en
+   pantallas bajas, se deslizaban de lado y parecían texto cortado. Con el
+   teclado abierto las oculta .ia-panel--compacto. */
+
 .ia-sugerencias {
   flex: 0 0 auto;
   display: flex;
@@ -497,26 +506,10 @@ body.ia-abierto { overflow: hidden; }
 .ia-sugerencia:hover,
 .ia-sugerencia:focus-visible { background: var(--dorado); }
 
-/* Pantallas bajas: dos filas que se deslizan con el dedo, para que quede sitio
-   donde leer la conversación. Con el teclado abierto o el móvil tumbado, una. */
-@media (max-width: 767px) and (max-height: 740px), (max-height: 560px) {
-  .ia-sugerencias {
-    display: grid;
-    grid-template-rows: auto auto;
-    grid-auto-flow: column;
-    grid-auto-columns: max-content;
-    justify-items: start;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    padding-bottom: 12px;
-  }
-
-  .ia-sugerencia { white-space: nowrap; }
-}
-
-@media (max-height: 560px) {
-  .ia-sugerencias { grid-template-rows: auto; }
+/* Móvil pequeño con el aviso de cookies abierto: no caben las sugerencias y la
+   conversación. Vuelven en cuanto se cierra el aviso. */
+@container (max-height: 500px) {
+  .ia-sugerencias { display: none; }
 }
 
 /* ---------- Pie con el formulario ---------- */
@@ -610,13 +603,53 @@ body.ia-abierto { overflow: hidden; }
 
 /* ---------- Movimiento ---------- */
 
-/* Solo fundidos con un desplazamiento corto, sin rebotes. Quien pide menos
-   movimiento en su dispositivo no recibe ninguno. */
+/* La lámina sube desde abajo al abrir y baja al cerrar, sin rebotes. La
+   opacidad solo actúa en el primer y el último instante, para que no aparezca
+   ni desaparezca de golpe: lo que se ve es el desplazamiento.
+
+   asistente.js cierra poniendo el atributo hidden, que quita el panel en el
+   acto. "display ... allow-discrete" lo mantiene a la vista lo que dura la
+   bajada. Un navegador que no lo conozca cierra sin movimiento, como antes.
+
+   Quien pide menos movimiento en su dispositivo no recibe ninguno. */
 @media (prefers-reduced-motion: no-preference) {
-  .ia-panel { animation: ia-aparecer 0.32s ease-out; }
+  .ia-panel {
+    animation:
+      ia-subir 0.36s cubic-bezier(0.2, 0.8, 0.2, 1),
+      ia-fundido 0.12s linear;
+    transition:
+      transform 0.22s ease-in,
+      opacity 0.1s linear 0.12s;
+    transition:
+      transform 0.22s ease-in,
+      opacity 0.1s linear 0.12s,
+      display 0.22s allow-discrete;
+  }
+
+  .ia-panel[hidden] {
+    transform: translateY(72px);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ia-velo {
+    animation: ia-fundido 0.25s ease-out;
+    transition: opacity 0.22s ease-in;
+    transition: opacity 0.22s ease-in, display 0.22s allow-discrete;
+  }
+
+  .ia-velo[hidden] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
   .ia-mensaje,
   .ia-esperando:not([hidden]) { animation: ia-aparecer 0.28s ease-out; }
   .ia-lanzador { animation: ia-fundido 0.3s ease-out; }
+}
+
+@keyframes ia-subir {
+  from { transform: translateY(72px); }
 }
 
 @keyframes ia-aparecer {

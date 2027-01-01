@@ -1014,5 +1014,113 @@ titulo('SPRINT 04 · CORS');
   comprobar('origenPermitido rechaza un ajeno', !origenPermitido(pedir('https://otra.com')));
 }
 
+titulo('REYES 2027 · Reparaciones: la familia entera');
+{
+  const es = (tema, frases) => frases.forEach(m =>
+    comprobar(`"${m}" -> ${tema}`, categorizar(m) === tema, categorizar(m)));
+
+  es('compostura', [
+    '¿Arregláis una cadena rota?', 'quiero arreglar un anillo', '¿me lo arregláis?', 'areglais collares',
+    '¿reparáis relojes?', '¿Hacéis reparaciones?', 'hacéis composturas', '¿restauráis joyas antiguas?',
+    'hay que soldar la cadena', '¿me soldáis una pulsera?', '¿se suelda la plata?',
+    'se me ha roto', 'se ha roto la pulsera', 'está roto el cierre', 'se me han roto unos pendientes',
+    'se me rompió el collar', 'se me ha partido la cadena', 'la pulsera se partió en dos',
+    'se ha soltado el cierre', 'la piedra está suelta', 'se me ha caído una piedra del anillo',
+    'le falta una piedra', 'he perdido una piedra del anillo', '¿podéis engarzar una piedra?',
+    'no me cierra bien la pulsera', 'no cierra el broche', 'se me ha doblado el anillo', 'se rayó el cristal',
+    'el reloj no funciona', 'mi reloj se ha estropeado', 'tengo el reloj parado', 'el reloj atrasa', 'ha entrado agua en el reloj',
+    '¿se puede ajustar un anillo?', '¿ajustáis pulseras?',
+    'se me ha roto la cadena de mi abuela', '¿Cuánto cuesta arreglar una cadena?'
+  ]);
+
+  // Palabras parecidas que no son una reparación.
+  for (const m of ['¿hacéis reparto a domicilio?', '¿cuándo repartís los regalos?', '¿me recomendáis un restaurante?',
+    'mi sueldo no da para mucho', 'un diseño rompedor', '¿el protocolo de una boda?', 'sin reparo os lo digo',
+    '¿a qué hora es el cierre?', '¿abrís después del partido?', 'me ha caído muy bien la dependienta', 'un anillo con piedra engastada']) {
+    comprobar(`"${m}" no es una reparación`, categorizar(m) !== 'compostura', categorizar(m));
+  }
+
+  // Lo que ya tenía tema propio lo conserva.
+  es('pilas_correas', ['¿ajustáis los eslabones?', '¿me cambiáis la pila?']);
+  es('tallas', ['quiero ajustar la talla de un anillo']);
+  es('precio', ['tengo un presupuesto ajustado', '¿cuánto cuesta un anillo?']);
+  es('tasacion', ['Quiero vender una cadena rota, ¿compráis oro?']);
+  es('diseno_medida', ['un anillo de mi abuela', 'quiero fundir un anillo roto de mi abuela']);
+
+  const d = decidirDerivacion({ mensaje: '¿Arregláis una cadena rota?', categoria: 'compostura',
+    turno: 1, estado: estadoHorario(new Date('2027-01-04T10:00:00Z')) });
+  comprobar('una reparación ofrece el teléfono y cómo llegar', d.derivar && d.accion?.tipo === 'telefono' &&
+    d.acciones_secundarias.some(a => a.tipo === 'como_llegar'));
+}
+
+titulo('REYES 2027 · Joyas nombradas y tema heredado');
+{
+  for (const m of ['Quiero un collar para mi madre', 'busco unos pendientes de oro', 'una pulsera', '¿y anillos?', 'algo de plata para mi hija'])
+    comprobar(`"${m}" -> joyas`, categorizar(m) === 'joyas', categorizar(m));
+  for (const m of ['estoy pendiente de vuestra llamada', 'me encanta la joyería'])
+    comprobar(`"${m}" no nombra ninguna joya`, categorizar(m) === 'otro', categorizar(m));
+  comprobar('"quiero regalar un collar" sigue siendo regalo', categorizar('quiero regalar un collar') === 'regalo');
+  comprobar('"busco un solitario" sigue siendo pedida', categorizar('busco un solitario') === 'pedida');
+
+  const tras = (antes, ahora) => categorizarConversacion(ahora,
+    antes.flatMap(texto => [{ rol: 'cliente', texto }, { rol: 'asistente', texto: 'Claro.' }]));
+  const casos = [
+    // Nombrar un producto o un servicio corta la herencia.
+    [['¿Dónde estáis?'], 'Quiero un collar para mi madre', 'joyas'],
+    [['¿Qué horario tenéis?'], 'Quiero un collar para mi madre', 'joyas'],
+    [['¿Qué relojes tenéis?'], 'Quiero un collar para mi madre', 'joyas'],
+    [['Queremos unas alianzas'], 'Quiero un collar para mi madre', 'joyas'],
+    [['Quiero un collar'], '¿Arregláis una cadena rota?', 'compostura'],
+    // Un seguimiento corto sí hereda.
+    [['Queremos unas alianzas'], '¿y cuánto tarda?', 'alianzas'],
+    [['Quiero un collar para mi madre'], 'algo discreto', 'joyas'],
+    [['Busco un regalo'], 'unos 150 euros', 'regalo'],
+    [['Queremos unas alianzas'], '¿y el precio?', 'precio'],
+    // La logística no se hereda ni borra lo que había.
+    [['¿Dónde estáis?'], 'vale, gracias', 'otro'],
+    [['Busco un regalo', '¿Dónde estáis?'], 'unos 150 euros', 'regalo'],
+    [['Busco un regalo'], '¿Dónde estáis?', 'ubicacion'],
+    // Un regalo sigue siendo un regalo aunque se nombre la pieza.
+    [['Busco un regalo'], 'un collar', 'regalo'],
+    [['Busco un regalo', 'un collar'], 'unos 150 euros', 'regalo']
+  ];
+  for (const [antes, ahora, tema] of casos)
+    comprobar(`${antes.join(' + ')} + ${ahora} -> ${tema}`, tras(antes, ahora) === tema, tras(antes, ahora));
+  comprobar('lo que dice el asistente no cuenta',
+    categorizarConversacion('vale', [{ rol: 'asistente', texto: 'Tenemos relojes' }]) === 'otro');
+
+  const aqui = accionesSinDerivar(tras(['¿Qué relojes tenéis?'], 'Quiero un collar para mi madre'));
+  comprobar('un collar tras hablar de relojes ya no manda a la relojería', !aqui.some(a => a.tipo === 'pagina'));
+}
+
+titulo('REYES 2027 · Quien nombra una joya tiene cómo contactar');
+{
+  let n = 0;
+  const chat = async (antes, mensaje) => {
+    const historial = antes.flatMap(texto => [{ rol: 'cliente', texto }, { rol: 'asistente', texto: '¿Qué estilo le gusta?' }]);
+    const r = await worker.fetch(new Request('https://x/chat', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': `10.0.0.${++n}` },
+      body: JSON.stringify({ mensaje, historial, turno: antes.length + 1, presentado: true })
+    }), { AI: { run: async () => ({ output_text: '¿Prefieres algo clásico o con un detalle personal?' }) } });
+    const d = await r.json();
+    return { ...d, tipos: [d.accion, ...d.acciones_secundarias].filter(Boolean).map(a => a.tipo).join(',') };
+  };
+  const contacto = 'telefono,como_llegar';
+  for (const [antes, mensaje] of [
+    [[], 'Quiero un collar para mi madre'],
+    [['¿Dónde estáis?'], 'Quiero un collar para mi madre'],
+    [['¿Qué relojes tenéis?'], 'Quiero un collar para mi madre'],
+    [[], 'quiero regalar una pulsera de oro'],
+    [['Busco un regalo'], 'un collar'],
+    [[], 'busco un collar de Luxenter']
+  ]) {
+    const d = await chat(antes, mensaje);
+    comprobar(`${[...antes, mensaje].join(' + ')}: teléfono y cómo llegar, sin derivar`,
+      d.tipos === contacto && d.derivacion.derivada === false, `${d.tipos} ${d.derivacion.motivo}`);
+  }
+  for (const mensaje of ['Busco un regalo', 'hola, buenas'])
+    comprobar(`"${mensaje}" sigue sin botones en el primer mensaje`, (await chat([], mensaje)).tipos === '', mensaje);
+}
+
 console.log(`\n${mal === 0 ? '\x1b[32m' : '\x1b[31m'}${ok} correctas, ${mal} fallidas\x1b[0m\n`);
 process.exit(mal === 0 ? 0 : 1);

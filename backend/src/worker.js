@@ -6,7 +6,7 @@ import { resolverFija, avisoDeCierre } from './capa1.js';
 import { preguntarAlModelo } from './modelo.js';
 import { validar, respuestaDeSeguridad } from './capa4.js';
 import { decidirDerivacion, resolverAccion, accionesSinDerivar } from './triaje.js';
-import { categorizar, categorizarConversacion } from './categorias.js';
+import { categorizar, categorizarConversacion, nombraJoya } from './categorias.js';
 import { BIENVENIDA } from './conocimiento.js';
 import { cabecerasCors } from './cors.js';
 import { permitirPeticion, permitirLlamadaAlModelo } from './limites.js';
@@ -183,7 +183,7 @@ export default {
       accion,
       acciones_secundarias: d.derivar
         ? (d.acciones_secundarias || [])
-        : accionesSinDerivar(salida.categoria),
+        : accionesSinDerivar(salida.categoria, nombraJoya(v.mensaje)),
       derivacion: { derivada: d.derivar, motivo: d.motivo },
       resuelta: salida.resuelta,
       capa: salida.capa,
