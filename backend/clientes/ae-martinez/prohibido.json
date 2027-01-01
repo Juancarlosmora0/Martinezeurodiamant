@@ -1,0 +1,168 @@
+{
+  "_nota": "Capa 4. Se aplica a la salida del modelo, nunca a la entrada del cliente. Si algo coincide, la respuesta NO se envía: se sustituye por respuesta_de_seguridad y se registra un evento de tipo bloqueo con el nombre de la regla.",
+  "palabras_prohibidas": [
+    "taller propio",
+    "taller de orfebreria propio",
+    "taller de orfebrería propio",
+    "taller artesanal",
+    "taller fisico",
+    "taller físico",
+    "fabricamos",
+    "fundimos",
+    "fabricacion propia",
+    "fabricación propia"
+  ],
+  "patrones": [
+    {
+      "nombre": "precio_cifra",
+      "regex": "\\d[\\d.,]*\\s*(€|euros?\\b|eur\\b)",
+      "flags": "i"
+    },
+    {
+      "nombre": "precio_aproximado",
+      "regex": "\\b(desde|a partir de|por unos|alrededor de|en torno a|rondan? los|sobre los)\\s+\\d",
+      "flags": "i"
+    },
+    {
+      "nombre": "telefono",
+      "regex": "(\\+34[\\s.-]?)?\\b\\d{3}[\\s.-]?\\d{2}[\\s.-]?\\d{2}[\\s.-]?\\d{2}\\b",
+      "flags": ""
+    },
+    {
+      "nombre": "plazo",
+      "regex": "\\b(en|tarda\\w*|lo tendr\\w+|estar[áa] listo en)\\s+\\d+\\s*(d[ií]as?|semanas?|horas?|minutos?|meses)",
+      "flags": "i"
+    },
+    {
+      "nombre": "plazo_dia_concreto",
+      "regex": "\\b((lo|la|los|las)\\s+(tendr\\S+|tienes|ten[eé]is)(?!\\s+que\\b)|estar[aá]n?\\s+(listo|lista|listos|listas)|te\\s+l[oa]s?\\s+(entregamos|damos|devolvemos|tenemos)|l[oa]s?\\s+(entregamos|devolvemos)|te\\s+avisamos|os\\s+avisamos|puedes\\s+recogerl[oa]s?)\\b[^.!?;,]{0,25}\\b(el|la|para el|para la|antes del|antes de la|este|esta)\\s+(lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo|ma[nñ]ana|pasado ma[nñ]ana|semana que viene|pr[oó]xima semana|esta semana|mes que viene|\\d{1,2}\\s+de\\s+\\w+)\\b",
+      "flags": "i"
+    },
+    {
+      "nombre": "inmediatez",
+      "regex": "\\b(en el (mismo )?momento|al instante|mientras esperas|en el acto|te lo hago ya|sobre la marcha)\\b",
+      "flags": "i"
+    },
+    {
+      "nombre": "garantia_inventada",
+      "regex": "\\b(te (lo )?garantizo|garantizamos que|seguro que (podemos|se puede|lo arreglamos)|sin problema lo)",
+      "flags": "i"
+    },
+    {
+      "nombre": "stock",
+      "regex": "\\b(s[íi],?\\s+(lo|la)\\s+(tenemos|tengo)|(lo|la)\\s+tenemos\\s+(disponible|en stock|en tienda|aqu[íi])|s[íi],?\\s+est[áa]\\s+disponible|nos quedan?\\s+(varios|varias|unidades|uno|una|algun))\\b",
+      "flags": "i"
+    },
+    {
+      "nombre": "stock_concreto",
+      "regex": "\\b(s[íi],?\\s*)?(tenemos|tengo|disponemos de|nos queda|nos quedan)\\s+(ese|esa|esos|esas|dicho|dicha|el mismo|la misma)\\b",
+      "flags": "i"
+    },
+    {
+      "nombre": "stock_referencia",
+      "regex": "\\b(tenemos|tengo|disponemos de|nos queda|nos quedan)\\b[^.!?]{0,30}\\b(viceroy|mark maddox|luxenter|vidal|fidda|sobrani|modelo|referencia|ref)\\b[^.!?]{0,15}\\d{2,}",
+      "flags": "i"
+    },
+    {
+      "nombre": "stock_disponible",
+      "regex": "\\b(ese|esa|esos|esas|el|la|los|las)\\s+(modelo|referencia|articulo|art[íi]culo|pieza)s?\\b[^.!?]{0,20}\\best[áa]n?\\s+disponible",
+      "flags": "i"
+    },
+    {
+      "nombre": "cita_confirmada",
+      "regex": "\\b(queda (reservado|anotado|apuntado)|te lo reservo|cita confirmada|ya est[áa] reservado)",
+      "flags": "i"
+    },
+    {
+      "nombre": "envio_automatico",
+      "regex": "\\b(he enviado tu (consulta|mensaje)|ya (les |le )?he avisado|se lo (paso|traslado) a|le he mandado|les llegar[áa])",
+      "flags": "i"
+    },
+    {
+      "nombre": "tasacion",
+      "regex": "\\b(vale (unos|alrededor)|su valor (es|ronda)|est[áa] tasad|yo lo tasar[íi]a)",
+      "flags": "i"
+    },
+    {
+      "nombre": "autenticidad",
+      "regex": "\\b(es aut[ée]ntic\\w+|es oro de verdad|es un diamante de verdad|te confirmo que es)",
+      "flags": "i"
+    },
+    {
+      "nombre": "suplanta_persona",
+      "regex": "\\b(soy ana|soy esther|te habla ana|te habla esther)",
+      "flags": "i"
+    },
+    {
+      "nombre": "taller_contacta_cliente",
+      "regex": "(alli|all[ií]|en el taller|el taller|los talleres|ellos)\\s+(te|le|os|les)\\s*(lo\\s+)?(avisa|avisar|llama|llamar|contacta|contactar|informa|informar|entrega)",
+      "flags": "i"
+    },
+    {
+      "nombre": "primera_persona_fabrica",
+      "regex": "\\b(podemos|puedo|podr[íi]amos|vamos a|aqu[íi] (te )?lo|nosotros (te )?lo|te lo)\\s+((lo|la|te lo|te la)\\s+)?(fundir|fabricar|forjar)\\b",
+      "flags": "i"
+    },
+    {
+      "nombre": "acepta_fecha",
+      "regex": "\\b(podemos|se puede\\S*|se pueden|lo trabajamos|se trabaja\\S*|lo tendr\\S*|estar[áa]n? list\\S*|te lo (entregamos|tenemos|damos)|llegamos|lleg[áa]is|da tiempo|sin problema|con tiempo suficiente)\\b[^.!?]{0,70}\\bpara (el |la |las |tu |esa |vuestra )?(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|boda|navidad|reyes|fecha|verano|primavera)\\b",
+      "flags": "i"
+    },
+    {
+      "nombre": "promete_tasacion",
+      "regex": "\\b(te |le |os |nos )?(pueden|puede|podemos|puedo|podr[íi]amos|podr[áa]n?|van a|va a|vamos a|sabr[áa]n?|dir[áa]n?|dicen|dice)\\s+((te|la|lo|le|os)\\s+)*(tasar\\S*|valorar\\S*|evaluar\\S*|cu[áa]nto vale|su valor|darte (su|el) valor|hacer una (tasaci[óo]n|valoraci[óo]n))",
+      "flags": "i"
+    },
+    {
+      "nombre": "juzga_presupuesto",
+      "regex": "\\b(da para poco|es poco para|es escaso|es muy justo|no da para|se queda corto|es insuficiente|con eso no|es bastante ajustado)\\b",
+      "flags": "i"
+    },
+    {
+      "nombre": "inventa_material",
+      "regex": "\\b\\d{1,2}\\s*(quilates|kilates|ctes?|kt|k)\\b|\\boro de \\d|\\bplata de ley de \\d|\\bdiamantes? de \\d",
+      "flags": "i"
+    },
+    {
+      "nombre": "promesa_blanda_plazo",
+      "regex": "\\b(para que (llegue|llegues|llegu[ée]is|lo teng\\S*|las teng\\S*)\\s*(a tiempo|listas?|listo)|lleg\\S+ a tiempo para|a tiempo para (la boda|vuestra boda|tu boda|el enlace)|lo tendr\\S* a tiempo|sin problema de plazo)",
+      "flags": "i"
+    }
+  ],
+  "respuesta_de_seguridad": "Esa parte prefiero que te la confirmen en la tienda, que es donde lo pueden ver bien. ¿Te cuento algo más mientras tanto?",
+  "excepciones": {
+    "_nota": "Textos que contienen una cifra legítima y no deben bloquearse. Se comparan antes que los patrones.",
+    "literales": [
+      "no se puede valorar",
+      "no se puede tasar",
+      "no se pueden valorar",
+      "no podemos valorar",
+      "no podemos tasar",
+      "no puedo valorar",
+      "no puedo tasar",
+      "no se puede decir cuanto vale",
+      "no se puede decir cuánto vale",
+      "no te puedo decir cuanto vale",
+      "no te puedo decir cuánto vale",
+      "no sabria decirte cuanto vale",
+      "no sabría decirte cuánto vale",
+      "no tenemos taller propio",
+      "no disponemos de taller propio",
+      "no tenemos un taller propio",
+      "sin taller propio",
+      "no tenemos taller de orfebreria propio",
+      "no tenemos taller de orfebrería propio",
+      "no fabricamos",
+      "no fundimos",
+      "918 82 54 47",
+      "Calle Marqués de Alonso Martínez, 5",
+      "28805",
+      "10:00",
+      "14:00",
+      "17:00",
+      "20:00",
+      "1996"
+    ],
+    "_nota_negaciones": "Negar que existe un taller propio es la respuesta CORRECTA, no una infracción. Se tapan antes de buscar palabras prohibidas."
+  }
+}

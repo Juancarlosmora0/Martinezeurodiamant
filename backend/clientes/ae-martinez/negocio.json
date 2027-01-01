@@ -1,0 +1,66 @@
+{
+  "cliente": "ae-martinez",
+  "nombre": "A&E Martínez Joyeros",
+  "fundacion": 1996,
+  "fundador": "Manuel Martínez",
+  "al_frente": [
+    "Ana",
+    "Esther"
+  ],
+  "direccion": {
+    "calle": "Calle Marqués de Alonso Martínez, 5",
+    "codigo_postal": "28805",
+    "localidad": "Alcalá de Henares",
+    "provincia": "Madrid",
+    "pais": "ES"
+  },
+  "referencia_ubicacion": "En el centro comercial y el casco histórico de Alcalá de Henares, cerca de la Vía Complutense y la Plaza de Cervantes.",
+  "coordenadas": {
+    "lat": 40.486379,
+    "lon": -3.3580604
+  },
+  "contacto": {
+    "telefono": {
+      "mostrar": "918 82 54 47",
+      "marcar": "+34918825447",
+      "uso": "canal principal, dentro del horario comercial"
+    },
+    "whatsapp": {
+      "mostrar": "678 41 70 26",
+      "marcar": "+34678417026",
+      "uso": "fuera del horario comercial",
+      "pendiente_confirmacion": true,
+      "nota": "Es el móvil de Ana. No activar hasta que ella autorice este uso."
+    },
+    "email": "martinezeurodiamant@gmail.com",
+    "como_llegar": "https://www.google.com/maps?q=40.486379,-3.3580604"
+  },
+  "redes": {
+    "instagram": "https://www.instagram.com/aemartinezjoyeros",
+    "tiktok": "https://www.tiktok.com/@aemartinezjoyeros"
+  },
+  "zona_de_servicio": [
+    "Alcalá de Henares",
+    "Torrejón de Ardoz",
+    "Meco",
+    "Azuqueca de Henares",
+    "Guadalajara"
+  ],
+  "formas_de_pago": [
+    "efectivo",
+    "tarjeta de crédito",
+    "tarjeta de débito"
+  ],
+  "venta_online": false,
+  "envoltura_de_regalo": {
+    "disponible": true,
+    "coste": "gratuita"
+  },
+  "paginas": {
+    "inicio": "https://martinezeurodiamant.es/",
+    "relojes": "https://martinezeurodiamant.es/relojes.html",
+    "diseno_y_joyeria": "https://martinezeurodiamant.es/diseno-y-joyeria.html",
+    "historia": "https://martinezeurodiamant.es/#historia",
+    "contacto": "https://martinezeurodiamant.es/#contacto"
+  }
+}

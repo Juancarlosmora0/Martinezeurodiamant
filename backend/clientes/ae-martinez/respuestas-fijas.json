@@ -1,0 +1,251 @@
+{
+  "_nota": "Capa 1. Se comprueba antes de llamar al modelo. Si una entrada coincide, se devuelve su texto tal cual y no se consume cuota. Las marcadas pendiente_confirmacion NO se activan hasta que Ana o Esther las validen.",
+  "_formato": "palabras_clave: todas las variantes que disparan la respuesta, en minúsculas y sin acentos. El worker normaliza la entrada antes de comparar.",
+  "entradas": [
+    {
+      "id": "horario",
+      "palabras_clave": [
+        "horario",
+        "a que hora abris",
+        "a que hora cerrais",
+        "cuando abris",
+        "cuando cerrais",
+        "que horario teneis",
+        "estais abiertos"
+      ],
+      "respuesta": "Abrimos de lunes a viernes de 10:00 a 14:00 y de 17:00 a 20:00, y los sábados de 10:00 a 14:00. Los domingos cerramos.\n\n{{ESTADO_HOY}}",
+      "accion": null,
+      "categoria": "horario"
+    },
+    {
+      "id": "domingos",
+      "palabras_clave": [
+        "abris los domingos",
+        "domingo",
+        "fin de semana"
+      ],
+      "respuesta": "Los domingos cerramos. Los sábados abrimos de 10:00 a 14:00.",
+      "accion": null,
+      "categoria": "horario"
+    },
+    {
+      "id": "ubicacion",
+      "palabras_clave": [
+        "donde estais",
+        "direccion",
+        "donde os encuentro",
+        "en que calle",
+        "ubicacion"
+      ],
+      "respuesta": "Estamos en la Calle Marqués de Alonso Martínez, 5, en el centro de Alcalá de Henares, cerca de la Vía Complutense y la Plaza de Cervantes.",
+      "accion": {
+        "tipo": "como_llegar"
+      },
+      "categoria": "ubicacion"
+    },
+    {
+      "id": "como_llegar",
+      "palabras_clave": [
+        "como llego",
+        "como se llega",
+        "mapa",
+        "google maps",
+        "ruta"
+      ],
+      "respuesta": "Te paso la ubicación para que te abra la ruta directamente.",
+      "accion": {
+        "tipo": "como_llegar"
+      },
+      "categoria": "como_llegar"
+    },
+    {
+      "id": "telefono",
+      "palabras_clave": [
+        "telefono",
+        "numero",
+        "os puedo llamar",
+        "a que numero llamo"
+      ],
+      "respuesta": "Claro, puedes llamarnos en horario de tienda.",
+      "accion": {
+        "tipo": "auto"
+      },
+      "categoria": "ubicacion"
+    },
+    {
+      "id": "marcas",
+      "palabras_clave": [
+        "que marcas",
+        "marcas teneis",
+        "trabajais con",
+        "sois distribuidores"
+      ],
+      "respuesta": "Somos distribuidores oficiales de Luxenter, Vidal & Vidal, Viceroy y Mark Maddox, y además tenemos colecciones de Fidda y Sobrani.",
+      "accion": null,
+      "categoria": "marcas"
+    },
+    {
+      "id": "venta_online",
+      "palabras_clave": [
+        "compra online",
+        "vendeis por internet",
+        "hacer un pedido",
+        "enviais a casa",
+        "tienda online"
+      ],
+      "respuesta": "No vendemos por internet: somos una tienda física en Alcalá de Henares. Las piezas se ven en la tienda, y allí te asesoramos sin compromiso.",
+      "accion": null,
+      "categoria": "otro"
+    },
+    {
+      "id": "pago",
+      "palabras_clave": [
+        "como se paga",
+        "aceptais tarjeta",
+        "metodos de pago",
+        "se puede pagar con"
+      ],
+      "respuesta": "Aceptamos efectivo y tarjetas de crédito y débito.",
+      "accion": null,
+      "categoria": "otro"
+    },
+    {
+      "id": "envoltura",
+      "palabras_clave": [
+        "envoltura",
+        "papel de regalo",
+        "lo envolveis",
+        "viene en caja",
+        "para regalo"
+      ],
+      "respuesta": "Sí, todas las piezas se entregan con empaquetado de regalo, sin coste.",
+      "accion": null,
+      "categoria": "regalo"
+    },
+    {
+      "id": "pilas",
+      "palabras_clave": [
+        "cambio de pila",
+        "cambiar la pila",
+        "pila del reloj",
+        "se ha parado el reloj"
+      ],
+      "respuesta": "Sí, el cambio de pila lo hacemos en nuestro taller en tienda. Acércate cuando quieras y te lo vemos.",
+      "accion": null,
+      "categoria": "pilas_correas"
+    },
+    {
+      "id": "grabado",
+      "palabras_clave": [
+        "grabar",
+        "grabado",
+        "grabais",
+        "poner un nombre",
+        "una fecha dentro"
+      ],
+      "respuesta": "Sí, el grabado lo hacemos en nuestro taller en tienda. Si nos traes la pieza, te decimos qué se puede hacer con ella.",
+      "accion": null,
+      "categoria": "grabado"
+    },
+    {
+      "id": "talla_anillo",
+      "palabras_clave": [
+        "que talla",
+        "medir el dedo",
+        "saber mi talla",
+        "talla de anillo"
+      ],
+      "respuesta": "La talla la tomamos en la tienda con medidores específicos para anillos. Y si es una sorpresa, puedes traer un anillo que esa persona use en el mismo dedo y la misma mano, y lo sacamos de ahí.",
+      "accion": null,
+      "categoria": "tallas"
+    },
+    {
+      "id": "aparcamiento",
+      "pendiente_confirmacion": true,
+      "palabras_clave": [
+        "aparcar",
+        "aparcamiento",
+        "parking",
+        "donde dejo el coche"
+      ],
+      "respuesta": "PENDIENTE: necesitamos que Ana o Esther digan qué recomendar.",
+      "accion": null,
+      "categoria": "aparcamiento"
+    },
+    {
+      "id": "taller",
+      "palabras_clave": [
+        "taller propio",
+        "taller de orfebreria",
+        "orfebreria",
+        "teneis taller",
+        "fabricais",
+        "fundis",
+        "teneis un taller"
+      ],
+      "respuesta": "Tenemos un taller en la propia tienda, donde hacemos grabados, pulidos, limpiezas, cambios de pila y de correa, ajustes de eslabones y medición de tallas. Lo que necesita fundición, una pieza hecha a medida o una reparación interna de reloj lo gestionamos como compostura con talleres colaboradores de confianza: la pieza sale y vuelve por la tienda, y te avisamos nosotros cuando llega.",
+      "accion": null,
+      "categoria": "servicios_taller"
+    },
+    {
+      "id": "fundicion_transformacion",
+      "palabras_clave": [
+        "fundir",
+        "fundirlo",
+        "fundicion",
+        "derretir",
+        "transformar",
+        "reaprovechar el oro",
+        "con el oro de",
+        "hacer algo con el oro"
+      ],
+      "respuesta": "Convertir una joya de familia en otra cosa es una forma preciosa de conservar lo que significa, y es de lo que más nos piden. Este tipo de transformaciones las llevamos con talleres colaboradores. Ana y Esther necesitan ver la pieza para decirte qué posibilidades hay con ella, porque depende mucho de cómo esté y de lo que lleve.",
+      "accion": {
+        "tipo": "auto"
+      },
+      "categoria": "diseno_medida"
+    },
+    {
+      "id": "hablar_persona",
+      "palabras_clave": [
+        "hablar con alguien",
+        "hablar con una persona",
+        "con un humano",
+        "hablar con ana",
+        "hablar con esther",
+        "atencion al cliente",
+        "quiero hablar con",
+        "me pasas con"
+      ],
+      "respuesta": "Por supuesto. {{CONTACTO_AHORA}}",
+      "accion": {
+        "tipo": "auto"
+      },
+      "categoria": "otro"
+    },
+    {
+      "id": "tasacion",
+      "palabras_clave": [
+        "tasar",
+        "tasacion",
+        "tasarme",
+        "cuanto vale",
+        "cuanto valdria",
+        "cuanto me dariais",
+        "cuanto pagais",
+        "valorar esta joya",
+        "valorar mi",
+        "comprais oro",
+        "comprais",
+        "vender el oro",
+        "vender mi",
+        "vender una joya"
+      ],
+      "respuesta": "Una joya no se puede valorar sin tenerla delante: depende del material, del estado y de muchos detalles que hay que mirar en persona. Lo mejor es que la traigas a la tienda y lo comentes allí, que te dirán qué opciones tienes.",
+      "accion": {
+        "tipo": "auto"
+      },
+      "categoria": "tasacion"
+    }
+  ]
+}

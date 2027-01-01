@@ -1,0 +1,569 @@
+/* =========================================================================
+   Asistente virtual de A&E Martínez Joyeros — estilos del widget
+   -------------------------------------------------------------------------
+   REGLAS DE MARCA QUE CUMPLE ESTE ARCHIVO:
+   - Cero hexadecimales. Todo el color sale de las variables de style.css
+     (--crema, --negro, --dorado, --gris, --blanco). Las transparencias se
+     hacen con color-mix sobre esas mismas variables.
+   - Cero border-radius por encima de 2px.
+   - Cero box-shadow.
+   - Cero degradados.
+   - Mobile-first: lo de abajo es el móvil, las consultas @media suben.
+
+   CÓMO ESTÁ PENSADO: las zonas se separan por campos de color, no por líneas.
+   Cabecera y pie en crema, conversación en blanco. El asistente habla sobre
+   crema y el cliente sobre negro. La serif solo aparece en el nombre.
+
+   Los iconos (cerrar y enviar) son máscaras SVG: el color lo pone la variable
+   y el texto del botón sigue en el HTML para los lectores de pantalla.
+   ========================================================================= */
+
+/* ---------- Botón lanzador ---------- */
+
+/* Dorado para que se vea igual sobre la foto oscura del hero que sobre crema.
+   Por encima de la barra inferior de móvil (9990); por debajo de la cabecera
+   (9999), para no montarse sobre el menú abierto. */
+/* El lanzador no es un botón suelto: es el monograma y una burbuja, para que
+   se lea como alguien que habla. Ambas piezas cuadradas, como el resto. */
+.ia-lanzador {
+  position: fixed;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom) + var(--ia-hueco-inferior, 0px));
+  z-index: 9991;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ia-lanzador[hidden] { display: none; }
+
+.ia-lanzador__marca {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid color-mix(in srgb, var(--negro) 12%, transparent);
+  /* Redondo a propósito, y es la única excepción del widget: un avatar
+     redondo es una convención, no un estilo. Contiene el logo, no es
+     un elemento de interfaz. */
+  border-radius: 50%;
+  background: var(--blanco);
+  overflow: hidden;
+}
+
+.ia-lanzador__marca img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Reserva si la imagen del monograma no carga: nunca un icono roto. */
+.ia-lanzador__marca--texto {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  color: var(--oliva, var(--negro));
+}
+
+.ia-lanzador__burbuja {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid color-mix(in srgb, var(--negro) 12%, transparent);
+  border-radius: 2px;
+  background: var(--blanco);
+  color: var(--negro);
+  font-size: 15px;
+  font-weight: 500;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* El pico hacia el avatar. Esto, y no el redondeo, es lo que hace que se
+   lea como un mensaje en vez de como un botón. Un cuadrado girado 45
+   grados con dos lados con borde: no es un border-radius. */
+.ia-lanzador__burbuja::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translateY(-50%) rotate(45deg);
+  background: var(--blanco);
+  border-left: 1px solid color-mix(in srgb, var(--negro) 12%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--negro) 12%, transparent);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.ia-lanzador:hover .ia-lanzador__burbuja,
+.ia-lanzador:focus-visible .ia-lanzador__burbuja {
+  background: var(--negro);
+  color: var(--crema);
+  border-color: var(--negro);
+}
+
+.ia-lanzador:hover .ia-lanzador__burbuja::before,
+.ia-lanzador:focus-visible .ia-lanzador__burbuja::before {
+  background: var(--negro);
+  border-color: var(--negro);
+}
+
+/* En móvil sube sobre la barra "Llamar / Cómo llegar", donde la haya. */
+@media (max-width: 768px) {
+  body:has(.mobile-cta-bar) .ia-lanzador {
+    bottom: calc(var(--hueco-barra) + var(--ia-hueco-inferior, 0px));
+  }
+
+  /* El pie reserva también su hueco, para que no tape la última línea */
+  body:has(.mobile-cta-bar):has(.ia-lanzador) :is(.site-footer, .pie) {
+    padding-bottom: calc(84px + var(--hueco-barra));
+  }
+}
+
+@media (min-width: 769px) {
+  .ia-lanzador {
+    right: 18px;
+    /* Tiene que sumar el hueco igual que la regla base: si se fija a pelo,
+       pisa el calculo y el aviso de cookies vuelve a tapar el lanzador. */
+    bottom: calc(18px + var(--ia-hueco-inferior, 0px));
+  }
+
+  /* El lanzador ya no es un boton con relleno: el tamano lo ponen el avatar
+     y la burbuja, asi que aqui solo crecen ellos. */
+  @media (min-width: 769px) {
+    .ia-lanzador__marca { width: 52px; height: 52px; }
+    .ia-lanzador__burbuja { min-height: 52px; font-size: 16px; padding: 0 18px; }
+  }
+}
+
+/* ---------- Panel ---------- */
+
+/* Por encima de la cabecera de la web (9999), que si no tapa el título. */
+.ia-panel {
+  position: fixed;
+  /* El aviso de cookies va por encima de todo (z-index 999999) y taparia el
+     campo de escribir. El panel le cede esa franja. */
+  inset: 0 0 var(--ia-hueco-inferior, 0px) 0;
+  z-index: 10020;
+  display: flex;
+  flex-direction: column;
+  background: var(--blanco);
+  color: var(--negro);
+  border: 0;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.ia-panel[hidden] { display: none; }
+
+/* En ventana, la única línea del panel: sin sombra, es lo que lo despega de
+   una página que también es crema y blanca. Un móvil tumbado pasa de 768px
+   pero no tiene alto para una ventana: se queda a pantalla completa. */
+@media (min-width: 768px) and (min-height: 481px) {
+  .ia-panel {
+    inset: auto 18px calc(18px + var(--ia-hueco-inferior, 0px)) auto;
+    width: 420px;
+    height: min(700px, calc(100vh - 36px - var(--ia-hueco-inferior, 0px)));
+    border: 1px solid color-mix(in srgb, var(--negro) 16%, transparent);
+  }
+}
+
+/* ---------- Cabecera ---------- */
+
+.ia-cabecera {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: calc(18px + env(safe-area-inset-top)) 12px 18px 20px;
+  background: var(--crema);
+}
+
+.ia-cabecera__textos { flex: 1 1 auto; min-width: 0; }
+
+.ia-cabecera__titulo {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--negro);
+}
+
+/* El subtítulo dice de qué sabe el asistente. Evita que el cliente se
+   encuentre con un "eso no te lo puedo decir" después de escribir. */
+.ia-cabecera__alcance {
+  margin: 4px 0 0;
+  font-size: 16px;
+  line-height: 1.4;
+  text-wrap: balance;
+  color: var(--gris);
+}
+
+.ia-cerrar {
+  flex: 0 0 auto;
+  display: grid;
+  place-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--negro);
+  font-size: 0;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ia-cerrar::before {
+  content: '';
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75'%3E%3Cpath d='M5 5l14 14M19 5L5 19'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75'%3E%3Cpath d='M5 5l14 14M19 5L5 19'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.ia-cerrar:hover,
+.ia-cerrar:focus-visible {
+  background: color-mix(in srgb, var(--negro) 8%, transparent);
+}
+
+/* ---------- Hilo ---------- */
+
+.ia-hilo {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 16px;
+  background: var(--blanco);
+}
+
+/* El bloque de color es el mensaje entero: texto, botones y hora dentro. */
+.ia-mensaje {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  max-width: 86%;
+  padding: 14px 16px 10px;
+  border-radius: 2px;
+}
+
+.ia-mensaje__texto {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* order: en el HTML la hora va antes que los botones; aquí cierra el bloque. */
+.ia-mensaje__hora {
+  order: 1;
+  align-self: flex-end;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.ia-mensaje--asistente {
+  align-self: flex-start;
+  background: var(--crema);
+  color: var(--negro);
+}
+
+.ia-mensaje--asistente .ia-mensaje__hora {
+  color: color-mix(in srgb, var(--gris) 88%, transparent);
+}
+
+.ia-mensaje--cliente {
+  align-self: flex-end;
+  background: var(--negro);
+  color: var(--crema);
+}
+
+.ia-mensaje--cliente .ia-mensaje__hora {
+  color: color-mix(in srgb, var(--crema) 62%, transparent);
+}
+
+/* ---------- Acciones ---------- */
+
+.ia-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0 4px;
+}
+
+.ia-accion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--blanco);
+  color: var(--negro);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ia-accion--principal {
+  background: var(--negro);
+  color: var(--crema);
+}
+
+.ia-accion:hover,
+.ia-accion:focus-visible {
+  background: var(--dorado);
+  color: var(--negro);
+}
+
+/* ---------- Botón de entrada en el hero de la portada ---------- */
+
+/* position: sin ella queda detrás del vídeo y de su velo, que son absolutos. */
+#asistente-ia:not([hidden]) {
+  position: relative;
+  align-self: start;
+  display: flex;
+  justify-content: center;
+  padding: 0 24px 24px;
+}
+
+#asistente-ia .ia-accion:not(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--crema) 18%, transparent);
+  color: var(--crema);
+}
+
+/* En móvil sobra: coincidiría en el mismo hueco que el lanzador, que hace lo
+   mismo y está siempre a la vista. */
+@media (max-width: 768px) {
+  #asistente-ia:not([hidden]) { display: none; }
+}
+
+/* ---------- Estado de espera ---------- */
+
+.ia-esperando {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin: 0 16px 20px;
+  padding: 14px 16px;
+  border-radius: 2px;
+  background: var(--crema);
+  color: var(--gris);
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.ia-esperando[hidden] { display: none; }
+
+/* ---------- Sugerencias de arranque ---------- */
+
+.ia-sugerencias {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 16px 20px;
+}
+
+.ia-sugerencias[hidden] { display: none; }
+
+.ia-sugerencia {
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--dorado) 24%, var(--blanco));
+  color: var(--negro);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ia-sugerencia:hover,
+.ia-sugerencia:focus-visible { background: var(--dorado); }
+
+/* Pantallas bajas: dos filas que se deslizan con el dedo, para que quede sitio
+   donde leer la conversación. Con el teclado abierto o el móvil tumbado, una. */
+@media (max-width: 767px) and (max-height: 740px), (max-height: 560px) {
+  .ia-sugerencias {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    justify-items: start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-bottom: 12px;
+  }
+
+  .ia-sugerencia { white-space: nowrap; }
+}
+
+@media (max-height: 560px) {
+  .ia-sugerencias { grid-template-rows: auto; }
+}
+
+/* ---------- Pie con el formulario ---------- */
+
+.ia-pie {
+  flex: 0 0 auto;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+  background: var(--crema);
+}
+
+.ia-forma {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+/* 16px: por debajo, el iPhone amplía la página al tocar el campo. */
+.ia-campo {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 48px;
+  max-height: 120px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--blanco);
+  color: var(--negro);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  resize: none;
+}
+
+.ia-campo:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: -2px;
+}
+
+.ia-campo::placeholder { color: var(--gris); opacity: 1; }
+
+.ia-enviar {
+  flex: 0 0 auto;
+  display: grid;
+  place-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: var(--negro);
+  color: var(--crema);
+  font-size: 0;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ia-enviar::before {
+  content: '';
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75'%3E%3Cpath d='M3.5 4l17.5 8-17.5 8 3-8zM6.5 12H21'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75'%3E%3Cpath d='M3.5 4l17.5 8-17.5 8 3-8zM6.5 12H21'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.ia-enviar:hover:not(:disabled),
+.ia-enviar:focus-visible:not(:disabled) {
+  background: var(--dorado);
+  color: var(--negro);
+}
+
+.ia-enviar:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ia-aviso {
+  margin: 10px 2px 0;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--gris);
+}
+
+/* En escritorio el texto secundario puede bajar: el mínimo de 16px es de móvil */
+@media (min-width: 768px) {
+  .ia-cabecera__alcance { font-size: 14px; }
+  .ia-aviso { font-size: 13px; }
+  .ia-accion,
+  .ia-sugerencia { font-size: 15px; }
+}
+
+/* ---------- Movimiento ---------- */
+
+/* Solo fundidos con un desplazamiento corto, sin rebotes. Quien pide menos
+   movimiento en su dispositivo no recibe ninguno. */
+@media (prefers-reduced-motion: no-preference) {
+  .ia-panel { animation: ia-aparecer 0.32s ease-out; }
+  .ia-mensaje,
+  .ia-esperando:not([hidden]) { animation: ia-aparecer 0.28s ease-out; }
+  .ia-lanzador { animation: ia-fundido 0.3s ease-out; }
+}
+
+@keyframes ia-aparecer {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+@keyframes ia-fundido {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ia-lanzador,
+  .ia-lanzador__burbuja,
+  .ia-cerrar,
+  .ia-accion,
+  .ia-sugerencia,
+  .ia-enviar { transition: none; }
+}
+
+/* ---------- Accesibilidad ---------- */
+
+.ia-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Modo de contraste alto: el sistema borra los fondos, y con ellos los iconos */
+@media (forced-colors: active) {
+  .ia-cerrar::before,
+  .ia-enviar::before { background: ButtonText; }
+}
