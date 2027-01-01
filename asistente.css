@@ -182,8 +182,10 @@
   top: calc(var(--ia-vv-top, 0px) + min(56px, 8vh));
   /* Anclado por ABAJO al borde de lo que tapa el teclado, no por altura
      calculada: así el panel termina justo donde empieza el teclado y no
-     queda ninguna franja de web asomando en medio. */
-  bottom: calc(var(--ia-vv-abajo, 0px) + 10px + var(--ia-hueco-inferior, 0px));
+     queda ninguna franja de web asomando en medio.
+     max y no suma: el teclado de iOS tapa el aviso de cookies, no se apila
+     sobre él. Sumarlos dejaba el panel sin sitio para la conversación. */
+  bottom: calc(max(var(--ia-vv-abajo, 0px), var(--ia-hueco-inferior, 0px)) + 10px);
   height: auto;
   /* Para que lo de dentro pueda adaptarse al alto real del panel, que con el
      aviso de cookies no es el de la ventana. Ver Sugerencias. */
