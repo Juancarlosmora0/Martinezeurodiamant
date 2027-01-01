@@ -113,6 +113,8 @@ function seguirTema(tema, nueva) {
 const contiene = (t, claves) =>
   claves.some(k => (k instanceof RegExp ? k.test(t) : t.includes(normalizar(k))));
 
+export const nombraJoya = mensaje => contiene(normalizar(mensaje), JOYAS);
+
 export function categorizar(mensaje) {
   const t = normalizar(mensaje);
   for (const [categoria, claves] of REGLAS) {

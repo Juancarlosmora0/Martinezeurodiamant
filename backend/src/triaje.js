@@ -155,6 +155,8 @@ export function decidirDerivacion({ mensaje, categoria, resueltaSegunModelo, tur
   };
 }
 
+const CON_PIEZA = new Set(['joyas', 'regalo', 'marcas']);
+
 /**
  * Acciones para cuando NO se deriva.
  *
@@ -165,8 +167,16 @@ export function decidirDerivacion({ mensaje, categoria, resueltaSegunModelo, tur
  * El coste de equivocarse aquí es asimétrico: un enlace de más no molesta a
  * nadie, uno de menos es un cliente que se va. Así que en toda categoría
  * comercial se ofrece su página, sin empujar al teléfono.
+ *
+ * Quien ya nombra la pieza ("quiero un collar para mi madre") está a un paso de
+ * venir y no hay página a la que mandarle: se le dan el teléfono y cómo llegar.
+ * No es una derivación, la conversación sigue. "Busco un regalo", sin más,
+ * sigue respirando antes de eso.
  */
-export function accionesSinDerivar(categoria) {
+export function accionesSinDerivar(categoria, nombraPieza = false) {
+  if (nombraPieza && CON_PIEZA.has(categoria)) {
+    return [resolverAccion({ tipo: 'telefono' }), resolverAccion({ tipo: 'como_llegar' })];
+  }
   if (!CATEGORIAS_COMERCIALES.has(categoria)) return [];
   const pagina = paginaDe(categoria);
   return pagina ? [pagina] : [];

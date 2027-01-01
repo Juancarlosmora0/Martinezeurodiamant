@@ -1093,5 +1093,34 @@ titulo('REYES 2027 · Joyas nombradas y tema heredado');
   comprobar('un collar tras hablar de relojes ya no manda a la relojería', !aqui.some(a => a.tipo === 'pagina'));
 }
 
+titulo('REYES 2027 · Quien nombra una joya tiene cómo contactar');
+{
+  let n = 0;
+  const chat = async (antes, mensaje) => {
+    const historial = antes.flatMap(texto => [{ rol: 'cliente', texto }, { rol: 'asistente', texto: '¿Qué estilo le gusta?' }]);
+    const r = await worker.fetch(new Request('https://x/chat', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': `10.0.0.${++n}` },
+      body: JSON.stringify({ mensaje, historial, turno: antes.length + 1, presentado: true })
+    }), { AI: { run: async () => ({ output_text: '¿Prefieres algo clásico o con un detalle personal?' }) } });
+    const d = await r.json();
+    return { ...d, tipos: [d.accion, ...d.acciones_secundarias].filter(Boolean).map(a => a.tipo).join(',') };
+  };
+  const contacto = 'telefono,como_llegar';
+  for (const [antes, mensaje] of [
+    [[], 'Quiero un collar para mi madre'],
+    [['¿Dónde estáis?'], 'Quiero un collar para mi madre'],
+    [['¿Qué relojes tenéis?'], 'Quiero un collar para mi madre'],
+    [[], 'quiero regalar una pulsera de oro'],
+    [['Busco un regalo'], 'un collar'],
+    [[], 'busco un collar de Luxenter']
+  ]) {
+    const d = await chat(antes, mensaje);
+    comprobar(`${[...antes, mensaje].join(' + ')}: teléfono y cómo llegar, sin derivar`,
+      d.tipos === contacto && d.derivacion.derivada === false, `${d.tipos} ${d.derivacion.motivo}`);
+  }
+  for (const mensaje of ['Busco un regalo', 'hola, buenas'])
+    comprobar(`"${mensaje}" sigue sin botones en el primer mensaje`, (await chat([], mensaje)).tipos === '', mensaje);
+}
+
 console.log(`\n${mal === 0 ? '\x1b[32m' : '\x1b[31m'}${ok} correctas, ${mal} fallidas\x1b[0m\n`);
 process.exit(mal === 0 ? 0 : 1);
