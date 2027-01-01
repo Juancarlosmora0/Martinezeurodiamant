@@ -5,7 +5,12 @@
   "scripts": {
     "dev": "wrangler dev --local",
     "dev:ia": "wrangler dev",
-    "types": "wrangler types"
+    "prueba": "node --import ./test/registrar.mjs test/local.mjs",
+    "chat": "node chat.mjs",
+    "chat:pruebas": "node chat.mjs --pruebas",
+    "chat:conversa": "node chat.mjs --conversaciones",
+    "types": "wrangler types",
+    "publicar": "wrangler deploy"
   },
   "devDependencies": {
     "wrangler": "^4.177.0"

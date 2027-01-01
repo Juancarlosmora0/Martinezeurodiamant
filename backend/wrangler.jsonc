@@ -9,5 +9,19 @@
   // en Cloudflare y consume cuota, también con `wrangler dev`.
   "ai": {
     "binding": "AI"
-  }
+  },
+  // ENTORNO=produccion deja fuera localhost en el CORS. Para desarrollo local,
+  // crea backend/.dev.vars con  ENTORNO="desarrollo"  (ese archivo ya está en
+  // .gitignore y no se sube).
+  // ORIGENES_EXTRA admite dominios separados por comas, por si algún día hay
+  // otro sitio que deba poder llamar al asistente.
+  "vars": {
+    "ENTORNO": "produccion",
+    "ORIGENES_EXTRA": ""
+  },
+  // Permite importar la base de conocimiento en .md como texto. Los .json se
+  // importan de serie.
+  "rules": [
+    { "type": "Text", "globs": ["**/*.md"], "fallthrough": true }
+  ]
 }
